@@ -22,3 +22,11 @@ export const num = (v: unknown): number => {
   const n = Number(v);
   return Number.isFinite(n) ? n : 0;
 };
+
+/**
+ * Supabase auth headers for a server key. Works with both the legacy service_role JWT
+ * and the new `sb_secret_...` keys (those go in `apikey` only, never as a Bearer token).
+ */
+export function supabaseHeaders(key: string): Record<string, string> {
+  return key.startsWith('eyJ') ? { apikey: key, Authorization: `Bearer ${key}` } : { apikey: key };
+}

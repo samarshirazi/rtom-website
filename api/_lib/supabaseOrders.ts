@@ -8,6 +8,7 @@
 
 // Server-only. The service-role key comes from Vercel env vars and is never sent to the browser.
 import { SUPABASE_DISH_MAP } from '../../src/lib/dishMap.js';
+import { supabaseHeaders } from './http.js';
 
 const SUPABASE_URL = String(process.env.SUPABASE_URL || 'https://wiszrmkaddpvxghizymi.supabase.co').trim();
 const SUPABASE_KEY = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
@@ -85,8 +86,7 @@ export async function pushOrderToSupabase(
         `${SUPABASE_URL}/rest/v1/profiles?brand=eq.rtom&phone=ilike.*${last10}*&select=id`,
         {
           headers: {
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
+            ...supabaseHeaders(SUPABASE_KEY),
           },
         }
       );
@@ -104,8 +104,7 @@ export async function pushOrderToSupabase(
       const createAuthRes = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {
         method: 'POST',
         headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
+          ...supabaseHeaders(SUPABASE_KEY),
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
@@ -125,8 +124,7 @@ export async function pushOrderToSupabase(
         await fetch(`${SUPABASE_URL}/rest/v1/profiles`, {
           method: 'POST',
           headers: {
-            apikey: SUPABASE_KEY,
-            Authorization: `Bearer ${SUPABASE_KEY}`,
+            ...supabaseHeaders(SUPABASE_KEY),
             'Content-Type': 'application/json',
             Prefer: 'resolution=merge-duplicates',
           },
@@ -157,8 +155,7 @@ export async function pushOrderToSupabase(
     const addrRes = await fetch(`${SUPABASE_URL}/rest/v1/addresses`, {
       method: 'POST',
       headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
+        ...supabaseHeaders(SUPABASE_KEY),
         'Content-Type': 'application/json',
         Prefer: 'return=representation',
       },
@@ -199,8 +196,7 @@ export async function pushOrderToSupabase(
     const orderRes = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
       method: 'POST',
       headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
+        ...supabaseHeaders(SUPABASE_KEY),
         'Content-Type': 'application/json',
         Prefer: 'return=representation',
       },
@@ -254,8 +250,7 @@ export async function pushOrderToSupabase(
       await fetch(`${SUPABASE_URL}/rest/v1/order_items`, {
         method: 'POST',
         headers: {
-          apikey: SUPABASE_KEY,
-          Authorization: `Bearer ${SUPABASE_KEY}`,
+          ...supabaseHeaders(SUPABASE_KEY),
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(itemsToInsert),
