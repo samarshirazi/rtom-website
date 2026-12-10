@@ -110,7 +110,7 @@ async function runTests() {
     // TEST 2: Customer Profile and Address Creation
     // -------------------------------------------------------------
     console.log('TEST 2: Provisioning test customer and address...');
-    const testPhone = '8252508313';
+    const testPhone = '8252508534';
     // Check or create profile
     const existingProfiles = await supabaseFetch(
       `/profiles?brand=eq.rtom&phone=ilike.*${testPhone}*&select=id,full_name`
@@ -151,7 +151,7 @@ async function runTests() {
       '[pending-approval]',
       'Website WhatsApp Order (Pending Admin Approval)',
       '⚡ Delivery Type: Same-Day Delivery Tonight',
-      'Phone: (825) 250-8313',
+      'Phone: (825) 250-8534',
       'Time Window: 17:00-20:50 (Dinner)',
     ].join('\n');
 
