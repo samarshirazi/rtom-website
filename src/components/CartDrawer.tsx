@@ -567,7 +567,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <input
                     type="tel"
                     required
-                    placeholder="(825) 250-8534"
+                    placeholder="(780) 555-0123"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     style={inputStyle}
