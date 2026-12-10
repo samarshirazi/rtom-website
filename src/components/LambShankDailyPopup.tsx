@@ -104,7 +104,7 @@ export const LambShankDailyPopup: React.FC<LambShankDailyPopupProps> = ({
         <div style={{ position: 'relative', height: '220px', width: '100%', overflow: 'hidden' }}>
           <img
             src="/images/dishes/lamb-shank.jpg"
-            alt="Slow-Smoked Lamb Shank on Spiced Rice"
+            alt="Braised Lamb Shank over Biryani Rice"
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
           <div
@@ -145,7 +145,7 @@ export const LambShankDailyPopup: React.FC<LambShankDailyPopupProps> = ({
               border: '1px solid rgba(255, 255, 255, 0.2)',
             }}
           >
-            $38.00 <span style={{ fontSize: '0.75rem', fontWeight: 500, color: '#DDD' }}>Complete Platter</span>
+            $34.00 <span style={{ fontSize: '0.75rem', fontWeight: 500, color: '#DDD' }}>Complete Platter</span>
           </div>
         </div>
 
@@ -161,7 +161,7 @@ export const LambShankDailyPopup: React.FC<LambShankDailyPopupProps> = ({
               marginBottom: '10px',
             }}
           >
-            Tender Slow-Smoked Lamb Shank Delicacy
+            Braised Lamb Shank over Biryani, $34
           </div>
 
           <p
@@ -172,7 +172,7 @@ export const LambShankDailyPopup: React.FC<LambShankDailyPopupProps> = ({
               margin: '0 0 16px',
             }}
           >
-            Slow-smoked 5 hours over seasoned hardwood with minimum 1-day notice. Handcrafted for celebrations, dinner parties, and special gatherings. Served over fragrant saffron spiced basmati rice with house garlic toum and smoked rosemary jus. (Optional extra shank +$23.00).
+            Fall-off-the-bone braised lamb shank served over fragrant biryani rice. 100% halal, same-day delivery across Edmonton, and free delivery within 5 km.
           </p>
 
           {/* Tenderness Callout */}
@@ -244,7 +244,7 @@ export const LambShankDailyPopup: React.FC<LambShankDailyPopupProps> = ({
                   gap: '6px',
                 }}
               >
-                <span>+ Add to Cart ($38.00)</span>
+                <span>+ Add to Cart ($34.00)</span>
               </button>
 
               <button

@@ -64,9 +64,9 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
   const categories = [
     { key: 'all', label: 'ALL DELICACIES', icon: '🔥' },
     { key: 'mutton', label: 'MUTTON & LAMB', icon: '🍖' },
-    { key: 'chicken', label: 'CHARCOAL CHICKEN', icon: '🍗' },
+    { key: 'chicken', label: 'CHICKEN', icon: '🍗' },
     { key: 'beef', label: 'BEEF SPECIALS', icon: '🥩' },
-    { key: 'sides', label: 'SMOKEHOUSE SIDES', icon: '🫓' },
+    { key: 'sides', label: 'SIDES', icon: '🫓' },
   ];
 
   const filteredDishes = useMemo(() => {
@@ -173,7 +173,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                           textTransform: 'uppercase',
                         }}
                       >
-                        ⭐ PITMASTER CHOICE
+                        ⭐ CUSTOMER FAVOURITE
                       </span>
                     )}
                   </div>
@@ -316,7 +316,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                             textTransform: 'uppercase',
                           }}
                         >
-                          <span>🫓 SMOKEHOUSE SIDE • PAIR WITH MAINS</span>
+                          <span>🫓 SIDE • PAIR WITH MAINS</span>
                         </div>
                       ) : dish.id === 'rtom-beef-shank-mac' || dish.id === 'rtom-leg-of-lamb' ? (
                         <div
@@ -354,7 +354,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                             textTransform: 'uppercase',
                           }}
                         >
-                          <span>🪵 SLOW-SMOKED DELICACY • MIN. 1 DAY NOTICE</span>
+                          <span>🔥 SAME-DAY DELIVERY</span>
                         </div>
                       )}
                     </div>
@@ -448,7 +448,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                         }}
                       >
                         <span>👑</span>
-                        <span>Family & Event Feast: Full Smoked Bird with Choice of Base</span>
+                        <span>Family & Event Feast: Whole Chicken with Choice of Base</span>
                       </div>
                     )}
                   </div>
@@ -529,7 +529,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                           onClick={() => onSelectDish(dish)}
                           className="btn btn-outline btn-sm"
                           style={{ fontSize: '0.8rem', padding: '8px 10px', color: 'var(--text-dark)' }}
-                          title="View dish details and pitmaster story"
+                          title="View dish details"
                         >
                           <span>📖 Story</span>
                         </button>
@@ -585,7 +585,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
               marginBottom: 14,
             }}
           >
-            🪵 ARTISAN SMOKEHOUSE DELICACIES
+            🔥 100% HALAL BBQ • EDMONTON
           </div>
           <h2
             style={{
@@ -599,7 +599,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
             FEASTS FOR CELEBRATIONS <span style={{ color: 'var(--color-rust)' }}>& PARTIES</span>
           </h2>
           <p className="script-accent" style={{ fontSize: '1.35rem', color: 'var(--text-muted)' }}>
-            Reserved with minimum 1-day advance notice • Slow-smoked to order over real wood embers
+            Same-day delivery • Free within 5 km • Pay by card in the app
           </p>
         </div>
 
@@ -634,7 +634,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                 ORDER DIRECTLY ON THE RTOM WEB APP
               </div>
               <div style={{ fontSize: '0.88rem', color: 'var(--text-muted)', fontFamily: 'var(--font-body)' }}>
-                Track live smokehouse preparation & pay with card at <strong>app.rtombbq.ca</strong>
+                Track your order & pay with card at <strong>app.rtombbq.ca</strong>
               </div>
             </div>
           </div>
@@ -647,97 +647,6 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
           >
             Launch RTOM App ➔
           </a>
-        </div>
-
-        {/* Smokehouse Craft Explainer Banner */}
-        <div
-          style={{
-            maxWidth: '860px',
-            margin: '0 auto 40px',
-            background: 'var(--bg-paper)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: 'var(--radius-md)',
-            padding: '24px 28px',
-            boxShadow: 'var(--shadow-sm)',
-          }}
-        >
-          <div style={{ textAlign: 'center', marginBottom: 20 }}>
-            <div
-              style={{
-                fontFamily: 'var(--font-heading)',
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                color: 'var(--color-rust)',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                marginBottom: 6,
-              }}
-            >
-              🪵 The Smokehouse Difference
-            </div>
-            <h3
-              style={{
-                fontFamily: 'var(--font-woodcut)',
-                fontSize: '1.45rem',
-                color: 'var(--text-dark)',
-                margin: 0,
-                letterSpacing: '0.04em',
-              }}
-            >
-              WHY REAL CRAFT BBQ CANNOT BE DELIVERED IN 30 MINUTES
-            </h3>
-            <p
-              style={{
-                fontSize: '0.9rem',
-                fontFamily: 'var(--font-serif)',
-                color: 'var(--text-muted)',
-                margin: '8px auto 0',
-                maxWidth: '680px',
-                lineHeight: 1.55,
-              }}
-            >
-              Unlike fast-food restaurants that microwave pre-cooked food on demand, authentic Texas-style barbecue is a slow, unhurried art. Here is why we schedule orders in advance:
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
-              gap: 18,
-              textAlign: 'left',
-            }}
-          >
-            <div style={{ background: 'var(--bg-cream)', padding: '16px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ fontSize: '1.2rem', marginBottom: 6 }}>⏳</div>
-              <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 4, textTransform: 'uppercase' }}>
-                10–14 Hours Low & Slow
-              </div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.45 }}>
-                No shortcuts or flash-frying. Briskets and short ribs smoke through the night over seasoned hardwood embers to develop deep smoke rings and peppery bark.
-              </p>
-            </div>
-
-            <div style={{ background: 'var(--bg-cream)', padding: '16px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ fontSize: '1.2rem', marginBottom: 6 }}>🚫</div>
-              <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 4, textTransform: 'uppercase' }}>
-                Zero Warming Trays
-              </div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.45 }}>
-                We never store meats under drying buffet heat lamps. Advance scheduling allows our pitmaster to smoke exact batch quantities so your meat is pulled fresh for your slot.
-              </p>
-            </div>
-
-            <div style={{ background: 'var(--bg-cream)', padding: '16px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)' }}>
-              <div style={{ fontSize: '1.2rem', marginBottom: 6 }}>♨️</div>
-              <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-dark)', marginBottom: 4, textTransform: 'uppercase' }}>
-                The Essential Rest
-              </div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.45 }}>
-                Slicing hot meat straight off the pit drains its moisture. Our roasts rest for hours in thermal cambros so collagen melts into silky, spoon-tender juices.
-              </p>
-            </div>
-          </div>
         </div>
 
         {/* Search & Category Filter Toolbar */}
@@ -758,7 +667,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
             </span>
             <input
               type="text"
-              placeholder="Search smokehouse dishes (e.g. Lamb Shank, Brisket, Ribs, Chicken)..."
+              placeholder="Search dishes (e.g. Lamb Shank, Brisket, Ribs, Chicken)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -867,7 +776,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                         textTransform: "uppercase",
                       }}
                     >
-                      🪵 ARTISAN SMOKEHOUSE DELICACIES • MIN. 1 DAY ADVANCE NOTICE
+                      🔥 MAINS • SAME-DAY DELIVERY
                     </span>
                     <span style={{ fontSize: "0.88rem", color: "#B45309", fontWeight: 700 }}>
                       Crafted for Celebrations, Parties & Events
@@ -881,10 +790,10 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                       color: "var(--text-dark)",
                     }}
                   >
-                    CENTERPIECE SMOKED FEASTS
+                    MAINS & FEASTS
                   </h3>
                   <p style={{ margin: 0, fontSize: "0.92rem", color: "var(--text-muted)", lineHeight: 1.45 }}>
-                    Every order is slow-smoked fresh over seasoned hardwood embers with at least 24 hours advance notice. Select your event date and enjoy restaurant-surpassing pitmaster craft delivered steaming hot.
+                    Fall-off-the-bone braised lamb shank and more halal BBQ plates, delivered steaming hot across Edmonton.
                   </p>
                 </div>
                 <div
@@ -923,7 +832,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                         textTransform: "uppercase",
                       }}
                     >
-                      🫓 SMOKEHOUSE SIDES & SAUCES
+                      🫓 SIDES & SAUCES
                     </span>
                     <span style={{ fontSize: "0.88rem", color: "#475569", fontWeight: 600 }}>
                       Pair with any main barbecue dish
@@ -940,7 +849,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     ARTISAN SIDES & SAUCES
                   </h3>
                   <p style={{ margin: 0, fontSize: "0.92rem", color: "var(--text-muted)", lineHeight: 1.45 }}>
-                    Fragrant spiced basmati rice, slow-baked sharp cheddar mac & cheese, signature smoked meat jus, and cold-emulsified garlic toum.
+                    Fragrant spiced basmati rice, slow-baked sharp cheddar mac & cheese, signature meat jus, and cold-emulsified garlic toum.
                   </p>
                 </div>
                 <div

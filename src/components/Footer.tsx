@@ -58,7 +58,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
                     textTransform: 'uppercase',
                   }}
                 >
-                  100% HALAL SMOKEHOUSE
+                  100% HALAL BBQ
                 </div>
               </div>
             </div>
@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
                 marginBottom: 20,
               }}
             >
-              Authentic pitmaster smokehouse barbecue. Hand-cut 100% Halal meats slow-smoked over real hickory wood and charcoal fires. Delivered fresh and piping hot.
+              Braised lamb shank over biryani rice and more 100% halal BBQ plates, delivered fresh and piping hot across Edmonton.
             </p>
 
             <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.95rem', color: '#FFFFFF', letterSpacing: '0.04em' }}>
@@ -97,13 +97,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
                 VISIT US & HIGHLIGHTS
               </button>
               <button onClick={() => onNavigateSection('menu')} style={footerLinkStyle}>
-                SMOKEHOUSE MENU
+                OUR MENU
               </button>
               <button onClick={() => onNavigateSection('catering')} style={footerLinkStyle}>
                 BBQ CATERING ESTIMATOR
               </button>
               <button onClick={() => onNavigateSection('story')} style={footerLinkStyle}>
-                PITMASTER STORY
+                OUR PROMISE
               </button>
               <button onClick={() => onNavigateSection('reviews')} style={footerLinkStyle}>
                 CUSTOMER REVIEWS
@@ -129,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
                 letterSpacing: '0.06em',
               }}
             >
-              SMOKE SCHEDULE & COVERAGE
+              DELIVERY & COVERAGE
             </h4>
             <div style={{ fontSize: '0.9rem', fontFamily: 'var(--font-body)', display: 'flex', flexDirection: 'column', gap: 10, color: '#BDB9AC' }}>
               <div>
@@ -138,11 +138,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
               </div>
               <div>
                 <strong style={{ color: '#FFFFFF', fontFamily: 'var(--font-heading)', textTransform: 'uppercase' }}>Delivery Areas:</strong>
-                <div>Edmonton, Sherwood Park, St. Albert & Leduc</div>
+                <div>Edmonton</div>
               </div>
               <div>
                 <strong style={{ color: '#FFFFFF', fontFamily: 'var(--font-heading)', textTransform: 'uppercase' }}>Catering Advance Notice:</strong>
-                <div>Minimum 48 hours notice for live pit service</div>
+                <div>Minimum 48 hours notice for catering</div>
               </div>
             </div>
           </div>
@@ -169,7 +169,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
           <div style={{ display: 'flex', gap: 20 }}>
             <span>Privacy Policy</span>
             <span>Terms of Service</span>
-            <span>Contact Pitmasters</span>
+            <span>Contact Us</span>
           </div>
         </div>
       </div>

@@ -124,7 +124,7 @@ export const InstallBanner: React.FC = () => {
             )
           ) : (
             <>
-              <strong>Install RTOM BBQ App</strong> for faster 1-tap smokehouse ordering & live updates.
+              <strong>Install RTOM BBQ App</strong> for faster 1-tap ordering & live updates.
             </>
           )}
         </span>

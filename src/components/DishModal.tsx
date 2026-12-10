@@ -139,7 +139,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, remainingStock, onCl
             ) : null}
             {dish.category === 'sides' ? (
               <span style={{ background: '#F1F5F9', color: '#334155', border: '1px solid #CBD5E1', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 700 }}>
-                🫓 Smokehouse Side • Pair With Mains
+                🫓 Side • Pair With Mains
               </span>
             ) : dish.id === 'rtom-beef-shank-mac' || dish.id === 'rtom-leg-of-lamb' ? (
               <span style={{ background: '#FFF3E0', color: '#C2410C', border: '1px solid #FFCC80', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 700 }}>
@@ -147,13 +147,13 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, remainingStock, onCl
               </span>
             ) : (
               <span style={{ background: '#FEF3C7', color: '#92400E', border: '1px solid #FCD34D', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 800 }}>
-                🪵 Artisan Delicacy • Min. 1 Day Notice
+                🔥 Same-Day Delivery Available
               </span>
             )}
           </div>
 
           <div style={{ background: 'rgba(217, 101, 43, 0.07)', borderLeft: '3px solid var(--color-rust)', padding: '10px 12px', borderRadius: '0 6px 6px 0', marginTop: 14, fontSize: '0.82rem', color: 'var(--text-charcoal)', lineHeight: 1.45 }}>
-            <strong style={{ color: 'var(--color-rust)' }}>🪵 Smoked Fresh for Your Celebration:</strong> Authentic wood-fired barbecue cannot be rushed. Every order is smoked low & slow over hardwood embers with at least 24 hours notice and rested to melt-in-your-mouth tenderness—delivered hot and fresh for your event or family dinner.
+            <strong style={{ color: 'var(--color-rust)' }}>🔥 Delivered Hot:</strong> Order in the RTOM app, pay by card, and we bring it hot to your door anywhere in Edmonton. Free delivery within 5 km.
           </div>
         </div>
 

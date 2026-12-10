@@ -8,8 +8,8 @@ type CateringCalculatorProps = {
 export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenInquiry }) => {
   const [guestCount, setGuestCount] = useState(30);
   const [selectedMeats, setSelectedMeats] = useState<string[]>([
-    'Smoked Lamb Shank',
-    'Charcoal Whole Leg Chicken',
+    'Braised Lamb Shank',
+    'Whole Leg Chicken',
   ]);
   const [selectedSides, setSelectedSides] = useState<string[]>([
     'Fragrant Saffron Basmati Rice',
@@ -18,19 +18,19 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
   const [serviceStyle, setServiceStyle] = useState<'buffet' | 'individual' | 'live-pit'>('buffet');
 
   const meatPrices: Record<string, number> = {
-    'Smoked Lamb Shank': 14.50,
-    'Charcoal Whole Leg Chicken': 8.50,
-    '14-Hour Hickory Brisket': 13.50,
-    'Smoked Beef Short Ribs': 14.00,
-    'Slow-Smoked Beef Shank': 13.50,
-    'Pitmaster Leg of Lamb': 16.00,
+    'Braised Lamb Shank': 14.50,
+    'Whole Leg Chicken': 8.50,
+    'Beef Brisket': 13.50,
+    'Beef Short Ribs': 14.00,
+    'Braised Beef Shank': 13.50,
+    'Whole Leg of Lamb': 16.00,
   };
 
   const sidePrices: Record<string, number> = {
     'Fragrant Saffron Basmati Rice': 3.50,
     'Mac & Cheese': 4.50,
     'House-Whipped Garlic Toum': 2.00,
-    'Smoked Rosemary Pan Jus': 1.50,
+    'Rosemary Pan Jus': 1.50,
     'Sumac Pickled Onions & Chilis': 1.50,
   };
 
@@ -106,10 +106,10 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
               letterSpacing: '0.04em',
             }}
           >
-            PITMASTER BBQ <span style={{ color: 'var(--color-rust)' }}>CATERING ESTIMATOR</span>
+            HALAL BBQ <span style={{ color: 'var(--color-rust)' }}>CATERING ESTIMATOR</span>
           </h2>
           <p className="script-accent" style={{ fontSize: '1.35rem', color: 'var(--text-muted)' }}>
-            Hot tray delivery or live charcoal pitmasters for 10 to 300+ guests
+            Hot tray delivery for 10 to 300+ guests
           </p>
         </div>
 
@@ -244,7 +244,7 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
                   marginBottom: 12,
                 }}
               >
-                Select Smokehouse Sides & Accompaniments
+                Select Sides & Accompaniments
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                 {Object.entries(sidePrices).map(([side, price]) => {
@@ -332,7 +332,7 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
                     border: '1px solid var(--border-subtle)',
                   }}
                 >
-                  Live Charcoal Pitmasters (+ $5/p)
+                  Serving Staff (+ $5/p)
                 </button>
               </div>
             </div>
@@ -422,7 +422,7 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
                 fontFamily: 'var(--font-body)',
               }}
             >
-              No immediate charge — our pitmaster team will contact you to confirm timing & menu.
+              No immediate charge — our team will contact you to confirm timing & menu.
             </p>
             <div style={{ textAlign: 'center', marginTop: 10 }}>
               <a

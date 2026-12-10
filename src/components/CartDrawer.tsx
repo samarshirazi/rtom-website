@@ -203,7 +203,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const handleCheckout = (e: React.FormEvent) => {
     e.preventDefault();
     if (hasOnlySides) {
-      alert('Please add at least one main barbecue dish. Smokehouse sides (Rice, Mac & Cheese, Garlic Toum) cannot be ordered alone.');
+      alert('Please add at least one main barbecue dish. Sides cannot be ordered alone.');
       return;
     }
     if (!customerName || !customerPhone || !customerAddress) {
@@ -219,7 +219,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       })
       .join('\n');
 
-    const deliveryTypeNote = '🪵 *Order Policy: Advance Artisan Feast (Min. 1-Day Notice)*';
+    const deliveryTypeNote = '🔥 *RTOM BBQ Order*';
 
     // 1. Save the order to Supabase (orders board, prep sheets, routes) and the GHL pipeline.
     //    Runs server-side in api/order.ts so no secret keys ship to the browser.
@@ -356,7 +356,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               YOUR CART IS EMPTY
             </h4>
             <p style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-body)', fontSize: '0.9rem', marginBottom: 20 }}>
-              Add a 5-hour smoked lamb shank, charcoal whole leg chicken, or brisket over mac & cheese to get started.
+              Add a braised lamb shank over biryani rice or another main to get started.
             </p>
             <button onClick={onClose} className="btn btn-outline">
               Explore Menu
@@ -398,7 +398,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                               </span>
                             ) : (
                               <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#8D6E00', background: '#FFF8E1', border: '1px solid #FFE082', padding: '1px 6px', borderRadius: 3, display: 'inline-block', marginTop: 3 }}>
-                                🪵 Artisan Delicacy • Min. 1 Day Notice
+                                🔥 Same-Day Delivery
                               </span>
                             )}
                           </div>
@@ -541,32 +541,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <div style={{ fontSize: '0.82rem', color: '#5D4037', lineHeight: 1.45 }}>
                   <strong style={{ display: 'block', marginBottom: 2 }}>
                     {cartDishes.some((d) => d.id === 'rtom-leg-of-lamb')
-                      ? 'Weekend Smoked Feast in Cart (Saturday & Sunday Only):'
-                      : 'Artisan Delicacy Smoked to Order (Min. 1 Day Notice):'}
+                      ? 'Weekend Feast in Cart (Saturday & Sunday Only):'
+                      : 'Delivery Date & Time:'}
                   </strong>
                   {cartDishes.some((d) => d.id === 'rtom-leg-of-lamb')
-                    ? `Our 8+ hr whole Leg of Lamb is slow-roasted exclusively on weekends. Earliest delivery date is ${earliestAllowedDate}. Please pick your preferred weekend below!`
-                    : `Every order is slow-smoked over seasoned hardwood coals with advance notice for parties, celebrations, and gatherings. Earliest delivery date is ${earliestAllowedDate}. Please select your date and time below!`}
+                    ? `Our whole Leg of Lamb is available on weekends only. Earliest delivery date is ${earliestAllowedDate}. Please pick your preferred weekend below!`
+                    : `Earliest delivery date is ${earliestAllowedDate}. Please select your date and time below!`}
                 </div>
-              </div>
-
-              {/* Smokehouse Difference Explainer */}
-              <div
-                style={{
-                  background: 'rgba(217, 101, 43, 0.05)',
-                  border: '1px dashed rgba(217, 101, 43, 0.35)',
-                  borderRadius: 'var(--radius-sm)',
-                  padding: '10px 12px',
-                  marginBottom: 16,
-                  display: 'flex',
-                  gap: 8,
-                  alignItems: 'center',
-                }}
-              >
-                <span style={{ fontSize: '1.1rem' }}>🪵</span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--text-charcoal)', lineHeight: 1.4 }}>
-                  <strong>Why No 30-Min Rush Delivery?</strong> Real craft barbecue takes 10–14 hours of slow hardwood smoke and cambro resting. Zero heat lamps or microwaves—batches are smoked fresh for your scheduled delivery slot.
-                </span>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 20 }}>
@@ -680,7 +661,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <span>⚠️</span> Main Meat Dish Required
                   </div>
                   <div style={{ fontSize: '0.82rem', color: '#5D4037', lineHeight: 1.45 }}>
-                    Smokehouse sides (Rice, Mac & Cheese, Garlic Toum) are freshly crafted alongside our pit-smoked meats and cannot be ordered alone. Please add at least one main barbecue dish to checkout.
+                    Sides cannot be ordered alone. Please add at least one main barbecue dish to checkout.
                   </div>
                   <button
                     type="button"

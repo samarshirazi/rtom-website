@@ -3,42 +3,23 @@ import type { Dish } from '../types';
 export const DISHES: Dish[] = [
   {
     id: 'rtom-lamb-shank',
-    name: 'Lamb Shank',
-    description: 'A slow-smoked smokehouse delicacy. Whole bone-in lamb shank slow-braised over hickory embers for 5+ hours until fall-off-the-bone tender. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
-    price: 38.00,
+    name: 'Braised Lamb Shank over Biryani',
+    description: 'Whole bone-in lamb shank, braised until fall-off-the-bone tender and served over fragrant biryani rice. 100% halal.',
+    price: 34.00,
     image: '/images/dishes/lamb-shank.jpg',
     category: 'mutton',
     dietary: 'mutton',
     isBestSeller: true,
     portionSize: 'Per Person / Feast',
     prepTimeMinutes: 25,
-    deliveryType: 'pre-order',
-    leadTimeDays: 1,
-    variationGroups: [
-      {
-        id: 'base-pairing',
-        name: 'Choose Your Base Pairing',
-        required: true,
-        options: [
-          { id: 'basmati-rice', name: 'Fragrant Spiced Basmati Rice', priceDelta: 0 },
-          { id: 'mac-cheese', name: 'Creamy Mac & Cheese', priceDelta: 0 },
-        ],
-      },
-      {
-        id: 'extra-lamb',
-        name: 'Add Extra Lamb',
-        required: false,
-        options: [
-          { id: 'none', name: 'No Extra Lamb', priceDelta: 0 },
-          { id: 'extra-shank', name: 'Add Extra Lamb Shank', priceDelta: 23.00 },
-        ],
-      },
-    ],
+    deliveryType: 'same-day',
+    leadTimeDays: 0,
+    variationGroups: [],
   },
   {
     id: 'rtom-quarter-chicken',
     name: 'Quarter Chicken',
-    description: 'Slow-smoked quarter chicken (leg & thigh) marinated 24 hours in artisan pitmaster spices, wood-smoked over glowing charcoal. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
+    description: 'Quarter chicken (leg & thigh) marinated in house spices and roasted until juicy. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
     price: 19.99,
     image: '/images/dishes/whole-leg-chicken.jpg',
     category: 'chicken',
@@ -72,7 +53,7 @@ export const DISHES: Dish[] = [
   {
     id: 'rtom-half-chicken',
     name: 'Half Chicken',
-    description: 'Half slow-smoked chicken, seasoned with signature rub and wood-smoked over glowing coals until juicy and tender. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
+    description: 'Half chicken, seasoned with signature rub and roasted until juicy and tender. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
     price: 26.39,
     image: 'https://wiszrmkaddpvxghizymi.supabase.co/storage/v1/object/public/dish_images/a9b8cb72-574f-4855-9c65-85f12e1048d5/half-chicken.jpg',
     category: 'chicken',
@@ -97,7 +78,7 @@ export const DISHES: Dish[] = [
   {
     id: 'rtom-full-chicken',
     name: 'Full Chicken',
-    description: 'Whole wood-smoked chicken feast, slow-roasted over real charcoal and hickory hardwood. Crafted for celebrations, family dinners, and gatherings. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
+    description: 'Whole roasted chicken feast. Made for celebrations, family dinners, and gatherings. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
     price: 48.99,
     image: 'https://wiszrmkaddpvxghizymi.supabase.co/storage/v1/object/public/dish_images/36441fdf-ff2a-44b3-81f9-c0dc15d0e6aa/full-chicken.jpg',
     category: 'chicken',
@@ -122,7 +103,7 @@ export const DISHES: Dish[] = [
   {
     id: 'rtom-beef-short-ribs-mac',
     name: 'Beef Short Ribs',
-    description: 'Tender, fall-off-the-bone beef short ribs slow-smoked over seasoned hardwood. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
+    description: 'Tender, fall-off-the-bone beef short ribs, slow-cooked until tender. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
     price: 49.99,
     image: '/images/dishes/beef-short-ribs-mac.jpg',
     category: 'beef',
@@ -147,7 +128,7 @@ export const DISHES: Dish[] = [
   {
     id: 'rtom-brisket-mac',
     name: 'Beef Brisket',
-    description: '14-hour hickory-smoked beef brisket with a peppery caramelized bark and rich smoke ring. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
+    description: 'Slow-cooked beef brisket with a peppery caramelized crust. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
     price: 38.00,
     image: '/images/dishes/brisket-mac.jpg',
     category: 'beef',
@@ -172,7 +153,7 @@ export const DISHES: Dish[] = [
   {
     id: 'rtom-beef-shank-mac',
     name: 'Beef Shank',
-    description: 'Slow-smoked whole bone-in beef shank glazed with savory smokehouse pan reduction. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
+    description: 'Braised whole bone-in beef shank glazed with a savory pan reduction. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
     price: 38.00,
     image: '/images/dishes/beef-shank-mac.jpg',
     category: 'beef',
@@ -197,7 +178,7 @@ export const DISHES: Dish[] = [
   {
     id: 'rtom-leg-of-lamb',
     name: 'Leg of Lamb',
-    description: "The pitmaster's grand feast. A whole bone-in leg of lamb slow-roasted for 8+ hours (serves 6–8). Perfect for major celebrations and parties. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.",
+    description: "The grand feast. A whole bone-in leg of lamb, slow-roasted (serves 6–8). Perfect for major celebrations and parties. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.",
     price: 199.99,
     image: '/images/dishes/leg-of-lamb.jpg',
     category: 'mutton',
@@ -235,7 +216,7 @@ export const DISHES: Dish[] = [
   {
     id: 'rtom-extra-mac',
     name: 'Extra Creamy Mac & Cheese',
-    description: 'Slow-baked macaroni enveloped in rich sharp aged cheddar and smoked gouda cheese sauce with a crispy toasted topping.',
+    description: 'Slow-baked macaroni enveloped in rich sharp aged cheddar and gouda cheese sauce with a crispy toasted topping.',
     price: 5.99,
     image: '/images/dishes/extra-mac-bowl.jpg',
     category: 'sides',
@@ -260,8 +241,8 @@ export const DISHES: Dish[] = [
   },
   {
     id: 'rtom-meat-jus',
-    name: 'Signature Smoked Meat Jus',
-    description: 'Velvety, slow-simmered reduction of hardwood-smoked bone broth and pan drippings seasoned with cracked black pepper and herbs. Perfect for dipping or drizzling over rice and barbecue.',
+    name: 'Signature Meat Jus',
+    description: 'Velvety, slow-simmered reduction of bone broth and pan drippings seasoned with cracked black pepper and herbs. Perfect for dipping or drizzling over rice and barbecue.',
     price: 2.99,
     image: '/images/dishes/meat-jus.jpg',
     category: 'sides',

@@ -130,7 +130,7 @@ export const Header: React.FC<HeaderProps> = ({
                 marginTop: 2,
               }}
             >
-              100% HALAL SMOKEHOUSE • EST. EDMONTON
+              100% HALAL BBQ • EDMONTON
             </div>
           </div>
         </div>
@@ -157,10 +157,7 @@ export const Header: React.FC<HeaderProps> = ({
             CATERING
           </button>
           <button onClick={() => handleNavClick('story')} style={navLinkStyle}>
-            PITMASTER STORY
-          </button>
-          <button onClick={() => handleNavClick('reviews')} style={navLinkStyle}>
-            REVIEWS
+            OUR PROMISE
           </button>
         </nav>
 
@@ -184,7 +181,7 @@ export const Header: React.FC<HeaderProps> = ({
               padding: '6px 12px',
               borderRadius: 'var(--radius-sm)',
             }}
-            title="Call Pitmaster to Order"
+            title="Call to Order"
           >
             <span>📞</span>
             <span className="phone-number">CALL: {BUSINESS_PHONE_DISPLAY}</span>
@@ -300,7 +297,7 @@ export const Header: React.FC<HeaderProps> = ({
             VISIT US
           </button>
           <button onClick={() => handleNavClick('menu')} style={mobileBtnStyle}>
-            SMOKEHOUSE MENU
+            OUR MENU
           </button>
           <button onClick={handleLambShankClick} style={{ ...mobileBtnStyle, color: 'var(--color-rust)' }}>
             🔥 LAMB SHANK FEAST
@@ -309,10 +306,7 @@ export const Header: React.FC<HeaderProps> = ({
             BBQ CATERING CALCULATOR
           </button>
           <button onClick={() => handleNavClick('story')} style={mobileBtnStyle}>
-            PITMASTER STORY
-          </button>
-          <button onClick={() => handleNavClick('reviews')} style={mobileBtnStyle}>
-            CUSTOMER REVIEWS
+            OUR PROMISE
           </button>
         </div>
       )}

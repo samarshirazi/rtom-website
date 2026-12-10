@@ -24,7 +24,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       >
         <img
           src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=2000&q=85"
-          alt="RTOM Barbecue Smokehouse Platter"
+          alt="RTOM BBQ Platter"
           style={{
             width: '100%',
             height: '100%',
@@ -56,15 +56,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             textTransform: 'uppercase',
           }}
         >
-          🪵 100% Halal Artisan Pitmaster BBQ • Delicacies for Celebrations & Events
+          🔥 100% Halal BBQ • Delivered Hot Across Edmonton
         </div>
       </div>
 
       {/* 2. Franklin BBQ Iconic Statement Press Quote Banner */}
       <div className="franklin-quote-banner">
         <div className="container">
-          <h2>“ARTISAN SLOW-SMOKED DELICACIES FOR CELEBRATIONS, PARTIES & SPECIAL GATHERINGS.”</h2>
-          <div className="attribution">— RTOM Pitmaster Smokehouse • Edmonton Metro</div>
+          <h2>“FALL-OFF-THE-BONE BRAISED LAMB SHANK OVER BIRYANI RICE, DELIVERED HOT TO YOUR DOOR.”</h2>
+          <div className="attribution">— RTOM BBQ • Edmonton</div>
         </div>
       </div>
 
@@ -81,7 +81,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 marginBottom: 16,
               }}
             >
-              SLOW-SMOKED DELICACIES FOR MEMORABLE CELEBRATIONS
+              HALAL BBQ, DELIVERED HOT IN EDMONTON
             </div>
             <p
               style={{
@@ -92,7 +92,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 marginBottom: 36,
               }}
             >
-              Real wood-fired smokehouse barbecue crafted with patience over seasoned hardwood coals. Every feast is smoked fresh to order with a <strong>minimum of 1 day advance notice</strong> for family celebrations, dinner parties, weekend gatherings, and special events. Fall-off-the-bone lamb shanks, whole charcoal chicken, and legendary pit platters.
+              Our star dish is the <strong>Braised Lamb Shank over Biryani Rice for $34</strong>: fall-off-the-bone tender, 100% halal, and delivered hot. <strong>Same-day orders welcome.</strong> Order in the RTOM app and pay by card in a few taps.
             </p>
 
             {/* CTAs */}
@@ -182,7 +182,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     Artisan Delicacy
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                    Real oak & hickory smoke
+                    Fall-off-the-bone tender
                   </div>
                 </div>
               </div>
@@ -199,10 +199,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span style={{ fontSize: '1.8rem' }}>📅</span>
                 <div>
                   <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.92rem', fontWeight: 700, textTransform: 'uppercase' }}>
-                    Min. 1 Day Notice
+                    Same-Day Delivery
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                    Smoked to order for your date
+                    Order today, eat today
                   </div>
                 </div>
               </div>
