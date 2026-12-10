@@ -462,7 +462,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </div>
                 </div>
                 <span style={{ background: 'var(--color-rust)', color: '#fff', fontSize: '0.68rem', fontWeight: 700, padding: '2px 6px', borderRadius: 4, textTransform: 'uppercase' }}>
-                  Rewards
+                  Card
                 </span>
               </div>
               <p style={{ fontSize: '0.82rem', fontFamily: 'var(--font-body)', color: 'var(--text-muted)', lineHeight: 1.4 }}>
