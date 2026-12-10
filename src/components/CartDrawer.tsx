@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import type { CartItem, Dish } from '../types';
 import { DISHES } from '../data/dishes';
-import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP } from '../lib/constants';
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP, getAppDishUrl } from '../lib/constants';
 import { useGoogleAddressAutocomplete } from '../lib/addressAutocomplete';
 import { submitWebsiteOrder } from '../lib/orderApi';
 import { fetchLiveDeliverySlots, type DeliverySlotRow } from '../lib/supabaseDishes';
@@ -458,7 +458,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span style={{ fontSize: '1.2rem' }}>🎁</span>
                   <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.95rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--color-rust)' }}>
-                    VIP App: 5% BBQ Cashback
+                    Fastest: Order in the App
                   </div>
                 </div>
                 <span style={{ background: 'var(--color-rust)', color: '#fff', fontSize: '0.68rem', fontWeight: 700, padding: '2px 6px', borderRadius: 4, textTransform: 'uppercase' }}>
@@ -466,16 +466,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </span>
               </div>
               <p style={{ fontSize: '0.82rem', fontFamily: 'var(--font-body)', color: 'var(--text-muted)', lineHeight: 1.4 }}>
-                Earn <strong>5% BBQ Cashback</strong>, enjoy wallet reload bonuses & track your pitmaster delivery live on <strong>app.rtombbq.ca</strong>.
+                Pay by card in one step, save your address and card for next time, and track your delivery live on <strong>app.rtombbq.ca</strong>.
               </p>
               <a
-                href="https://app.rtombbq.ca"
+                href={getAppDishUrl(cartItems[0]?.dishId)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-rust"
                 style={{ width: '100%', padding: '10px', fontSize: '0.88rem', textDecoration: 'none', justifyContent: 'center', fontWeight: 700 }}
               >
-                📱 Order on App & Earn Rewards ➔
+                💳 Pay by Card & Order (fastest) ➔
               </a>
             </div>
 
@@ -498,7 +498,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   📞 Prefer to Order by Phone?
                 </div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  Call pitmaster directly: <strong>{BUSINESS_PHONE_DISPLAY}</strong>
+                  Call or text us: <strong>{BUSINESS_PHONE_DISPLAY}</strong>
                 </div>
               </div>
               <a
@@ -512,7 +512,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 18, color: 'var(--text-dim)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'var(--font-heading)' }}>
               <div style={{ flex: 1, height: 1, background: 'var(--border-subtle)' }} />
-              <span>Option 2: WhatsApp Fast Order</span>
+              <span>Or order by WhatsApp</span>
               <div style={{ flex: 1, height: 1, background: 'var(--border-subtle)' }} />
             </div>
 
