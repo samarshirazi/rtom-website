@@ -1,5 +1,5 @@
 import React from 'react';
-import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL } from '../lib/constants';
+import { BUSINESS_TEL, getAppDishUrl } from '../lib/constants';
 
 type HeroSectionProps = {
   onExploreMenu: () => void;
@@ -95,46 +95,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               Our star dish is the <strong>Braised Lamb Shank over Biryani Rice for $34</strong>: fall-off-the-bone tender, 100% halal, and delivered hot. <strong>Same-day orders welcome.</strong> Order in the RTOM app and pay by card in a few taps.
             </p>
 
-            {/* CTAs */}
-            <div
-              style={{
-                display: 'flex',
-                gap: 16,
-                justifyContent: 'center',
-                flexWrap: 'wrap',
-                marginBottom: 48,
-              }}
-            >
+            {/* CTAs: one primary, one secondary, two small equal buttons */}
+            <div className="hero-ctas">
               <a
-                href="https://app.rtombbq.ca"
+                href={getAppDishUrl('rtom-lamb-shank')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-rust"
-                style={{ fontSize: '1rem', padding: '14px 28px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                className="btn btn-rust cta-full cta-primary"
               >
-                🔥 Order Online on App ➔
+                🔥 Order Now • $34
               </a>
-              <button
-                onClick={onExploreMenu}
-                className="btn btn-dark"
-                style={{ fontSize: '1rem', padding: '14px 24px' }}
-              >
-                📜 View Menu & Stories
+              <button onClick={onExploreMenu} className="btn btn-dark cta-full">
+                View Full Menu
               </button>
-              <button
-                onClick={onOpenCatering}
-                className="btn btn-outline"
-                style={{ fontSize: '1rem', padding: '14px 24px' }}
-              >
-                🍖 Catering Calculator
+              <button onClick={onOpenCatering} className="btn btn-outline cta-small">
+                🍖 Catering
               </button>
-              <a
-                href={BUSINESS_TEL}
-                className="btn btn-outline"
-                style={{ fontSize: '1rem', padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 6 }}
-                title="Call to Order directly"
-              >
-                <span>📞 Call: {BUSINESS_PHONE_DISPLAY}</span>
+              <a href={BUSINESS_TEL} className="btn btn-outline cta-small" title="Call to order">
+                📞 Call Us
               </a>
             </div>
 

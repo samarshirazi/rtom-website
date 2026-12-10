@@ -60,11 +60,12 @@ export const Header: React.FC<HeaderProps> = ({
           flexWrap: 'wrap',
         }}
       >
-        <span>🎁 RTOM VIP Rewards: Earn 5% BBQ Cashback & Track Orders Live</span>
+        <span>🎁 Earn 5% cashback in the RTOM app</span>
         <a
           href="https://app.rtombbq.ca"
           target="_blank"
           rel="noopener noreferrer"
+          className="banner-link"
           style={{
             color: '#FFE0B2',
             textDecoration: 'underline',
@@ -128,7 +129,9 @@ export const Header: React.FC<HeaderProps> = ({
                 textTransform: 'uppercase',
                 color: 'var(--color-rust)',
                 marginTop: 2,
+                whiteSpace: 'nowrap',
               }}
+              className="brand-sub"
             >
               100% HALAL BBQ • EDMONTON
             </div>
@@ -236,6 +239,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Mobile Hamburger Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             className="mobile-hamburger"
             style={{
               display: 'none',
@@ -316,7 +320,7 @@ export const Header: React.FC<HeaderProps> = ({
           .desktop-nav { display: none !important; }
           .phone-number { display: none; }
           .desktop-order-btn { display: none !important; }
-          .mobile-hamburger { display: block !important; }
+          .mobile-hamburger { display: inline-flex !important; }
         }
       `}</style>
     </header>
