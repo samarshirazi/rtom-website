@@ -3,8 +3,7 @@ import type { CartItem, Dish } from '../types';
 import { DISHES } from '../data/dishes';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP } from '../lib/constants';
 import { useGoogleAddressAutocomplete } from '../lib/addressAutocomplete';
-import { pushOrderToGhl } from '../lib/ghl';
-import { pushOrderToSupabase } from '../lib/supabaseOrders';
+import { submitWebsiteOrder } from '../lib/orderApi';
 import { fetchLiveDeliverySlots, type DeliverySlotRow } from '../lib/supabaseDishes';
 import { trackInitiateCheckout, trackPurchase } from '../lib/metaPixel';
 
@@ -213,8 +212,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
     const deliveryTypeNote = '🪵 *Order Policy: Advance Artisan Feast (Min. 1-Day Notice)*';
 
-    // 1. Push directly into Supabase (orders, order_items, addresses, profiles) for Chef Sam & Rider Routing
-    pushOrderToSupabase({
+    // 1. Save the order to Supabase (orders board, prep sheets, routes) and the GHL pipeline.
+    //    Runs server-side in api/order.ts so no secret keys ship to the browser.
+    submitWebsiteOrder({
       customerName,
       customerPhone,
       customerAddress,
@@ -227,23 +227,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         unitPrice: ci.unitPrice,
         selectedOptions: ci.selectedOptions,
       })),
-      subtotal,
-      deliveryFee,
-      grandTotal,
-      notes: deliveryTypeNote,
-    });
-
-    // 2. Push lead & order to GoHighLevel CRM (fire-and-forget)
-    pushOrderToGhl({
-      customerName,
-      customerPhone,
-      customerAddress,
-      deliveryDate,
-      timeSlot,
       itemsSummary,
       subtotal,
       deliveryFee,
       grandTotal,
+      notes: deliveryTypeNote,
       deliveryType: hasPreOrderItems ? 'pre-order' : 'same-day',
     });
 

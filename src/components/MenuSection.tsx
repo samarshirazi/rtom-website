@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import type { Dish } from '../types';
 import { DISHES } from '../data/dishes';
 import { fetchLiveSameDayStock } from '../lib/supabaseDishes';
-import { SUPABASE_DISH_MAP } from '../lib/supabaseOrders';
+import { SUPABASE_DISH_MAP } from '../lib/dishMap';
 import { getAppDishUrl } from '../lib/constants';
 
 type MenuSectionProps = {

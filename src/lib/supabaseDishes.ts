@@ -189,11 +189,6 @@ export async function fetchLiveDeliverySlots(): Promise<DeliverySlotRow[]> {
   }
 }
 
-export const SUPABASE_KEY =
-  import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY ||
-  import.meta.env.VITE_SUPABASE_ANON_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indpc3pybWthZGRwdnhnaGl6eW1pIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MDMwNTM3MSwiZXhwIjoyMDg1ODgxMzcxfQ.lFkEgmAEviTOD6hZ5E53_wlMdsMGBcoH8rRz74qOH1E';
-
 export const BUSINESS_TIMEZONE = 'America/Edmonton';
 
 export function getBusinessDateISO(date: Date = new Date()): string {
@@ -212,13 +207,8 @@ export function getBusinessDateISO(date: Date = new Date()): string {
 export async function fetchLiveSameDayStock(dateIso?: string): Promise<Record<string, number>> {
   try {
     const today = dateIso || getBusinessDateISO();
-    const url = `${SUPABASE_URL}/rest/v1/same_day_dish_stock?delivery_date=eq.${encodeURIComponent(today)}&select=dish_id,units_remaining`;
-    const res = await fetch(url, {
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-      },
-    });
+    // Read through our own server function so no privileged key is shipped to the browser.
+    const res = await fetch(`/api/stock?date=${encodeURIComponent(today)}`);
 
     if (!res.ok) {
       console.warn(`[Supabase Stock] Status ${res.status}`);

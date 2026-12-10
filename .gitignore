@@ -26,3 +26,7 @@ dist-ssr
 # Local test & seed scripts
 scripts/seed-showcase-orders.mjs
 scripts/test-total-system-suite.mjs
+
+# Secrets
+.env
+.env*.local

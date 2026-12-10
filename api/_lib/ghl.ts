@@ -1,14 +1,16 @@
 // GoHighLevel (GHL) Lead & Order Capture Service
-// Mirrors patterns from sibling repo delivery-guru with non-blocking fire-and-forget calls.
+// Runs inside Vercel serverless functions (api/order.ts, api/catering.ts) only.
 
 const GHL_API_BASE = 'https://services.leadconnectorhq.com';
 const GHL_API_VERSION = '2021-07-28';
 
-const LOCATION_ID = import.meta.env.VITE_GHL_LOCATION_ID || 'vbaHDSiuqbKNonTWfc3v';
-const API_TOKEN = import.meta.env.VITE_GHL_API_TOKEN || 'pit-71888f10-aaad-4772-8c9c-680643d353ea';
-const PIPELINE_ID = import.meta.env.VITE_GHL_PIPELINE_ID || '6we0uv8LHts7BaahbySK';
-const STAGE_NEW_LEAD = import.meta.env.VITE_GHL_STAGE_NEW_LEAD || '9a98c236-9d38-4fcb-95db-483f5eb0cdb3';
-const WEBHOOK_URL = import.meta.env.VITE_GHL_WEBHOOK_URL || '';
+// Server-only. Secrets come from Vercel env vars and are never sent to the browser.
+const env = (name: string): string => String(process.env[name] || '').trim();
+const LOCATION_ID = env('GHL_LOCATION_ID') || 'vbaHDSiuqbKNonTWfc3v';
+const API_TOKEN = env('GHL_API_TOKEN');
+const PIPELINE_ID = env('GHL_PIPELINE_ID') || '6we0uv8LHts7BaahbySK';
+const STAGE_NEW_LEAD = env('GHL_STAGE_NEW_LEAD') || '9a98c236-9d38-4fcb-95db-483f5eb0cdb3';
+const WEBHOOK_URL = env('GHL_WEBHOOK_URL');
 
 function splitName(fullName: string): { firstName: string; lastName: string } {
   const clean = (fullName || '').trim();
@@ -73,7 +75,7 @@ export async function pushOrderToGhl(payload: GhlOrderPayload): Promise<void> {
 
   // 1. Optional Inbound Webhook (GHL Automation Workflow trigger for instant SMS/alert)
   if (WEBHOOK_URL) {
-    fetch(WEBHOOK_URL, {
+    await fetch(WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -148,7 +150,7 @@ export async function pushCateringToGhl(payload: GhlCateringPayload): Promise<vo
   ];
 
   if (WEBHOOK_URL) {
-    fetch(WEBHOOK_URL, {
+    await fetch(WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

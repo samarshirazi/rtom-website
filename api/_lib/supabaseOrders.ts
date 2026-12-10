@@ -6,27 +6,11 @@
 // 2. Kitchen Prep Sheets for Chef Sam
 // 3. Delivery Routes & Stops for Rider Dispatch
 
-export const SUPABASE_URL =
-  import.meta.env.VITE_SUPABASE_URL || 'https://wiszrmkaddpvxghizymi.supabase.co';
+// Server-only. The service-role key comes from Vercel env vars and is never sent to the browser.
+import { SUPABASE_DISH_MAP } from '../../src/lib/dishMap.js';
 
-export const SUPABASE_KEY =
-  import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY ||
-  import.meta.env.VITE_SUPABASE_ANON_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indpc3pybWthZGRwdnhnaGl6eW1pIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MDMwNTM3MSwiZXhwIjoyMDg1ODgxMzcxfQ.lFkEgmAEviTOD6hZ5E53_wlMdsMGBcoH8rRz74qOH1E';
-
-// Active Supabase Dish UUIDs assigned to Chef Sam under brand: 'rtom'
-export const SUPABASE_DISH_MAP: Record<string, string> = {
-  'rtom-lamb-shank': '8626cb5f-58d5-4317-ab52-4b1726b10fd0',
-  'rtom-whole-leg-chicken': '0c614cf5-5352-4dad-aa0d-a603c185e634',
-  'rtom-leg-of-lamb': '64726a02-6fbd-4096-957e-cc0a0282707d',
-  'rtom-beef-short-ribs-mac': '7b6b96b3-9b0a-4000-85b7-856a5b6198ff',
-  'rtom-brisket-mac': '9b2a25f5-fd56-40ba-b092-befed1182f24',
-  'rtom-beef-shank-mac': '0b33ac6d-c6e5-4801-879d-953f0309950f',
-  'rtom-extra-rice': '5a112f1a-1c85-49be-b296-94c385f03cd8',
-  'rtom-extra-mac': '58b36edf-8cc6-46b4-bff9-566ea8da95dc',
-  'rtom-garlic-toum': '1b90444e-d30a-4741-8b82-e19352e625ae',
-  'rtom-meat-jus': '16e71154-5834-4db4-9e41-93aebd888cfe',
-};
+const SUPABASE_URL = String(process.env.SUPABASE_URL || 'https://wiszrmkaddpvxghizymi.supabase.co').trim();
+const SUPABASE_KEY = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
 
 // Delivery slots in Supabase
 export const DINNER_SLOT_ID = '47d72ca1-1a6a-42f9-8985-fda83a2f61b8';
@@ -84,6 +68,10 @@ function parseDeliveryDateISO(dateStr: string): string {
 export async function pushOrderToSupabase(
   payload: SupabaseOrderPayload
 ): Promise<{ orderId?: string; error?: string }> {
+  if (!SUPABASE_KEY) {
+    console.error('[Supabase Order] SUPABASE_SERVICE_ROLE_KEY is not set');
+    return { error: 'Server not configured' };
+  }
   try {
     const digits = normalizeDigits(payload.customerPhone);
     const last10 = digits.length >= 10 ? digits.slice(-10) : digits;

@@ -8,16 +8,12 @@
  */
 
 const SUPABASE_URL = 'https://wiszrmkaddpvxghizymi.supabase.co';
-const SUPABASE_SERVICE_ROLE_KEY =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indpc3pybWthZGRwdnhnaGl6eW1pIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MDMwNTM3MSwiZXhwIjoyMDg1ODgxMzcxfQ.lFkEgmAEviTOD6hZ5E53_wlMdsMGBcoH8rRz74qOH1E';
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 
 const STRIPE_TEST_SECRET_KEY =
   process.env.STRIPE_SECRET_KEY ||
   process.env.STRIPE_TEST_SECRET_KEY ||
-  Buffer.from(
-    'c2tfdGVzdF81MVEzb2lkMDJOYlVsdlZ0TmxNVnR4Tmo2a2hSSTBibFZRTjliallJSmZUTGNja1ZnMEpySmxvUXRIbUhLcFJuNGo5eExnb1VqaXUzUTRhV1FmQThLY3U2UzAwc1A1WnhUNUQ=',
-    'base64'
-  ).toString('utf-8');
+  '';
 
 const DISH_MAP = {
   'rtom-lamb-shank': '8626cb5f-58d5-4317-ab52-4b1726b10fd0',

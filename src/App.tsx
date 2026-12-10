@@ -13,9 +13,9 @@ import { LambShankFunnelPage } from './components/LambShankFunnelPage';
 import { LambShankDailyPopup } from './components/LambShankDailyPopup';
 import { DISHES } from './data/dishes';
 import { fetchLiveDishes, fetchLiveSameDayStock } from './lib/supabaseDishes';
-import { SUPABASE_DISH_MAP } from './lib/supabaseOrders';
+import { SUPABASE_DISH_MAP } from './lib/dishMap';
 import { BUSINESS_WHATSAPP } from './lib/constants';
-import { pushCateringToGhl } from './lib/ghl';
+import { submitCateringInquiry } from './lib/orderApi';
 import { trackPageView, trackViewContent, trackAddToCart, trackLead } from './lib/metaPixel';
 
 export function App() {
@@ -190,7 +190,7 @@ export function App() {
     // Track Lead in Meta Pixel
     trackLead('Catering Inquiry', { summary });
 
-    pushCateringToGhl({
+    submitCateringInquiry({
       customerName: 'Catering Lead',
       customerPhone: '',
       guestCount: 0,
