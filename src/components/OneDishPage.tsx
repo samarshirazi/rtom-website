@@ -1,3 +1,4 @@
+import { optimizedImage } from '../lib/img';
 import { useEffect, useState } from 'react';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP, getAppDishUrl } from '../lib/constants';
 import { fetchLiveDishes } from '../lib/supabaseDishes';
@@ -67,7 +68,7 @@ function MoreDishes() {
         color: 'inherit',
       }}
     >
-      <img src={d.image} alt={d.name} loading="lazy" style={{ width: 84, height: 84, objectFit: 'cover', borderRadius: 10, flexShrink: 0 }} />
+      <img src={optimizedImage(d.image, 256)} alt={d.name} loading="lazy" style={{ width: 84, height: 84, objectFit: 'cover', borderRadius: 10, flexShrink: 0 }} />
       <div style={{ flex: 1, minWidth: 0, fontFamily: 'var(--font-sans)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
           <strong style={{ color: 'var(--text-dark)' }}>{d.name}</strong>
@@ -144,7 +145,7 @@ export function OneDishPage() {
 
       <main style={{ flex: 1, maxWidth: 720, width: '100%', margin: '0 auto', padding: '20px 16px 40px' }}>
         <img
-          src="/images/dishes/lamb-shank.jpg"
+          src={optimizedImage('/images/dishes/lamb-shank.jpg', 1080)}
           alt={DISH_NAME}
           style={{ width: '100%', aspectRatio: '4 / 3', maxHeight: '46vh', objectFit: 'cover', borderRadius: 16, boxShadow: 'var(--shadow-lg)' }}
         />

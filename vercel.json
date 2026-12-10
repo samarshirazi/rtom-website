@@ -1,5 +1,14 @@
 {
+  "images": {
+    "sizes": [256, 640, 1080],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 86400,
+    "remotePatterns": [
+      { "protocol": "https", "hostname": "wiszrmkaddpvxghizymi.supabase.co", "pathname": "/storage/v1/object/public/**" }
+    ],
+    "localPatterns": [{ "pathname": "^/images/.*$" }]
+  },
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|_vercel/).*)", "destination": "/index.html" }
   ]
 }

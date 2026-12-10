@@ -1,3 +1,4 @@
+import { optimizedImage } from '../lib/img';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import type { CartItem, Dish } from '../types';
 import { DISHES } from '../data/dishes';
@@ -381,7 +382,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     }}
                   >
                     <img
-                      src={item.image}
+                      src={optimizedImage(item.image, 256)}
+                      loading="lazy"
                       alt={item.name}
                       style={{ width: 68, height: 68, borderRadius: 'var(--radius-sm)', objectFit: 'cover' }}
                     />

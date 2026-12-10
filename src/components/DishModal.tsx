@@ -1,3 +1,4 @@
+import { optimizedImage } from '../lib/img';
 import React, { useState, useEffect } from 'react';
 import type { Dish } from '../types';
 import { getAppDishUrl } from '../lib/constants';
@@ -91,7 +92,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, remainingStock, onCl
       >
         {/* Header Image */}
         <div style={{ position: 'relative', height: 200, borderRadius: 'var(--radius-sm)', overflow: 'hidden', marginBottom: 20 }}>
-          <img src={dish.image} alt={dish.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img src={optimizedImage(dish.image, 1080)} alt={dish.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           <button
             onClick={onClose}
             style={{
