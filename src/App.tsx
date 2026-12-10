@@ -1,20 +1,298 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import type { CartItem, Dish } from './types';
+import { Header } from './components/Header';
+import { HeroSection } from './components/HeroSection';
+import { MenuSection } from './components/MenuSection';
+import { DishModal } from './components/DishModal';
+import { CateringCalculator } from './components/CateringCalculator';
+import { StorySection } from './components/StorySection';
+import { CartDrawer } from './components/CartDrawer';
+import { InstallBanner } from './components/InstallBanner';
+import { Footer } from './components/Footer';
 import { OneDishPage } from './components/OneDishPage';
-import { trackPageView } from './lib/metaPixel';
+import { LambShankDailyPopup } from './components/LambShankDailyPopup';
+import { DISHES } from './data/dishes';
+import { fetchLiveDishes, fetchLiveSameDayStock } from './lib/supabaseDishes';
+import { SUPABASE_DISH_MAP } from './lib/dishMap';
+import { BUSINESS_WHATSAPP } from './lib/constants';
+import { submitCateringInquiry } from './lib/orderApi';
+import { trackPageView, trackViewContent, trackAddToCart, trackLead } from './lib/metaPixel';
 
-// RTOM sells one dish for now (braised lamb shank over biryani, $34).
-// Every path, including the /lamb-shank ad landing page, shows the same
-// one-dish page, and ordering happens in the app (app.rtombbq.ca).
-// The old multi-dish storefront components are kept in src/components for
-// when the menu grows again.
 export function App() {
+  const [dishes, setDishes] = useState<Dish[]>(DISHES);
+  const [todayStock, setTodayStock] = useState<Record<string, number>>({});
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [selectedDishModal, setSelectedDishModal] = useState<Dish | null>(null);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // Load live dishes and live stock from Supabase in background
   useEffect(() => {
-    trackPageView('One Dish Landing');
+    fetchLiveDishes().then((live) => {
+      if (live && live.length > 0) {
+        setDishes(live);
+      }
+    });
+    fetchLiveSameDayStock().then((stock) => {
+      if (stock) {
+        setTodayStock(stock);
+      }
+    });
   }, []);
+
+  const getDishRemainingStock = (dish: Dish | null): number | null => {
+    if (!dish || !todayStock) return null;
+    if (todayStock[dish.id] !== undefined) return todayStock[dish.id];
+    const uuid = SUPABASE_DISH_MAP[dish.id];
+    if (uuid && todayStock[uuid] !== undefined) return todayStock[uuid];
+    const lower = dish.name.toLowerCase();
+    for (const [stockDishId, remaining] of Object.entries(todayStock)) {
+      if (lower.includes('lamb shank') && !lower.includes('beef shank') && stockDishId === '8626cb5f-58d5-4317-ab52-4b1726b10fd0') {
+        return remaining;
+      }
+      if (lower.includes('chicken') && stockDishId === '0c614cf5-5352-4dad-aa0d-a603c185e634') {
+        return remaining;
+      }
+    }
+    return null;
+  };
+
+  // Routing state: 'home' or 'lamb-shank'
+  const [currentView, setCurrentView] = useState<'home' | 'lamb-shank'>(() => {
+    if (typeof window === 'undefined') return 'home';
+    const p = window.location.pathname.toLowerCase();
+    const h = window.location.hash.toLowerCase();
+    return p === '/lamb-shank' || p === '/lamb-shank-on-rice' || h === '#lamb-shank'
+      ? 'lamb-shank'
+      : 'home';
+  });
+
+  // Sync browser back/forward buttons and hash navigation
+  useEffect(() => {
+    const handlePopState = () => {
+      const p = window.location.pathname.toLowerCase();
+      const h = window.location.hash.toLowerCase();
+      if (p === '/lamb-shank' || p === '/lamb-shank-on-rice' || h === '#lamb-shank') {
+        setCurrentView('lamb-shank');
+      } else {
+        setCurrentView('home');
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handlePopState);
+    };
+  }, []);
+
+  // Track page view on currentView change
+  useEffect(() => {
+    trackPageView(currentView === 'lamb-shank' ? 'Lamb Shank Landing Page' : 'Storefront Home');
+  }, [currentView]);
+
+  // Track ViewContent when dish modal is opened
+  useEffect(() => {
+    if (selectedDishModal) {
+      trackViewContent(selectedDishModal);
+    }
+  }, [selectedDishModal]);
+
+  const handleNavigateToLambShank = () => {
+    window.history.pushState(null, '', '/lamb-shank');
+    setCurrentView('lamb-shank');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBackToHome = () => {
+    window.history.pushState(null, '', '/');
+    setCurrentView('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigateSection = (sectionId: string) => {
+    if (currentView !== 'home') {
+      handleBackToHome();
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+      return;
+    }
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleAddToCart = (
+    dish: Dish,
+    quantity: number,
+    selectedOptions: { groupId: string; groupName: string; optionId: string; optionName: string; priceDelta: number }[],
+    unitPrice: number
+  ) => {
+    const cartId = `${dish.id}-${selectedOptions.map((o) => o.optionId).sort().join('-') || 'default'}`;
+
+    setCartItems((prev) => {
+      const existingIndex = prev.findIndex((item) => item.cartId === cartId);
+      if (existingIndex >= 0) {
+        const updated = [...prev];
+        const newQty = updated[existingIndex].quantity + quantity;
+        updated[existingIndex] = {
+          ...updated[existingIndex],
+          quantity: newQty,
+          itemTotal: newQty * unitPrice,
+        };
+        return updated;
+      }
+
+      const newItem: CartItem = {
+        cartId,
+        dishId: dish.id,
+        name: dish.name,
+        basePrice: dish.price,
+        unitPrice,
+        quantity,
+        selectedOptions,
+        portionSize: dish.portionSize,
+        itemTotal: quantity * unitPrice,
+        image: dish.image,
+      };
+      return [...prev, newItem];
+    });
+
+    // Track AddToCart in Meta Pixel
+    trackAddToCart({
+      id: dish.id,
+      name: dish.name,
+      price: unitPrice,
+      quantity,
+    });
+
+    setIsCartOpen(true);
+  };
+
+  const handleUpdateQuantity = (cartId: string, newQty: number) => {
+    if (newQty <= 0) {
+      setCartItems((prev) => prev.filter((item) => item.cartId !== cartId));
+    } else {
+      setCartItems((prev) =>
+        prev.map((item) => (item.cartId === cartId ? { ...item, quantity: newQty, itemTotal: newQty * item.unitPrice } : item))
+      );
+    }
+  };
+
+  const handleClearCart = () => {
+    setCartItems([]);
+  };
+
+  const handleOpenCateringInquiry = (summary: string) => {
+    // Track Lead in Meta Pixel
+    trackLead('Catering Inquiry', { summary });
+
+    submitCateringInquiry({
+      customerName: 'Catering Lead',
+      customerPhone: '',
+      guestCount: 0,
+      notes: summary,
+    });
+    const encoded = encodeURIComponent(summary);
+    window.open(`${BUSINESS_WHATSAPP}?text=${encoded}`, '_blank');
+  };
+
+  const cartItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg-cream)' }}>
-      <OneDishPage />
+      {/* Install Banner */}
+      <InstallBanner />
+
+      {/* Header: Rendered on home view; Funnel Page uses its own unified sticky funnel header to prevent double-header collisions */}
+      {currentView === 'home' && (
+        <Header
+          cartItemCount={cartItemCount}
+          onOpenCart={() => setIsCartOpen(true)}
+          onNavigateSection={handleNavigateSection}
+          onNavigateToLambShank={handleNavigateToLambShank}
+        />
+      )}
+
+      {/* Main Content: Either Funnel Page OR Storefront */}
+      {currentView === 'lamb-shank' ? (
+        <main style={{ flex: 1 }}>
+          <OneDishPage />
+        </main>
+      ) : (
+        <main style={{ flex: 1 }}>
+          <HeroSection
+            onExploreMenu={() => handleNavigateSection('menu')}
+            onOpenCatering={() => handleNavigateSection('catering')}
+          />
+
+          <MenuSection
+            dishes={dishes}
+            todayStock={todayStock}
+            onSelectDish={(dish) => setSelectedDishModal(dish)}
+            onNavigateToLambShank={handleNavigateToLambShank}
+          />
+
+          <CateringCalculator onOpenInquiry={handleOpenCateringInquiry} />
+
+          <StorySection />
+        </main>
+      )}
+
+      {/* Footer */}
+      <Footer onNavigateSection={handleNavigateSection} />
+
+      {/* Dish Customization Modal */}
+      {selectedDishModal && (
+        <DishModal
+          key={selectedDishModal.id}
+          dish={selectedDishModal}
+          remainingStock={getDishRemainingStock(selectedDishModal)}
+          onClose={() => setSelectedDishModal(null)}
+          onAddToCart={handleAddToCart}
+        />
+      )}
+
+      {/* Cart Slide-Over Drawer */}
+      <CartDrawer
+        isOpen={isCartOpen}
+        onClose={() => setIsCartOpen(false)}
+        cartItems={cartItems}
+        onUpdateQuantity={handleUpdateQuantity}
+        onClearCart={handleClearCart}
+        dishes={dishes}
+      />
+
+      {/* Daily Lamb Shank Special Popup Announcement */}
+      {currentView === 'home' && (
+        <LambShankDailyPopup
+          onViewFeast={handleNavigateToLambShank}
+          onQuickAdd={() => {
+            const shank =
+              dishes.find(
+                (d) => d.id === 'rtom-lamb-shank' || d.name.toLowerCase().includes('lamb shank')
+              ) || dishes[0];
+            const firstGroup = shank.variationGroups?.[0];
+            const defaultBase = firstGroup?.options?.[0];
+            const selectedOpts =
+              firstGroup && defaultBase
+                ? [
+                    {
+                      groupId: firstGroup.id,
+                      groupName: firstGroup.name,
+                      optionId: defaultBase.id,
+                      optionName: defaultBase.name,
+                      priceDelta: defaultBase.priceDelta,
+                    },
+                  ]
+                : [];
+            handleAddToCart(shank, 1, selectedOpts, shank.price + (defaultBase?.priceDelta || 0));
+          }}
+        />
+      )}
     </div>
   );
 }
