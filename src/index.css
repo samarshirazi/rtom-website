@@ -295,3 +295,61 @@ h1, h2, h3, h4, h5, h6 {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Hero call-to-action group: equal heights, clear primary/secondary */
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.hero-ctas .btn {
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+.hero-ctas .btn-outline { border-width: 2px; }
+
+/* Tap targets: at least 44x44 px */
+.banner-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+}
+.mobile-hamburger {
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .hero-ctas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 40px;
+  }
+  .hero-ctas .btn {
+    width: 100%;
+    padding: 0 12px;
+    white-space: normal;
+  }
+  .hero-ctas .cta-full { grid-column: 1 / -1; }
+  .hero-ctas .cta-primary { min-height: 56px; font-size: 1.1rem; }
+  .hero-ctas .cta-small { min-height: 48px; font-size: 0.92rem; }
+  .brand-sub { letter-spacing: 0.06em !important; }
+  .phone-link {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+}
+
+/* Small buttons and filter chips: 44 px tap height */
+.btn-sm, .chip-btn { min-height: 44px; }

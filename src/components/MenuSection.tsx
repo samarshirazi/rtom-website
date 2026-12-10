@@ -62,7 +62,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
     (d.name.toLowerCase().includes('lamb shank') && !d.name.toLowerCase().includes('beef'));
 
   const categories = [
-    { key: 'all', label: 'ALL DELICACIES', icon: '🔥' },
+    { key: 'all', label: 'ALL', icon: '🔥' },
     { key: 'mutton', label: 'MUTTON & LAMB', icon: '🍖' },
     { key: 'chicken', label: 'CHICKEN', icon: '🍗' },
     { key: 'beef', label: 'BEEF SPECIALS', icon: '🥩' },
@@ -482,7 +482,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                             fontWeight: 700,
                           }}
                         >
-                          <span>📖 Story</span>
+                          <span>Details</span>
                         </button>
                         <a
                           href={getAppDishUrl('rtom-lamb-shank')}
@@ -499,7 +499,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                             gap: 4,
                           }}
                         >
-                          <span>Order on App ➔</span>
+                          <span>Order ➔</span>
                         </a>
                       </div>
                     ) : (
@@ -511,7 +511,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                           style={{ fontSize: '0.8rem', padding: '8px 10px', color: 'var(--text-dark)' }}
                           title="View dish details"
                         >
-                          <span>📖 Story</span>
+                          <span>Details</span>
                         </button>
                         <a
                           href={getAppDishUrl(dish.id)}
@@ -528,7 +528,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                             gap: 4,
                           }}
                         >
-                          <span>Order on App ➔</span>
+                          <span>Order ➔</span>
                         </a>
                       </div>
                     )}
@@ -691,7 +691,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                 <button
                   key={cat.key}
                   onClick={() => setSelectedCategory(cat.key)}
-                  className="btn"
+                  className="btn chip-btn"
                   style={{
                     padding: '8px 18px',
                     fontSize: '0.85rem',
