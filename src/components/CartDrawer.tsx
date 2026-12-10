@@ -180,7 +180,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   }, [availableSlots, timeSlot]);
 
   const subtotal = cartItems.reduce((sum, item) => sum + item.itemTotal, 0);
-  const deliveryFee = subtotal === 0 ? 0 : subtotal >= 40 ? 0 : 5.00;
+  // Free within 5 km of the kitchen, flat $5 beyond. The site can't measure
+  // distance, so the WhatsApp total excludes it and we confirm on WhatsApp.
+  const deliveryFee = 0;
   const grandTotal = subtotal + deliveryFee;
 
   // Track InitiateCheckout when cart drawer opens with items
@@ -257,7 +259,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     });
 
     // 4. Open WhatsApp order dispatch
-    const whatsappMessage = `🔥 *NEW RTOM BBQ ORDER*\n\n👤 *Customer:* ${customerName}\n📞 *Phone:* ${customerPhone}\n📍 *Address:* ${customerAddress}\n📅 *Delivery Date:* ${deliveryDate}\n⏰ *Time Slot:* ${timeSlot}\n${deliveryTypeNote}\n\n*Order Items:*\n${itemsSummary}\n\n💵 *Subtotal:* $${subtotal.toFixed(2)}\n🚚 *Delivery:* $${deliveryFee.toFixed(2)}\n💰 *Grand Total:* $${grandTotal.toFixed(2)}`;
+    const whatsappMessage = `🔥 *NEW RTOM BBQ ORDER*\n\n👤 *Customer:* ${customerName}\n📞 *Phone:* ${customerPhone}\n📍 *Address:* ${customerAddress}\n📅 *Delivery Date:* ${deliveryDate}\n⏰ *Time Slot:* ${timeSlot}\n${deliveryTypeNote}\n\n*Order Items:*\n${itemsSummary}\n\n💵 *Subtotal:* $${subtotal.toFixed(2)}\n🚚 *Delivery:* Free within 5 km ($5 beyond)\n💰 *Grand Total:* $${grandTotal.toFixed(2)}`;
 
     const encoded = encodeURIComponent(whatsappMessage);
     window.open(`${BUSINESS_WHATSAPP}?text=${encoded}`, '_blank');
@@ -652,8 +654,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <span style={{ fontWeight: 600, color: 'var(--text-dark)' }}>${subtotal.toFixed(2)}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: 10 }}>
-                  <span>Delivery Fee {subtotal >= 40 && <span style={{ color: 'var(--color-rust)', fontWeight: 600 }}>(Free Over $40!)</span>}</span>
-                  <span style={{ fontWeight: 600, color: 'var(--text-dark)' }}>${deliveryFee.toFixed(2)}</span>
+                  <span>Delivery</span>
+                  <span style={{ fontWeight: 600, color: 'var(--text-dark)', textAlign: 'right' }}>Free within 5 km<br /><span style={{ fontWeight: 400, fontSize: '0.8rem' }}>$5 beyond, we confirm on WhatsApp</span></span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.4rem', fontFamily: 'var(--font-woodcut)', color: 'var(--text-dark)', borderTop: '1px solid var(--border-subtle)', paddingTop: 10 }}>
                   <span>Total Amount</span>
