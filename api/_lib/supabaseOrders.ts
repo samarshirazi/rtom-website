@@ -118,10 +118,12 @@ export async function pushOrderToSupabase(
       if (createAuthRes.ok) {
         const authData = await createAuthRes.json();
         userId = authData?.id || authData?.user?.id;
+      } else {
+        console.error('[Supabase Order] Auth user create failed:', createAuthRes.status, await createAuthRes.text());
       }
 
       if (userId) {
-        await fetch(`${SUPABASE_URL}/rest/v1/profiles`, {
+        const profileRes = await fetch(`${SUPABASE_URL}/rest/v1/profiles`, {
           method: 'POST',
           headers: {
             ...supabaseHeaders(SUPABASE_KEY),
@@ -135,9 +137,14 @@ export async function pushOrderToSupabase(
             role: 'customer',
             brand: 'rtom',
             dietary_preference: 'non-veg',
-            customer_status: 'regular',
+            customer_status: 'active',
           }),
         });
+        if (!profileRes.ok) {
+          // Without a profile the address/order inserts fail on their foreign keys.
+          console.error('[Supabase Order] Profile insert failed:', await profileRes.text());
+          return { error: 'Customer profile insert failed' };
+        }
       }
     }
 
@@ -177,7 +184,7 @@ export async function pushOrderToSupabase(
     }
 
     if (!addressId) {
-      console.warn('[Supabase Order] Address creation failed');
+      console.error('[Supabase Order] Address creation failed:', addrRes.ok ? 'no id returned' : await addrRes.text());
       return { error: 'Address creation failed' };
     }
 

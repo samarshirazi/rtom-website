@@ -47,9 +47,28 @@ function postJson(path: string, body: unknown): void {
   }).catch((err) => console.warn(`[${path}] Non-blocking push skipped:`, err));
 }
 
-/** Saves the order to Supabase and the GHL pipeline (fire-and-forget). */
-export function submitWebsiteOrder(payload: WebsiteOrderPayload): void {
-  postJson('/api/order', payload);
+/**
+ * Saves the order to Supabase (orders board). Resolves true only when the server
+ * confirms the order was stored, so the UI never claims a save that failed.
+ */
+export async function submitWebsiteOrder(payload: WebsiteOrderPayload): Promise<boolean> {
+  try {
+    const res = await fetch('/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    });
+    if (!res.ok) {
+      console.warn('[/api/order] Order not saved:', res.status);
+      return false;
+    }
+    const data = await res.json().catch(() => null);
+    return Boolean(data?.ok && data?.orderId);
+  } catch (err) {
+    console.warn('[/api/order] Order not saved:', err);
+    return false;
+  }
 }
 
 /** Saves a catering inquiry to GHL (fire-and-forget). */

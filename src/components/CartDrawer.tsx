@@ -27,9 +27,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const findDish = (dishId: string) =>
     dishes.find((d) => d.id === dishId) || DISHES.find((d) => d.id === dishId);
 
+  // Calendar date in the customer's own timezone. toISOString() uses UTC, which in
+  // Edmonton evenings is already the next day and shifted every delivery date by one.
+  const toLocalIso = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
-  const tomorrowStr = tomorrow.toISOString().split('T')[0];
+  const tomorrowStr = toLocalIso(tomorrow);
 
   const cartDishes = useMemo(() => {
     return cartItems.map((item) => findDish(item.dishId)).filter(Boolean) as Dish[];
@@ -59,7 +64,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     for (let offset = 1; offset <= 35; offset++) {
       const candidate = new Date(now);
       candidate.setDate(now.getDate() + offset);
-      const iso = candidate.toISOString().split('T')[0];
+      const iso = toLocalIso(candidate);
       const dow = candidate.getDay() === 0 ? 7 : candidate.getDay(); // 1=Mon..7=Sun
 
       const isValid = cartDishes.every((dish) => {
@@ -100,6 +105,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [customerPhone, setCustomerPhone] = useState('');
   const [customerAddress, setCustomerAddress] = useState('');
   const [orderPlacedSuccess, setOrderPlacedSuccess] = useState(false);
+  // 'saving' while /api/order runs, then 'saved' or 'failed'.
+  const [orderSaveState, setOrderSaveState] = useState<'saving' | 'saved' | 'failed'>('saving');
 
   // Google Address Autocomplete
   const addressInputRef = useRef<HTMLInputElement | null>(null);
@@ -214,6 +221,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
     // 1. Save the order to Supabase (orders board, prep sheets, routes) and the GHL pipeline.
     //    Runs server-side in api/order.ts so no secret keys ship to the browser.
+    setOrderSaveState('saving');
     submitWebsiteOrder({
       customerName,
       customerPhone,
@@ -233,7 +241,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       grandTotal,
       notes: deliveryTypeNote,
       deliveryType: hasPreOrderItems ? 'pre-order' : 'same-day',
-    });
+    }).then((saved) => setOrderSaveState(saved ? 'saved' : 'failed'));
 
     // 3. Track Purchase event in Meta Pixel
     trackPurchase({
@@ -311,13 +319,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           <div style={{ padding: '40px 24px', textAlign: 'center', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
             <span style={{ fontSize: '3.5rem', marginBottom: 16 }}>🎉</span>
             <h3 style={{ fontSize: '1.6rem', fontFamily: 'var(--font-woodcut)', marginBottom: 8, color: 'var(--color-rust)' }}>
-              ORDER RECEIVED & DISPATCHED!
+              {orderSaveState === 'saved' ? 'ORDER RECEIVED!' : 'ALMOST DONE!'}
             </h3>
-            <div style={{ background: '#E8F5E9', border: '1px solid #A5D6A7', color: '#1B5E20', padding: '10px 14px', borderRadius: 6, fontSize: '0.84rem', fontWeight: 600, marginBottom: 16 }}>
-              ✓ Synced with Smokehouse Kitchen Schedule
-            </div>
+            {orderSaveState === 'saving' && (
+              <div style={{ background: '#FFF8E1', border: '1px solid #FFE082', color: '#795548', padding: '10px 14px', borderRadius: 6, fontSize: '0.84rem', fontWeight: 600, marginBottom: 16 }}>
+                Saving your order…
+              </div>
+            )}
+            {orderSaveState === 'saved' && (
+              <div style={{ background: '#E8F5E9', border: '1px solid #A5D6A7', color: '#1B5E20', padding: '10px 14px', borderRadius: 6, fontSize: '0.84rem', fontWeight: 600, marginBottom: 16 }}>
+                ✓ Saved to our order schedule
+              </div>
+            )}
             <p style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-body)', fontSize: '0.92rem', marginBottom: 24, lineHeight: 1.6 }}>
-              Your order is securely registered in our kitchen database and WhatsApp dispatch receipt has been opened. Our pitmaster team will prepare your slow-smoked cuts for your scheduled slot.
+              {orderSaveState === 'failed'
+                ? 'Please press Send in the WhatsApp chat that just opened. That message is your order, and we confirm it there. If WhatsApp did not open, call or text (825) 250-8534.'
+                : 'Please press Send in the WhatsApp chat that just opened so we can confirm your order and delivery time.'}
             </p>
             <button
               onClick={() => {
