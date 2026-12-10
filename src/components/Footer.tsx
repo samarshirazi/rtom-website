@@ -94,7 +94,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <button onClick={() => onNavigateSection('hero')} style={footerLinkStyle}>
-                VISIT US & HIGHLIGHTS
+                QUICK LINKS
               </button>
               <button onClick={() => onNavigateSection('menu')} style={footerLinkStyle}>
                 OUR MENU

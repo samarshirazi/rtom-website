@@ -371,26 +371,6 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     </p>
 
                     {/* Add-on / Pairing callouts */}
-                    {isLambShankDish(dish) && (
-                      <div
-                        style={{
-                          background: 'rgba(217, 101, 43, 0.08)',
-                          border: '1px dashed #D9652B',
-                          borderRadius: 6,
-                          padding: '6px 10px',
-                          fontSize: '0.78rem',
-                          color: '#B45309',
-                          fontWeight: 700,
-                          marginBottom: 14,
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 6,
-                        }}
-                      >
-                        <span>🔥</span>
-                        <span>Party Add-On: Add Extra Lamb Shank for +$23.00</span>
-                      </div>
-                    )}
                     {(dish.id === 'rtom-chicken-leg' || dish.name.toLowerCase().includes('quarter chicken')) && (
                       <div
                         style={{

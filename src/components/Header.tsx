@@ -145,7 +145,7 @@ export const Header: React.FC<HeaderProps> = ({
           }}
         >
           <button onClick={() => handleNavClick('hero')} style={navLinkStyle}>
-            VISIT US
+            HOME
           </button>
           <button onClick={() => handleNavClick('menu')} style={navLinkStyle}>
             MENU
@@ -294,7 +294,7 @@ export const Header: React.FC<HeaderProps> = ({
             📞 Call to Order: {BUSINESS_PHONE_DISPLAY}
           </a>
           <button onClick={() => handleNavClick('hero')} style={mobileBtnStyle}>
-            VISIT US
+            HOME
           </button>
           <button onClick={() => handleNavClick('menu')} style={mobileBtnStyle}>
             OUR MENU
