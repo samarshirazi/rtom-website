@@ -1,3 +1,4 @@
+import { optimizedImage } from '../lib/img';
 import React, { useState, useMemo, useEffect } from 'react';
 import type { Dish } from '../types';
 import { DISHES } from '../data/dishes';
@@ -116,8 +117,10 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                   title={isLambShankDish(dish) ? 'Click to view 5-Hour Lamb Shank Feast Story' : undefined}
                 >
                   <img
-                    src={dish.image}
+                    src={optimizedImage(dish.image, 640)}
                     alt={dish.name}
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       width: '100%',
                       height: '100%',

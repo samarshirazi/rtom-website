@@ -32,7 +32,7 @@ export const StorySection: React.FC = () => {
                 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80"
+                  src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=70"
                   alt="RTOM BBQ halal plates"
                   style={{
                     width: '100%',
