@@ -83,7 +83,7 @@ export function OneDishPage() {
         <img
           src="/images/dishes/lamb-shank.jpg"
           alt={DISH_NAME}
-          style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: 16, boxShadow: 'var(--shadow-lg)' }}
+          style={{ width: '100%', aspectRatio: '4 / 3', maxHeight: '46vh', objectFit: 'cover', borderRadius: 16, boxShadow: 'var(--shadow-lg)' }}
         />
 
         <section style={{ textAlign: 'center', padding: '22px 4px 8px' }}>
