@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP, getAppDishUrl } from '../lib/constants';
+import { fetchLiveDishes } from '../lib/supabaseDishes';
+import type { Dish } from '../types';
 import { trackInitiateCheckout } from '../lib/metaPixel';
 
 // The one dish RTOM sells right now. The app (app.rtombbq.ca) is the only
@@ -32,6 +35,66 @@ function OrderButton({ label = 'Order now' }: { label?: string }) {
     >
       {label} · ${DISH_PRICE}
     </a>
+  );
+}
+
+
+function MoreDishes() {
+  const [dishes, setDishes] = useState<Dish[]>([]);
+  useEffect(() => {
+    fetchLiveDishes().then((list) => {
+      // Only live dishes (UUID ids), never the shank shown above.
+      setDishes((list || []).filter((d) => /^[0-9a-f-]{36}$/i.test(d.id) && d.id !== DISH_ID));
+    });
+  }, []);
+  if (dishes.length === 0) return null;
+  const mains = dishes.filter((d) => d.category !== 'sides');
+  const sides = dishes.filter((d) => d.category === 'sides');
+  const card = (d: Dish) => (
+    <a
+      key={d.id}
+      href={getAppDishUrl(d.id)}
+      onClick={() => trackInitiateCheckout([{ dishId: d.id, name: d.name, unitPrice: d.price, quantity: 1 }], d.price)}
+      style={{
+        display: 'flex',
+        gap: 12,
+        alignItems: 'center',
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border-card)',
+        borderRadius: 12,
+        padding: 10,
+        textDecoration: 'none',
+        color: 'inherit',
+      }}
+    >
+      <img src={d.image} alt={d.name} loading="lazy" style={{ width: 84, height: 84, objectFit: 'cover', borderRadius: 10, flexShrink: 0 }} />
+      <div style={{ flex: 1, minWidth: 0, fontFamily: 'var(--font-sans)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+          <strong style={{ color: 'var(--text-dark)' }}>{d.name}</strong>
+          <strong style={{ color: 'var(--color-rust)', whiteSpace: 'nowrap' }}>${d.price.toFixed(2)}</strong>
+        </div>
+        <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: 3, lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+          {d.description}
+        </div>
+        <div style={{ fontSize: '0.8rem', color: 'var(--text-dim)', marginTop: 4 }}>
+          {d.portionSize}{d.leadTimeDays && d.leadTimeDays > 0 ? ' · order a day ahead' : ''} · <span style={{ color: 'var(--color-rust)', fontWeight: 700 }}>Order →</span>
+        </div>
+      </div>
+    </a>
+  );
+  return (
+    <section id="menu" style={{ margin: '30px 0 10px' }}>
+      <h2 style={{ fontFamily: 'var(--font-heading)', textAlign: 'center', color: 'var(--text-dark)', margin: '0 0 14px' }}>
+        More on the menu
+      </h2>
+      <div style={{ display: 'grid', gap: 10 }}>{mains.map(card)}</div>
+      {sides.length > 0 && (
+        <>
+          <h3 style={{ fontFamily: 'var(--font-heading)', color: 'var(--text-dark)', margin: '20px 0 10px' }}>Sides</h3>
+          <div style={{ display: 'grid', gap: 10 }}>{sides.map(card)}</div>
+        </>
+      )}
+    </section>
   );
 }
 
@@ -83,7 +146,7 @@ export function OneDishPage() {
         <img
           src="/images/dishes/lamb-shank.jpg"
           alt={DISH_NAME}
-          style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: 16, boxShadow: 'var(--shadow-lg)' }}
+          style={{ width: '100%', aspectRatio: '4 / 3', maxHeight: '46vh', objectFit: 'cover', borderRadius: 16, boxShadow: 'var(--shadow-lg)' }}
         />
 
         <section style={{ textAlign: 'center', padding: '22px 4px 8px' }}>
@@ -130,6 +193,8 @@ export function OneDishPage() {
             </li>
           ))}
         </ul>
+
+        <MoreDishes />
 
         <section style={{ margin: '28px 0' }}>
           <h2 style={{ fontFamily: 'var(--font-heading)', textAlign: 'center', color: 'var(--text-dark)', margin: '0 0 14px' }}>
