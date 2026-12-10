@@ -23,7 +23,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }}
       >
         <img
-          src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=70"
+          src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&h=700&q=60&fm=webp"
+          srcSet="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&h=600&q=60&fm=webp 800w, https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&h=700&q=60&fm=webp 1200w"
+          sizes="100vw"
+          fetchPriority="high"
           alt="RTOM BBQ Platter"
           style={{
             width: '100%',
