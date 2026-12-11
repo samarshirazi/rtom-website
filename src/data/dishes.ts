@@ -1,4 +1,4 @@
-import type { Dish } from '../types';
+import type { Dish } from '../types.js';
 
 export const DISHES: Dish[] = [
   {

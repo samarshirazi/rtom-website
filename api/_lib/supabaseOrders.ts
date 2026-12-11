@@ -8,6 +8,7 @@
 
 // Server-only. The service-role key comes from Vercel env vars and is never sent to the browser.
 import { SUPABASE_DISH_MAP } from '../../src/lib/dishMap.js';
+import { DISHES as FALLBACK_DISHES } from '../../src/data/dishes.js';
 import { supabaseHeaders } from './http.js';
 
 const SUPABASE_URL = String(process.env.SUPABASE_URL || 'https://wiszrmkaddpvxghizymi.supabase.co').trim();
@@ -72,19 +73,31 @@ export function edmontonTodayISO(): string {
 /**
  * Returns the names of dishes in the order that need at least one day's
  * notice (lead_time_days > 0), so a same-day request can be refused.
+ * Reads live dish settings; if that isn't possible it falls back to the
+ * site's built-in menu data, matched by name, rather than letting it through.
  */
-export async function dishesNeedingNotice(dishIds: string[]): Promise<string[]> {
-  const uuids = Array.from(new Set(dishIds
-    .map((id) => (isUuid(id) ? id : (SUPABASE_DISH_MAP[id] || '')))
+export async function dishesNeedingNotice(items: Array<{ dishId: string; name: string }>): Promise<string[]> {
+  const fallback = () => items
+    .filter((it) => {
+      const local = FALLBACK_DISHES.find((d) => d.id === it.dishId || d.name.toLowerCase() === String(it.name || '').toLowerCase());
+      return (local?.leadTimeDays ?? 0) > 0;
+    })
+    .map((it) => it.name);
+  const uuids = Array.from(new Set(items
+    .map((it) => (isUuid(it.dishId) ? it.dishId : (SUPABASE_DISH_MAP[it.dishId] || '')))
     .filter(Boolean)));
-  if (uuids.length === 0 || !SUPABASE_KEY) return [];
-  const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/dishes?id=in.(${uuids.join(',')})&select=name,lead_time_days`,
-    { headers: supabaseHeaders(SUPABASE_KEY) },
-  );
-  if (!res.ok) return [];
-  const rows = await res.json() as Array<{ name: string; lead_time_days: number | null }>;
-  return rows.filter((r) => Number(r.lead_time_days || 0) > 0).map((r) => r.name);
+  if (uuids.length === 0 || !SUPABASE_KEY) return fallback();
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/dishes?id=in.(${uuids.join(',')})&select=name,lead_time_days`,
+      { headers: supabaseHeaders(SUPABASE_KEY) },
+    );
+    if (!res.ok) return fallback();
+    const rows = await res.json() as Array<{ name: string; lead_time_days: number | null }>;
+    return rows.filter((r) => Number(r.lead_time_days || 0) > 0).map((r) => r.name);
+  } catch {
+    return fallback();
+  }
 }
 
 /**

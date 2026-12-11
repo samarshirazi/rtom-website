@@ -30,7 +30,7 @@ export async function POST(request: Request): Promise<Response> {
   // Lamb shank and sides can go out today; every other dish needs a day's notice.
   const requestedDate = str(body.deliveryDate, 60);
   if (!requestedDate || requestedDate <= edmontonTodayISO()) {
-    const needNotice = await dishesNeedingNotice(items.map((i: any) => i.dishId));
+    const needNotice = await dishesNeedingNotice(items.map((i: any) => ({ dishId: i.dishId, name: i.name })));
     if (needNotice.length > 0) {
       return json({ error: `${needNotice.join(', ')} need${needNotice.length === 1 ? 's' : ''} to be ordered a day ahead. Please pick tomorrow or later.` }, 400);
     }
