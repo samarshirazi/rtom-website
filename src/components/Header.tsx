@@ -164,39 +164,8 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </nav>
 
-        {/* Right Actions: Phone + Franklin Chevron Order Button + Cart */}
+        {/* Right Actions: Franklin Chevron Order Button + Cart (call is the floating icon, bottom-right) */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <a
-            href={BUSINESS_TEL}
-            className="phone-link"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-              color: 'var(--text-dark)',
-              textDecoration: 'none',
-              fontSize: '0.92rem',
-              fontFamily: 'var(--font-heading)',
-              fontWeight: 700,
-              letterSpacing: '0.03em',
-              background: '#FFF8E1',
-              border: '1px solid #FFE082',
-              padding: '5px 12px',
-              borderRadius: 'var(--radius-sm)',
-              flexShrink: 0,
-            }}
-            title="Call to Order"
-            aria-label={`Call to order ${BUSINESS_PHONE_DISPLAY}`}
-          >
-            <span aria-hidden="true">📞</span>
-            <span
-              className="phone-number"
-              style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1, whiteSpace: 'nowrap' }}
-            >
-              <span style={{ fontSize: '0.66rem', letterSpacing: '0.08em', color: 'var(--text-muted)' }}>CALL TO ORDER</span>
-              <span style={{ fontSize: '0.95rem' }}>{BUSINESS_PHONE_DISPLAY}</span>
-            </span>
-          </a>
 
           {/* Franklin-Style Chevron Arrow Button for App Order */}
           <a
@@ -326,7 +295,6 @@ export const Header: React.FC<HeaderProps> = ({
       <style>{`
         @media (max-width: 960px) {
           .desktop-nav { display: none !important; }
-          .phone-number { display: none !important; }
           .desktop-order-btn { display: none !important; }
           .mobile-hamburger { display: inline-flex !important; }
         }

@@ -11,6 +11,7 @@ import { InstallBanner } from './components/InstallBanner';
 import { Footer } from './components/Footer';
 import { OneDishPage } from './components/OneDishPage';
 import { LambShankDailyPopup } from './components/LambShankDailyPopup';
+import { FloatingCallButton } from './components/FloatingCallButton';
 import { DISHES } from './data/dishes';
 import { fetchLiveDishes, fetchLiveSameDayStock } from './lib/supabaseDishes';
 import { SUPABASE_DISH_MAP } from './lib/dishMap';
@@ -248,6 +249,9 @@ export function App() {
           <StorySection />
         </main>
       )}
+
+      {/* Floating call icon beside the chat bubble (home view, same as the chat) */}
+      {currentView === 'home' && <FloatingCallButton />}
 
       {/* Footer */}
       <Footer onNavigateSection={handleNavigateSection} />
