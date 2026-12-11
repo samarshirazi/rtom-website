@@ -1,5 +1,11 @@
 import React from 'react';
-import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL } from '../lib/constants';
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP } from '../lib/constants';
+
+const SOCIAL_LINKS = [
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=103979088004411' },
+  { label: 'Instagram', href: 'https://www.instagram.com/rtombbq' },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@rtombbq' },
+];
 
 type FooterProps = {
   onNavigateSection: (sectionId: string) => void;
@@ -78,6 +84,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
             <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.95rem', color: '#FFFFFF', letterSpacing: '0.04em' }}>
               📞 CALL DIRECT: <a href={BUSINESS_TEL} style={{ color: 'var(--color-rust)', fontWeight: 700, textDecoration: 'none' }}>{BUSINESS_PHONE_DISPLAY}</a>
             </div>
+
+            <nav aria-label="RTOM BBQ on social media" style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 16 }}>
+              {SOCIAL_LINKS.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ ...footerLinkStyle, color: '#FFFFFF', borderBottom: '1px solid var(--color-rust)' }}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
           </div>
 
           {/* Quick Navigation */}
@@ -105,9 +125,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
               <button onClick={() => onNavigateSection('story')} style={footerLinkStyle}>
                 OUR PROMISE
               </button>
-              <button onClick={() => onNavigateSection('reviews')} style={footerLinkStyle}>
-                CUSTOMER REVIEWS
-              </button>
               <a
                 href="https://app.rtombbq.ca"
                 target="_blank"
@@ -134,7 +151,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
             <div style={{ fontSize: '0.9rem', fontFamily: 'var(--font-body)', display: 'flex', flexDirection: 'column', gap: 10, color: '#BDB9AC' }}>
               <div>
                 <strong style={{ color: '#FFFFFF', fontFamily: 'var(--font-heading)', textTransform: 'uppercase' }}>Daily Service:</strong>
-                <div>Tuesday – Sunday: 11:00 AM until Sold Out</div>
+                <div>Monday – Sunday: 11:00 AM until Sold Out</div>
+                <div>Same-day lamb shank orders by 5:00 PM</div>
               </div>
               <div>
                 <strong style={{ color: '#FFFFFF', fontFamily: 'var(--font-heading)', textTransform: 'uppercase' }}>Delivery Areas:</strong>
@@ -167,9 +185,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
             © {new Date().getFullYear()} RTOM Barbecue. 100% Halal Certified. Built with pride.
           </div>
           <div style={{ display: 'flex', gap: 20 }}>
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
-            <span>Contact Us</span>
+            <a href={BUSINESS_TEL} style={{ color: 'inherit' }}>Call {BUSINESS_PHONE_DISPLAY}</a>
+            <a href={BUSINESS_WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
+              Contact us on WhatsApp
+            </a>
           </div>
         </div>
       </div>

@@ -11,6 +11,8 @@ type MenuSectionProps = {
   onSelectDish: (dish: Dish) => void;
   onNavigateToLambShank?: () => void;
   todayStock?: Record<string, number>;
+  /** True while the live menu is still loading: show a placeholder, not stale dishes. */
+  loading?: boolean;
 };
 
 export const MenuSection: React.FC<MenuSectionProps> = ({
@@ -18,6 +20,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
   onSelectDish,
   onNavigateToLambShank,
   todayStock: propTodayStock,
+  loading = false,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -650,7 +653,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
             </span>
             <input
               type="text"
-              placeholder="Search dishes (e.g. Lamb Shank, Brisket, Ribs, Chicken)..."
+              placeholder="Search dishes (e.g. Lamb Shank, Ribs, Chicken)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -715,7 +718,23 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
         </div>
 
         {/* Dishes Grid */}
-        {filteredDishes.length === 0 ? (
+        {loading ? (
+          <div
+            role="status"
+            aria-live="polite"
+            style={{
+              textAlign: 'center',
+              padding: '60px 20px',
+              background: '#FFFFFF',
+              borderRadius: 'var(--radius-md)',
+              border: '1px dashed var(--border-subtle)',
+              color: 'var(--text-muted)',
+              fontSize: '0.95rem',
+            }}
+          >
+            Loading today's menu…
+          </div>
+        ) : filteredDishes.length === 0 ? (
           <div
             style={{
               textAlign: 'center',
@@ -832,7 +851,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     ARTISAN SIDES & SAUCES
                   </h3>
                   <p style={{ margin: 0, fontSize: "0.92rem", color: "var(--text-muted)", lineHeight: 1.45 }}>
-                    Fragrant spiced basmati rice, slow-baked sharp cheddar mac & cheese, signature meat jus, and cold-emulsified garlic toum.
+                    Fragrant spiced basmati rice, slow-baked sharp cheddar mac & cheese, and signature meat jus.
                   </p>
                 </div>
                 <div

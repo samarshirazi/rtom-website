@@ -1,5 +1,12 @@
 import type { Dish, VariationGroup } from '../types';
-import { DISHES as FALLBACK_DISHES } from '../data/dishes';
+import { DISHES } from '../data/dishes';
+
+// If the live menu can't load, show only the lamb shank (the one dish with a
+// fixed $34 price) rather than the old static list, whose dishes and prices
+// no longer match the kitchen's menu.
+const FALLBACK_DISHES: Dish[] = DISHES.filter(
+  (d) => d.id === 'rtom-lamb-shank' || d.name.toLowerCase().includes('lamb shank'),
+);
 
 export const SUPABASE_URL =
   import.meta.env.VITE_SUPABASE_URL || 'https://wiszrmkaddpvxghizymi.supabase.co';
@@ -111,7 +118,7 @@ function mapSupabaseDish(row: any): Dish {
 
 /**
  * Fetch live active dishes for RTOM from Supabase.
- * Returns FALLBACK_DISHES if network or request fails.
+ * Returns the lamb-shank-only FALLBACK_DISHES if the request fails.
  * Automatically sorts dishes by maximum availability of days (daily/same-day first, weekend-only last).
  */
 export async function fetchLiveDishes(): Promise<Dish[]> {
