@@ -1,14 +1,37 @@
+import { useEffect, useState } from 'react';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL } from '../lib/constants';
+
+const BASE_BOTTOM = 90; // 20 px edge + 58 px chat bubble + 12 px gap
+
+/** While the chat's "Have a question?" greeting is showing, sit just above it. */
+function useBottomOffset(): number {
+  const [bottom, setBottom] = useState(BASE_BOTTOM);
+  useEffect(() => {
+    const check = () => {
+      const prompt = document
+        .querySelector('chat-widget')
+        ?.shadowRoot?.querySelector('.lc_text-widget--prompt');
+      const r = prompt?.getBoundingClientRect();
+      const next = r && r.height > 0 ? Math.max(BASE_BOTTOM, Math.round(window.innerHeight - r.top + 12)) : BASE_BOTTOM;
+      setBottom((prev) => (prev === next ? prev : next));
+    };
+    const id = window.setInterval(check, 700);
+    return () => window.clearInterval(id);
+  }, []);
+  return bottom;
+}
 
 /**
  * Round call icon that floats bottom-right, stacked above the GHL chat bubble
  * (the bubble is 58 px, 20 px from the right and bottom edges).
  */
 export function FloatingCallButton() {
+  const bottom = useBottomOffset();
   return (
     <a
       href={BUSINESS_TEL}
       className="floating-call-btn"
+      style={{ bottom }}
       aria-label={`Call to order ${BUSINESS_PHONE_DISPLAY}`}
       title={`Call to order ${BUSINESS_PHONE_DISPLAY}`}
     >
@@ -19,7 +42,6 @@ export function FloatingCallButton() {
         .floating-call-btn {
           position: fixed;
           right: 20px;
-          bottom: 90px; /* stacked above the chat bubble */
           width: 58px;
           height: 58px;
           border-radius: 50%;
@@ -33,7 +55,7 @@ export function FloatingCallButton() {
           box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
           z-index: 900; /* under modals and the cart (1000) */
           text-decoration: none;
-          transition: transform 0.15s ease;
+          transition: transform 0.15s ease, bottom 0.2s ease;
         }
         .floating-call-btn:hover { transform: scale(1.06); }
         .floating-call-btn:focus-visible { outline: 3px solid #E04F16; outline-offset: 3px; }
