@@ -1,7 +1,7 @@
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL } from '../lib/constants';
 
 /**
- * Round call icon that floats bottom-right, just left of the GHL chat bubble
+ * Round call icon that floats bottom-right, stacked above the GHL chat bubble
  * (the bubble is 58 px, 20 px from the right and bottom edges).
  */
 export function FloatingCallButton() {
@@ -18,8 +18,8 @@ export function FloatingCallButton() {
       <style>{`
         .floating-call-btn {
           position: fixed;
-          right: 90px;
-          bottom: 20px;
+          right: 20px;
+          bottom: 90px; /* stacked above the chat bubble */
           width: 58px;
           height: 58px;
           border-radius: 50%;
