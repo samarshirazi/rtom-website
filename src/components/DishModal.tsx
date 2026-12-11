@@ -142,9 +142,9 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, remainingStock, onCl
               <span style={{ background: '#F1F5F9', color: '#334155', border: '1px solid #CBD5E1', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 700 }}>
                 🫓 Side • Pair With Mains
               </span>
-            ) : dish.id === 'rtom-beef-shank-mac' || dish.id === 'rtom-leg-of-lamb' ? (
+            ) : (dish.leadTimeDays ?? 0) > 0 ? (
               <span style={{ background: '#FFF3E0', color: '#C2410C', border: '1px solid #FFCC80', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 700 }}>
-                📅 Weekend Celebration Feast (Sat & Sun)
+                📅 Order a day ahead
               </span>
             ) : (
               <span style={{ background: '#FEF3C7', color: '#92400E', border: '1px solid #FCD34D', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 800 }}>

@@ -186,8 +186,7 @@ export const DISHES: Dish[] = [
     isBestSeller: false,
     portionSize: 'Grand Feast / 6–8 Guests',
     deliveryType: 'pre-order',
-    leadTimeDays: 2,
-    availableDays: [5, 6, 7], // Friday, Saturday, Sunday
+    leadTimeDays: 1,
     variationGroups: [
       {
         id: 'base-pairing',
@@ -210,8 +209,8 @@ export const DISHES: Dish[] = [
     dietary: 'veg',
     isBestSeller: false,
     portionSize: 'Side Bowl',
-    deliveryType: 'pre-order',
-    leadTimeDays: 1,
+    deliveryType: 'same-day',
+    leadTimeDays: 0,
   },
   {
     id: 'rtom-extra-mac',
@@ -223,8 +222,8 @@ export const DISHES: Dish[] = [
     dietary: 'veg',
     isBestSeller: false,
     portionSize: 'Side Bowl',
-    deliveryType: 'pre-order',
-    leadTimeDays: 1,
+    deliveryType: 'same-day',
+    leadTimeDays: 0,
   },
   {
     id: 'rtom-garlic-toum',
@@ -236,8 +235,8 @@ export const DISHES: Dish[] = [
     dietary: 'veg',
     isBestSeller: false,
     portionSize: '4 oz Dip Cup',
-    deliveryType: 'pre-order',
-    leadTimeDays: 1,
+    deliveryType: 'same-day',
+    leadTimeDays: 0,
   },
   {
     id: 'rtom-meat-jus',
@@ -249,7 +248,7 @@ export const DISHES: Dish[] = [
     dietary: 'halal',
     isBestSeller: false,
     portionSize: '4 oz Cup',
-    deliveryType: 'pre-order',
-    leadTimeDays: 1,
+    deliveryType: 'same-day',
+    leadTimeDays: 0,
   },
 ];

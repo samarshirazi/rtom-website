@@ -321,7 +321,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                         >
                           <span>🫓 SIDE • PAIR WITH MAINS</span>
                         </div>
-                      ) : dish.id === 'rtom-beef-shank-mac' || dish.id === 'rtom-leg-of-lamb' ? (
+                      ) : (dish.leadTimeDays ?? 0) > 0 ? (
                         <div
                           style={{
                             display: 'inline-flex',
@@ -338,7 +338,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                             textTransform: 'uppercase',
                           }}
                         >
-                          <span>📅 WEEKEND CELEBRATION FEAST (SAT & SUN)</span>
+                          <span>📅 ORDER A DAY AHEAD</span>
                         </div>
                       ) : (
                         <div
@@ -582,7 +582,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
             FEASTS FOR CELEBRATIONS <span style={{ color: 'var(--color-rust)' }}>& PARTIES</span>
           </h2>
           <p className="script-accent" style={{ fontSize: '1.35rem', color: 'var(--text-muted)' }}>
-            Same-day delivery • Free within 5 km • Pay by card in the app
+            Lamb shank same-day • Other dishes: order a day ahead • Free within 5 km
           </p>
         </div>
 
@@ -759,7 +759,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                         textTransform: "uppercase",
                       }}
                     >
-                      🔥 MAINS • SAME-DAY DELIVERY
+                      🔥 LAMB SHANK SAME-DAY • OTHERS A DAY AHEAD
                     </span>
                     <span style={{ fontSize: "0.88rem", color: "#B45309", fontWeight: 700 }}>
                       Crafted for Celebrations, Parties & Events

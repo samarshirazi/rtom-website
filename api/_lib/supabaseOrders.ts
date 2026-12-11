@@ -62,6 +62,31 @@ function parseDeliveryDateISO(dateStr: string): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+const isUuid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+
+/** Today's date in Edmonton as YYYY-MM-DD. */
+export function edmontonTodayISO(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Edmonton', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+/**
+ * Returns the names of dishes in the order that need at least one day's
+ * notice (lead_time_days > 0), so a same-day request can be refused.
+ */
+export async function dishesNeedingNotice(dishIds: string[]): Promise<string[]> {
+  const uuids = Array.from(new Set(dishIds
+    .map((id) => (isUuid(id) ? id : (SUPABASE_DISH_MAP[id] || '')))
+    .filter(Boolean)));
+  if (uuids.length === 0 || !SUPABASE_KEY) return [];
+  const res = await fetch(
+    `${SUPABASE_URL}/rest/v1/dishes?id=in.(${uuids.join(',')})&select=name,lead_time_days`,
+    { headers: supabaseHeaders(SUPABASE_KEY) },
+  );
+  if (!res.ok) return [];
+  const rows = await res.json() as Array<{ name: string; lead_time_days: number | null }>;
+  return rows.filter((r) => Number(r.lead_time_days || 0) > 0).map((r) => r.name);
+}
+
 /**
  * Inserts order directly into Supabase (profiles, addresses, orders, order_items)
  * Fire-and-forget safe: will never throw unhandled errors.
@@ -236,7 +261,6 @@ export async function pushOrderToSupabase(
     }
 
     // 4. Create Order Items
-    const isUuid = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
     const itemsToInsert = payload.items.map((item) => {
       const dishUuid = isUuid(item.dishId) ? item.dishId : (SUPABASE_DISH_MAP[item.dishId] || null);
       const variationLabel = item.selectedOptions

@@ -1,6 +1,6 @@
 // POST /api/order — website WhatsApp order -> Supabase (orders board) + GHL pipeline.
 // Keys live in Vercel env vars: SUPABASE_SERVICE_ROLE_KEY, GHL_API_TOKEN.
-import { pushOrderToSupabase } from './_lib/supabaseOrders.js';
+import { pushOrderToSupabase, dishesNeedingNotice, edmontonTodayISO } from './_lib/supabaseOrders.js';
 import { pushOrderToGhl } from './_lib/ghl.js';
 import { json, readJson, str, num } from './_lib/http.js';
 
@@ -26,6 +26,15 @@ export async function POST(request: Request): Promise<Response> {
       ? i.selectedOptions.slice(0, 10).map((o: any) => ({ optionName: str(o?.optionName, 80) }))
       : undefined,
   }));
+
+  // Lamb shank and sides can go out today; every other dish needs a day's notice.
+  const requestedDate = str(body.deliveryDate, 60);
+  if (!requestedDate || requestedDate <= edmontonTodayISO()) {
+    const needNotice = await dishesNeedingNotice(items.map((i: any) => i.dishId));
+    if (needNotice.length > 0) {
+      return json({ error: `${needNotice.join(', ')} need${needNotice.length === 1 ? 's' : ''} to be ordered a day ahead. Please pick tomorrow or later.` }, 400);
+    }
+  }
 
   const common = {
     customerName,
