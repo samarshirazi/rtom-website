@@ -16,6 +16,7 @@ import { fetchLiveDishes, fetchLiveSameDayStock } from './lib/supabaseDishes';
 import { SUPABASE_DISH_MAP } from './lib/dishMap';
 import { BUSINESS_WHATSAPP } from './lib/constants';
 import { submitCateringInquiry } from './lib/orderApi';
+import { loadChatWidget } from './lib/chatWidget';
 import { trackPageView, trackViewContent, trackAddToCart, trackLead } from './lib/metaPixel';
 
 export function App() {
@@ -24,6 +25,12 @@ export function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [selectedDishModal, setSelectedDishModal] = useState<Dish | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
+
+  // Chat bubble (GoHighLevel), loaded after the page so it never slows it down.
+  useEffect(() => {
+    const t = window.setTimeout(loadChatWidget, 2500);
+    return () => window.clearTimeout(t);
+  }, []);
 
   // Load live dishes and live stock from Supabase in background
   useEffect(() => {
