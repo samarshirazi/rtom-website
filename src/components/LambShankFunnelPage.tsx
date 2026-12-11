@@ -9,7 +9,7 @@ export const FEAST_DETAILS = {
   PRICE_NUM: 38.00,
   EXTRA_LAMB_PRICE: '$23.00',
   PORTION: 'Generous 18–20 oz Bone-In Shank with Rice & Sides (Serves 1–2)',
-  GARLIC_SAUCE: 'House-Whipped Garlic Toum & Smoked Rosemary Pan Jus',
+  GARLIC_SAUCE: 'Rosemary Lamb Pan Jus',
   DELIVERY_NOTICE: 'Slow-Smoked to Order (Min. 1-Day Notice) Across Edmonton Metro',
 };
 
@@ -793,13 +793,13 @@ export const LambShankFunnelPage: React.FC<LambShankFunnelPageProps> = ({
                 border: '1px solid #EAE6D9',
               }}
             >
-              <span style={{ fontSize: '1.8rem', lineHeight: 1 }}>🧄</span>
+              <span style={{ fontSize: '1.8rem', lineHeight: 1 }}>🥣</span>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#1A1918', marginBottom: '4px' }}>
-                  House-Whipped Garlic Toum & Smoked Lamb Pan Jus
+                  Lamb Pan Jus
                 </div>
                 <div style={{ fontSize: '0.92rem', color: '#66625C', lineHeight: 1.5 }}>
-                  Traditional airy garlic condiment whipped fresh from scratch, paired with our savory pan-dripping reduction jus to spoon over the meat and rice.
+                  Our savory pan-dripping reduction jus to spoon over the meat and rice.
                 </div>
               </div>
             </div>
@@ -909,11 +909,11 @@ export const LambShankFunnelPage: React.FC<LambShankFunnelPageProps> = ({
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <span style={{ fontSize: '1.25rem' }}>🧄</span>
-                  <strong style={{ fontSize: '0.92rem', color: '#1A1918' }}>Toum & Rosemary Jus</strong>
+                  <span style={{ fontSize: '1.25rem' }}>🥣</span>
+                  <strong style={{ fontSize: '0.92rem', color: '#1A1918' }}>Rosemary Pan Jus</strong>
                 </div>
                 <div style={{ fontSize: '0.82rem', color: '#66625C', lineHeight: 1.45 }}>
-                  House-emulsified garlic whip and rich smoked drippings pan jus reduction.
+                  Rich pan-drippings jus reduction.
                 </div>
               </div>
 
@@ -1157,7 +1157,7 @@ export const LambShankFunnelPage: React.FC<LambShankFunnelPageProps> = ({
               },
               {
                 q: 'What sauces are included with the feast?',
-                a: 'Every feast includes our fresh House-Whipped Garlic Toum alongside savory smokehouse pan reduction jus and pickled sumac onions.',
+                a: 'Every feast includes our savory pan reduction jus and pickled sumac onions.',
               },
               {
                 q: 'How far in advance do I need to order?',
