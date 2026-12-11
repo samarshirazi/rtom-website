@@ -1,3 +1,4 @@
+import { BUSINESS_WHATSAPP } from '../lib/constants';
 import React from 'react';
 
 export const StorySection: React.FC = () => {
@@ -96,7 +97,11 @@ export const StorySection: React.FC = () => {
                   marginBottom: 32,
                 }}
               >
-                Free delivery within 5 km. Questions? Message us on WhatsApp and a real person will answer.
+                Free delivery within 5 km. Questions?{' '}
+                <a href={BUSINESS_WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', fontWeight: 700, textDecoration: 'underline' }}>
+                  Message us on WhatsApp
+                </a>{' '}
+                and a real person will answer.
               </p>
 
               {/* Badges on Seafoam Band */}

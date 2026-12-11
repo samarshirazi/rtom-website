@@ -20,8 +20,15 @@ import { submitCateringInquiry } from './lib/orderApi';
 import { loadChatWidget } from './lib/chatWidget';
 import { trackPageView, trackViewContent, trackAddToCart, trackLead } from './lib/metaPixel';
 
+const SAFE_FALLBACK_DISHES: Dish[] = DISHES.filter(
+  (d) => d.id === 'rtom-lamb-shank' || d.name.toLowerCase().includes('lamb shank'),
+);
+
 export function App() {
-  const [dishes, setDishes] = useState<Dish[]>(DISHES);
+  // Until the live menu loads, only the lamb shank (fixed at $34) is known
+  // for sure, so the static list is never shown with stale dishes/prices.
+  const [dishes, setDishes] = useState<Dish[]>(SAFE_FALLBACK_DISHES);
+  const [menuLoaded, setMenuLoaded] = useState(false);
   const [todayStock, setTodayStock] = useState<Record<string, number>>({});
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [selectedDishModal, setSelectedDishModal] = useState<Dish | null>(null);
@@ -35,11 +42,13 @@ export function App() {
 
   // Load live dishes and live stock from Supabase in background
   useEffect(() => {
-    fetchLiveDishes().then((live) => {
-      if (live && live.length > 0) {
-        setDishes(live);
-      }
-    });
+    fetchLiveDishes()
+      .then((live) => {
+        if (live && live.length > 0) {
+          setDishes(live);
+        }
+      })
+      .finally(() => setMenuLoaded(true));
     fetchLiveSameDayStock().then((stock) => {
       if (stock) {
         setTodayStock(stock);
@@ -239,6 +248,7 @@ export function App() {
 
           <MenuSection
             dishes={dishes}
+            loading={!menuLoaded}
             todayStock={todayStock}
             onSelectDish={(dish) => setSelectedDishModal(dish)}
             onNavigateToLambShank={handleNavigateToLambShank}

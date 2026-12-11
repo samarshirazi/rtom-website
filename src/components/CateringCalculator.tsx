@@ -13,14 +13,13 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
   ]);
   const [selectedSides, setSelectedSides] = useState<string[]>([
     'Fragrant Saffron Basmati Rice',
-    'House-Whipped Garlic Toum',
+    'Mac & Cheese',
   ]);
   const [serviceStyle, setServiceStyle] = useState<'buffet' | 'individual' | 'live-pit'>('buffet');
 
   const meatPrices: Record<string, number> = {
     'Braised Lamb Shank': 14.50,
     'Whole Leg Chicken': 8.50,
-    'Beef Brisket': 13.50,
     'Beef Short Ribs': 14.00,
     'Braised Beef Shank': 13.50,
     'Whole Leg of Lamb': 16.00,
@@ -29,7 +28,6 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
   const sidePrices: Record<string, number> = {
     'Fragrant Saffron Basmati Rice': 3.50,
     'Mac & Cheese': 4.50,
-    'House-Whipped Garlic Toum': 2.00,
     'Rosemary Pan Jus': 1.50,
     'Sumac Pickled Onions & Chilis': 1.50,
   };

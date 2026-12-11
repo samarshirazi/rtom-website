@@ -6,10 +6,13 @@ const GHL_API_VERSION = '2021-07-28';
 
 // Server-only. Secrets come from Vercel env vars and are never sent to the browser.
 const env = (name: string): string => String(process.env[name] || '').trim();
-const LOCATION_ID = env('GHL_LOCATION_ID') || 'vbaHDSiuqbKNonTWfc3v';
+// Default is the RTOM BBQ sub-account. The old default was NanoDado's.
+const LOCATION_ID = env('GHL_LOCATION_ID') || 'QjAubGRyxacRPdmXyTNn';
 const API_TOKEN = env('GHL_API_TOKEN');
-const PIPELINE_ID = env('GHL_PIPELINE_ID') || '6we0uv8LHts7BaahbySK';
-const STAGE_NEW_LEAD = env('GHL_STAGE_NEW_LEAD') || '9a98c236-9d38-4fcb-95db-483f5eb0cdb3';
+// No pipeline defaults: the old IDs belonged to another sub-account. Set both
+// env vars to RTOM BBQ's pipeline to create opportunities.
+const PIPELINE_ID = env('GHL_PIPELINE_ID');
+const STAGE_NEW_LEAD = env('GHL_STAGE_NEW_LEAD');
 const WEBHOOK_URL = env('GHL_WEBHOOK_URL');
 
 function splitName(fullName: string): { firstName: string; lastName: string } {

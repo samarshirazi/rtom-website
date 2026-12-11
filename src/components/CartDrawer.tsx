@@ -64,7 +64,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
     // Same-day dishes (lamb shank, sides) can be delivered today; any dish
     // with lead time pushes the earliest date out by that many days.
+    // Same-day orders close at 5 PM Edmonton time (Samar, Dec 11 2026).
+    const edmontonHHMM = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'America/Edmonton', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).format(now);
+    const sameDayClosed = edmontonHHMM >= '17:00';
+
     for (let offset = 0; offset <= 35; offset++) {
+      if (offset === 0 && sameDayClosed) continue;
       const candidate = new Date(now);
       candidate.setDate(now.getDate() + offset);
       const iso = toLocalIso(candidate);
