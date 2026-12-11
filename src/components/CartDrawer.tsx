@@ -62,14 +62,16 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     const dates: Array<{ iso: string; label: string }> = [];
     const now = new Date();
 
-    for (let offset = 1; offset <= 35; offset++) {
+    // Same-day dishes (lamb shank, sides) can be delivered today; any dish
+    // with lead time pushes the earliest date out by that many days.
+    for (let offset = 0; offset <= 35; offset++) {
       const candidate = new Date(now);
       candidate.setDate(now.getDate() + offset);
       const iso = toLocalIso(candidate);
       const dow = candidate.getDay() === 0 ? 7 : candidate.getDay(); // 1=Mon..7=Sun
 
       const isValid = cartDishes.every((dish) => {
-        const minLead = Math.max(1, dish.leadTimeDays ?? 1);
+        const minLead = Math.max(0, dish.leadTimeDays ?? 1);
         if (offset < minLead) return false;
         if (Array.isArray(dish.availableDays) && dish.availableDays.length > 0) {
           if (!dish.availableDays.includes(dow)) return false;
@@ -78,6 +80,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       });
 
       if (isValid) {
+        const isToday = offset === 0;
         const isTomorrow = offset === 1;
         const formatted = candidate.toLocaleDateString('en-US', {
           weekday: 'short',
@@ -85,7 +88,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           day: 'numeric',
         });
         let badge = '';
-        if (isTomorrow) badge = ' (Tomorrow - Earliest)';
+        if (isToday) badge = ' (Today)';
+        else if (isTomorrow) badge = dates.length === 0 ? ' (Tomorrow - Earliest)' : ' (Tomorrow)';
         else if (dates.length === 0) badge = ' (Earliest Available)';
         else if (dow === 6 || dow === 7) badge = ' (Weekend)';
 
@@ -542,12 +546,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <span style={{ fontSize: '1.2rem', lineHeight: 1 }}>🪵</span>
                 <div style={{ fontSize: '0.82rem', color: '#5D4037', lineHeight: 1.45 }}>
                   <strong style={{ display: 'block', marginBottom: 2 }}>
-                    {cartDishes.some((d) => d.id === 'rtom-leg-of-lamb')
-                      ? 'Weekend Feast in Cart (Saturday & Sunday Only):'
+                    {hasPreOrderItems
+                      ? 'Order-ahead dish in cart:'
                       : 'Delivery Date & Time:'}
                   </strong>
-                  {cartDishes.some((d) => d.id === 'rtom-leg-of-lamb')
-                    ? `Our whole Leg of Lamb is available on weekends only. Earliest delivery date is ${earliestAllowedDate}. Please pick your preferred weekend below!`
+                  {hasPreOrderItems
+                    ? `Lamb shank and sides can come the same day, but other dishes need a day's notice. Earliest delivery date is ${earliestAllowedDate}. Please select your date and time below!`
                     : `Earliest delivery date is ${earliestAllowedDate}. Please select your date and time below!`}
                 </div>
               </div>
