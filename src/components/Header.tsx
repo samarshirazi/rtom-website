@@ -181,13 +181,21 @@ export const Header: React.FC<HeaderProps> = ({
               letterSpacing: '0.03em',
               background: '#FFF8E1',
               border: '1px solid #FFE082',
-              padding: '6px 12px',
+              padding: '5px 12px',
               borderRadius: 'var(--radius-sm)',
+              flexShrink: 0,
             }}
             title="Call to Order"
+            aria-label={`Call to order ${BUSINESS_PHONE_DISPLAY}`}
           >
-            <span>📞</span>
-            <span className="phone-number">CALL: {BUSINESS_PHONE_DISPLAY}</span>
+            <span aria-hidden="true">📞</span>
+            <span
+              className="phone-number"
+              style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1, whiteSpace: 'nowrap' }}
+            >
+              <span style={{ fontSize: '0.66rem', letterSpacing: '0.08em', color: 'var(--text-muted)' }}>CALL TO ORDER</span>
+              <span style={{ fontSize: '0.95rem' }}>{BUSINESS_PHONE_DISPLAY}</span>
+            </span>
           </a>
 
           {/* Franklin-Style Chevron Arrow Button for App Order */}
@@ -318,7 +326,7 @@ export const Header: React.FC<HeaderProps> = ({
       <style>{`
         @media (max-width: 960px) {
           .desktop-nav { display: none !important; }
-          .phone-number { display: none; }
+          .phone-number { display: none !important; }
           .desktop-order-btn { display: none !important; }
           .mobile-hamburger { display: inline-flex !important; }
         }
