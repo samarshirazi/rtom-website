@@ -1,9 +1,8 @@
 // GoHighLevel chat widget (RTOM BBQ sub-account), so website chats land in
-// RTOM BBQ's Conversations inbox. Set VITE_GHL_CHAT_WIDGET_ID in Vercel to the
-// widget id from GHL (Sites > Chat Widget > Get Code: data-widget-id). Unset:
-// nothing loads.
+// RTOM BBQ's Conversations inbox. The widget id is public (it ships in the page
+// anyway); VITE_GHL_CHAT_WIDGET_ID can override it. Widget: "RTOM BBQ live chat".
 
-const WIDGET_ID = String(import.meta.env.VITE_GHL_CHAT_WIDGET_ID || '').trim();
+const WIDGET_ID = String(import.meta.env.VITE_GHL_CHAT_WIDGET_ID || '6b1b6b9fdf2733e314991b2b').trim();
 
 export function loadChatWidget(): void {
   if (!WIDGET_ID || typeof document === 'undefined') return;
