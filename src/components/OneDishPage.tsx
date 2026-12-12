@@ -125,7 +125,17 @@ export function OneDishPage() {
         }}
       >
         <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-          <img src="/rtom-logo.png" alt="RTOM BBQ" style={{ height: 38 }} />
+          <img
+            src="/rtom-icon-512.png"
+            alt="RTOM BBQ"
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: '50%',
+              objectFit: 'cover',
+              border: '2px solid var(--color-rust)',
+            }}
+          />
         </a>
         <a
           href={ORDER_URL}
