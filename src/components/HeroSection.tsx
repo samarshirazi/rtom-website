@@ -1,5 +1,6 @@
 import React from 'react';
 import { BUSINESS_TEL, getAppDishUrl } from '../lib/constants';
+import { OPENING_HOURS } from '../lib/siteInfo';
 
 type HeroSectionProps = {
   onExploreMenu: () => void;
@@ -96,6 +97,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               }}
             >
               Our star dish is the <strong>Braised Lamb Shank over Biryani Rice for $34</strong>: fall-off-the-bone tender, 100% halal, and delivered hot. <strong>Same-day orders welcome.</strong> Order in the RTOM app and pay by card in a few taps.
+            </p>
+
+            {/* Opening hours */}
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.98rem', color: 'var(--text-charcoal)', marginBottom: 28 }}>
+              {OPENING_HOURS.map((line, i) => (
+                <span key={line} style={{ display: 'block' }}>
+                  {i === 0 ? <strong>{line}</strong> : line}
+                </span>
+              ))}
             </p>
 
             {/* CTAs: one primary, one secondary, two small equal buttons */}

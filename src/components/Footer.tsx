@@ -1,4 +1,5 @@
 import React from 'react';
+import { OPENING_HOURS } from '../lib/siteInfo';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP } from '../lib/constants';
 
 const SOCIAL_LINKS = [
@@ -151,8 +152,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
             <div style={{ fontSize: '0.9rem', fontFamily: 'var(--font-body)', display: 'flex', flexDirection: 'column', gap: 10, color: '#BDB9AC' }}>
               <div>
                 <strong style={{ color: '#FFFFFF', fontFamily: 'var(--font-heading)', textTransform: 'uppercase' }}>Daily Service:</strong>
-                <div>Monday – Sunday: 11:00 AM until Sold Out</div>
-                <div>Same-day lamb shank orders by 5:00 PM</div>
+                {OPENING_HOURS.map((line) => (
+                  <div key={line}>{line}</div>
+                ))}
               </div>
               <div>
                 <strong style={{ color: '#FFFFFF', fontFamily: 'var(--font-heading)', textTransform: 'uppercase' }}>Delivery Areas:</strong>
