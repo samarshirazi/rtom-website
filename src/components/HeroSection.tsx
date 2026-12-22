@@ -1,6 +1,6 @@
 import React from 'react';
 import { BUSINESS_TEL, getAppDishUrl } from '../lib/constants';
-import { FIRST_ORDER_OFFER, OPENING_HOURS } from '../lib/siteInfo';
+import { OPENING_HOURS } from '../lib/siteInfo';
 
 type HeroSectionProps = {
   onExploreMenu: () => void;
@@ -98,25 +98,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             >
               Our star dish is the <strong>Braised Lamb Shank over Biryani Rice for $34</strong>: fall-off-the-bone tender, 100% halal, and delivered hot. <strong>Same-day orders welcome.</strong> Order in the RTOM app and pay by card in a few taps.
             </p>
-
-            {/* First-order offer */}
-            <div
-              style={{
-                background: '#1A1918',
-                color: '#FFFFFF',
-                borderRadius: 'var(--radius-sm)',
-                padding: '14px 18px',
-                marginBottom: 18,
-                border: '1px solid #C8962E',
-              }}
-            >
-              <div style={{ fontFamily: 'var(--font-heading)', letterSpacing: '0.05em', textTransform: 'uppercase', fontSize: '1.05rem' }}>
-                🍗 {FIRST_ORDER_OFFER.headline}
-              </div>
-              <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: '#D9D4C7', marginTop: 4 }}>
-                {FIRST_ORDER_OFFER.detail}
-              </div>
-            </div>
 
             {/* Opening hours */}
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.98rem', color: 'var(--text-charcoal)', marginBottom: 28 }}>
