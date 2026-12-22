@@ -64,11 +64,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
     // Same-day dishes (lamb shank, sides) can be delivered today; any dish
     // with lead time pushes the earliest date out by that many days.
-    // Same-day orders close at 5 PM Edmonton time (Samar, Dec 11 2026).
+    // Same-day orders close at 3 PM Edmonton time and go out in the evening
+    // window only (Samar, Dec 22 2026).
     const edmontonHHMM = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'America/Edmonton', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
     }).format(now);
-    const sameDayClosed = edmontonHHMM >= '17:00';
+    const sameDayClosed = edmontonHHMM >= '15:00';
 
     for (let offset = 0; offset <= 35; offset++) {
       if (offset === 0 && sameDayClosed) continue;
@@ -158,7 +159,20 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
   const isWeekend = selectedDayOfWeek >= 5;
 
+  const isSameDayDelivery = deliveryDate === toLocalIso(new Date());
+
   const availableSlots: { id: string; label: string }[] = useMemo(() => {
+    // Same-day orders are delivered in the evening window only (from 5 PM).
+    if (isSameDayDelivery) {
+      const evening = liveSlots.filter((slot) => slot.start_time.slice(0, 5) >= '17:00');
+      if (evening.length > 0) {
+        return evening.map((s) => ({
+          id: `${s.start_time.slice(0, 5)}-${s.end_time.slice(0, 5)} (${s.label})`,
+          label: `${s.label} (${s.start_time.slice(0, 5)} - ${s.end_time.slice(0, 5)})`,
+        }));
+      }
+      return [{ id: '17:00-20:50 (Dinner)', label: 'Dinner (17:00 - 20:50)' }];
+    }
     if (liveSlots.length > 0) {
       const activeForDay = liveSlots.filter((slot) => {
         const days = Array.isArray(slot.active_days) && slot.active_days.length > 0
@@ -183,7 +197,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     return [
       { id: '17:00-20:50 (Dinner)', label: 'Dinner (17:00 - 20:50)' },
     ];
-  }, [liveSlots, selectedDayOfWeek, isWeekend]);
+  }, [liveSlots, selectedDayOfWeek, isWeekend, isSameDayDelivery]);
 
   useEffect(() => {
     if (!availableSlots.some((s) => s.id === timeSlot)) {

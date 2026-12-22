@@ -101,7 +101,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Opening hours */}
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.98rem', color: 'var(--text-charcoal)', marginBottom: 28 }}>
-              <strong>Open daily.</strong> {OPENING_HOURS.join(' ')}. Same-day lamb shank orders by 5:00 PM.
+              {OPENING_HOURS.map((line, i) => (
+                <span key={line} style={{ display: 'block' }}>
+                  {i === 0 ? <strong>{line}</strong> : line}
+                </span>
+              ))}
             </p>
 
             {/* CTAs: one primary, one secondary, two small equal buttons */}

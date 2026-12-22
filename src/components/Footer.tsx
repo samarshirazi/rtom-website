@@ -155,7 +155,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateSection }) => {
                 {OPENING_HOURS.map((line) => (
                   <div key={line}>{line}</div>
                 ))}
-                <div>Same-day lamb shank orders by 5:00 PM</div>
               </div>
               <div>
                 <strong style={{ color: '#FFFFFF', fontFamily: 'var(--font-heading)', textTransform: 'uppercase' }}>Delivery Areas:</strong>

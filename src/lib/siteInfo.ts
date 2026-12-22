@@ -1,6 +1,8 @@
-// Opening hours shown in the hero and the footer. They match the delivery
-// windows customers can pick in the RTOM app (Samar, Dec 22 2026).
+// Delivery hours shown in the hero and the footer (Samar, Dec 22 2026):
+// same-day lamb shank orders close at 3 PM and are delivered 5 PM to 8:50 PM;
+// orders placed at least a day ahead can pick either window.
 export const OPENING_HOURS: readonly string[] = [
-  'Monday – Sunday: 10:00 AM – 2:00 PM',
-  'and 5:00 PM – 8:50 PM',
+  'Open daily, Monday – Sunday.',
+  'Same-day lamb shank: order by 3:00 PM, delivered 5:00 – 8:50 PM.',
+  'Ordered a day or more ahead: delivered 10:00 AM – 2:00 PM or 5:00 – 8:50 PM.',
 ];
