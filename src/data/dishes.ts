@@ -154,7 +154,7 @@ export const DISHES: Dish[] = [
     id: 'rtom-leg-of-lamb',
     name: 'Leg of Lamb',
     description: "The grand feast. A whole bone-in leg of lamb, slow-roasted (serves 6–8). Perfect for major celebrations and parties. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.",
-    price: 199.99,
+    price: 199.00,
     image: '/images/dishes/leg-of-lamb.jpg',
     category: 'mutton',
     dietary: 'mutton',
