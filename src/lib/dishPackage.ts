@@ -22,7 +22,7 @@ export type DishPackage = {
  */
 const FREE_EXTRAS = {
   drumsticks: { icon: '🍗', one: 'baked drumstick', many: 'baked drumsticks', value: 3 },
-  potatoes: { icon: '🥔', one: 'butter baked potato', many: 'butter baked potatoes', value: 2 },
+  potatoes: { icon: '🥔', one: 'butter baked potato', many: 'butter baked potatoes', value: 3 },
 };
 
 const SHANK = '8626cb5f-58d5-4317-ab52-4b1726b10fd0';
