@@ -11,3 +11,11 @@ export const SUPABASE_DISH_MAP: Record<string, string> = {
   'rtom-garlic-toum': '1b90444e-d30a-4741-8b82-e19352e625ae',
   'rtom-meat-jus': '16e71154-5834-4db4-9e41-93aebd888cfe',
 };
+
+/**
+ * The single $34 shank plate, which has its own page and app link. Matched by
+ * id, not name, so other shank dishes (two shanks, the 4-pack) stay separate.
+ */
+export function isSingleShankPlate(dish: { id: string }): boolean {
+  return dish.id === 'rtom-lamb-shank' || dish.id === SUPABASE_DISH_MAP['rtom-lamb-shank'];
+}

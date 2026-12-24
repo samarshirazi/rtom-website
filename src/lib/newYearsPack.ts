@@ -1,4 +1,4 @@
-// The $125 4-shank pack launched as a New Year's Eve item. Orders for that
+// The 4-shank pack launched as a New Year's Eve item. Orders for that
 // delivery close at the end of Dec 30 2026 (Edmonton); from Dec 31 it stays on
 // the menu as the everyday family and office pack (Samar, Dec 24 2026). Once
 // the dish itself is renamed in the database this does nothing.

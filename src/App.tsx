@@ -14,7 +14,7 @@ import { LambShankDailyPopup } from './components/LambShankDailyPopup';
 import { FloatingCallButton } from './components/FloatingCallButton';
 import { DISHES } from './data/dishes';
 import { fetchLiveDishes, fetchLiveSameDayStock } from './lib/supabaseDishes';
-import { SUPABASE_DISH_MAP } from './lib/dishMap';
+import { SUPABASE_DISH_MAP, isSingleShankPlate } from './lib/dishMap';
 import { BUSINESS_WHATSAPP } from './lib/constants';
 import { submitCateringInquiry } from './lib/orderApi';
 import { loadChatWidget } from './lib/chatWidget';
@@ -63,7 +63,7 @@ export function App() {
     if (uuid && todayStock[uuid] !== undefined) return todayStock[uuid];
     const lower = dish.name.toLowerCase();
     for (const [stockDishId, remaining] of Object.entries(todayStock)) {
-      if (lower.includes('lamb shank') && !lower.includes('beef shank') && stockDishId === '8626cb5f-58d5-4317-ab52-4b1726b10fd0') {
+      if (isSingleShankPlate(dish) && stockDishId === SUPABASE_DISH_MAP['rtom-lamb-shank']) {
         return remaining;
       }
       if (lower.includes('chicken') && stockDishId === '0c614cf5-5352-4dad-aa0d-a603c185e634') {
@@ -293,9 +293,7 @@ export function App() {
           onViewFeast={handleNavigateToLambShank}
           onQuickAdd={() => {
             const shank =
-              dishes.find(
-                (d) => d.id === 'rtom-lamb-shank' || d.name.toLowerCase().includes('lamb shank')
-              ) || dishes[0];
+              dishes.find(isSingleShankPlate) || dishes[0];
             const firstGroup = shank.variationGroups?.[0];
             const defaultBase = firstGroup?.options?.[0];
             const selectedOpts =

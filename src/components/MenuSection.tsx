@@ -3,7 +3,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import type { Dish } from '../types';
 import { DISHES } from '../data/dishes';
 import { fetchLiveSameDayStock } from '../lib/supabaseDishes';
-import { SUPABASE_DISH_MAP } from '../lib/dishMap';
+import { SUPABASE_DISH_MAP, isSingleShankPlate } from '../lib/dishMap';
 import { getAppDishUrl } from '../lib/constants';
 
 type MenuSectionProps = {
@@ -50,7 +50,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
     }
     const lower = dish.name.toLowerCase();
     for (const [stockDishId, remaining] of Object.entries(liveStock)) {
-      if (lower.includes('lamb shank') && !lower.includes('beef shank') && stockDishId === '8626cb5f-58d5-4317-ab52-4b1726b10fd0') {
+      if (isSingleShankPlate(dish) && stockDishId === SUPABASE_DISH_MAP['rtom-lamb-shank']) {
         return remaining;
       }
       if (lower.includes('chicken') && stockDishId === '0c614cf5-5352-4dad-aa0d-a603c185e634') {
@@ -60,10 +60,6 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
     return null;
   };
 
-  const isLambShankDish = (d: Dish): boolean =>
-    d.id === 'rtom-lamb-shank' ||
-    d.id === '8626cb5f-58d5-4317-ab52-4b1726b10fd0' ||
-    (d.name.toLowerCase().includes('lamb shank') && !d.name.toLowerCase().includes('beef'));
 
   const categories = [
     { key: 'all', label: 'ALL', icon: '🔥' },
@@ -109,15 +105,15 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
               >
                 {/* Dish Photo & Portion Overlay */}
                 <div
-                  onClick={isLambShankDish(dish) && onNavigateToLambShank ? onNavigateToLambShank : undefined}
+                  onClick={isSingleShankPlate(dish) && onNavigateToLambShank ? onNavigateToLambShank : undefined}
                   style={{
                     position: 'relative',
                     height: 210,
                     width: '100%',
                     overflow: 'hidden',
-                    cursor: isLambShankDish(dish) && onNavigateToLambShank ? 'pointer' : 'default',
+                    cursor: isSingleShankPlate(dish) && onNavigateToLambShank ? 'pointer' : 'default',
                   }}
-                  title={isLambShankDish(dish) ? 'Click to view 5-Hour Lamb Shank Feast Story' : undefined}
+                  title={isSingleShankPlate(dish) ? 'Click to view 5-Hour Lamb Shank Feast Story' : undefined}
                 >
                   <img
                     src={optimizedImage(dish.image, 640)}
@@ -185,7 +181,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                   </div>
 
                   {/* Special Funnel Banner on Lamb Shank Image */}
-                  {isLambShankDish(dish) && (
+                  {isSingleShankPlate(dish) && (
                     <div
                       style={{
                         position: 'absolute',
@@ -251,14 +247,14 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                 >
                   <div>
                     <h3
-                      onClick={isLambShankDish(dish) && onNavigateToLambShank ? onNavigateToLambShank : undefined}
+                      onClick={isSingleShankPlate(dish) && onNavigateToLambShank ? onNavigateToLambShank : undefined}
                       style={{
                         fontSize: '1.45rem',
                         fontFamily: 'var(--font-woodcut)',
                         letterSpacing: '0.04em',
                         color: 'var(--text-dark)',
                         marginBottom: 6,
-                        cursor: isLambShankDish(dish) && onNavigateToLambShank ? 'pointer' : 'default',
+                        cursor: isSingleShankPlate(dish) && onNavigateToLambShank ? 'pointer' : 'default',
                       }}
                     >
                       {dish.name}
@@ -476,7 +472,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                       >
                         <span>Sold Out Today</span>
                       </button>
-                    ) : isLambShankDish(dish) && onNavigateToLambShank ? (
+                    ) : isSingleShankPlate(dish) && onNavigateToLambShank ? (
                       <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                         <button
                           type="button"
