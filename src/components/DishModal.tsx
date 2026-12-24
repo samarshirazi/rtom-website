@@ -155,7 +155,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, remainingStock, onCl
           </div>
 
           <div style={{ background: 'rgba(217, 101, 43, 0.07)', borderLeft: '3px solid var(--color-rust)', padding: '10px 12px', borderRadius: '0 6px 6px 0', marginTop: 14, fontSize: '0.82rem', color: 'var(--text-charcoal)', lineHeight: 1.45 }}>
-            <strong style={{ color: 'var(--color-rust)' }}>🔥 Delivered Hot:</strong> Order in the RTOM app, pay by card, and we bring it hot to your door anywhere in Edmonton. Free delivery within 5 km.
+            <strong style={{ color: 'var(--color-rust)' }}>🔥 Delivered Hot:</strong> Order in the RTOM app, pay by card, and we bring it hot to your door anywhere in Edmonton. Delivery is $7 on one single main and free on two or more.
           </div>
         </div>
 

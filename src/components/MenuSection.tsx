@@ -581,7 +581,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
             FEASTS FOR CELEBRATIONS <span style={{ color: 'var(--color-rust)' }}>& PARTIES</span>
           </h2>
           <p className="script-accent" style={{ fontSize: '1.35rem', color: 'var(--text-muted)' }}>
-            Lamb shank same-day • Other dishes: order a day ahead • Free within 5 km
+            Lamb shank same-day • Other dishes: order a day ahead • $7 delivery on one single main, free on two or more
           </p>
         </div>
 

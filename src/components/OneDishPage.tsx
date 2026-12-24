@@ -108,7 +108,7 @@ const STEPS = [
 
 const FACTS = [
   { icon: '🚚', text: 'Same-day delivery across Edmonton, or pick any later date' },
-  { icon: '📍', text: 'Free delivery within 5 km, $5 flat beyond' },
+  { icon: '📍', text: '$7 delivery on one shank, free on two or more' },
   { icon: '✅', text: '100% halal' },
   { icon: '💳', text: 'Secure card payment in the app' },
 ];

@@ -97,7 +97,7 @@ export const StorySection: React.FC = () => {
                   marginBottom: 32,
                 }}
               >
-                Free delivery within 5 km. Questions?{' '}
+                Delivery is $7 on one single main and free on two or more. Questions?{' '}
                 <a href={BUSINESS_WHATSAPP} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', fontWeight: 700, textDecoration: 'underline' }}>
                   Message us on WhatsApp
                 </a>{' '}
