@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP, getAppDishUrl } from '../lib/constants';
 import { fetchLiveDishes } from '../lib/supabaseDishes';
 import type { Dish } from '../types';
+import { DishBox } from './DishBox';
+import { dishPackage } from '../lib/dishPackage';
 import { trackInitiateCheckout } from '../lib/metaPixel';
 
 // The one dish RTOM sells right now. The app (app.rtombbq.ca) is the only
@@ -55,8 +57,7 @@ function MoreDishes() {
   const card = (d: Dish) => (
     <a
       key={d.id}
-      href={getAppDishUrl(d.id)}
-      onClick={() => trackInitiateCheckout([{ dishId: d.id, name: d.name, unitPrice: d.price, quantity: 1 }], d.price)}
+      href={`/?dish=${encodeURIComponent(d.id)}`}
       style={{
         display: 'flex',
         gap: 12,
@@ -76,10 +77,10 @@ function MoreDishes() {
           <strong style={{ color: 'var(--color-rust)', whiteSpace: 'nowrap' }}>${d.price.toFixed(2)}</strong>
         </div>
         <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: 3, lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
-          {d.description}
+          {dishPackage(d.id)?.hook || d.description}
         </div>
         <div style={{ fontSize: '0.8rem', color: 'var(--text-dim)', marginTop: 4 }}>
-          {d.portionSize}{d.leadTimeDays && d.leadTimeDays > 0 ? ' · order a day ahead' : ''} · <span style={{ color: 'var(--color-rust)', fontWeight: 700 }}>Order →</span>
+          {d.portionSize}{d.leadTimeDays && d.leadTimeDays > 0 ? ' · order a day ahead' : ''} · <span style={{ color: 'var(--color-rust)', fontWeight: 700 }}>See what's in it →</span>
         </div>
       </div>
     </a>
@@ -183,6 +184,8 @@ export function OneDishPage() {
             ${DISH_PRICE} per plate + 5% GST. No extra card fee.
           </p>
         </section>
+
+        <DishBox dishId={DISH_ID} />
 
         <ul style={{ listStyle: 'none', padding: 0, margin: '22px 0', display: 'grid', gap: 10 }}>
           {FACTS.map((f) => (

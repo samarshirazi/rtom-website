@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import type { CartItem, Dish } from './types';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -24,6 +24,17 @@ const SAFE_FALLBACK_DISHES: Dish[] = DISHES.filter(
   (d) => d.id === 'rtom-lamb-shank' || d.name.toLowerCase().includes('lamb shank'),
 );
 
+function dishIdFromUrl(): string | null {
+  return typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('dish');
+}
+
+function urlWithDish(dishId: string | null): string {
+  const url = new URL(window.location.href);
+  if (dishId) url.searchParams.set('dish', dishId);
+  else url.searchParams.delete('dish');
+  return url.pathname + url.search + url.hash;
+}
+
 export function App() {
   // Until the live menu loads, only the lamb shank (fixed at $34) is known
   // for sure, so the static list is never shown with stale dishes/prices.
@@ -31,7 +42,11 @@ export function App() {
   const [menuLoaded, setMenuLoaded] = useState(false);
   const [todayStock, setTodayStock] = useState<Record<string, number>>({});
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
-  const [selectedDishModal, setSelectedDishModal] = useState<Dish | null>(null);
+  // The open dish page lives in the address (?dish=<id>), so it can be shared
+  // and the phone's back button closes it.
+  const [openDishId, setOpenDishId] = useState<string | null>(dishIdFromUrl);
+  const openedHereRef = useRef(false);
+  const openDish = menuLoaded && openDishId ? dishes.find((d) => d.id === openDishId) || null : null;
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   // Chat bubble (GoHighLevel), loaded after the page so it never slows it down.
@@ -86,6 +101,8 @@ export function App() {
   // Sync browser back/forward buttons and hash navigation
   useEffect(() => {
     const handlePopState = () => {
+      openedHereRef.current = false;
+      setOpenDishId(dishIdFromUrl());
       const p = window.location.pathname.toLowerCase();
       const h = window.location.hash.toLowerCase();
       if (p === '/lamb-shank' || p === '/lamb-shank-on-rice' || h === '#lamb-shank') {
@@ -110,10 +127,25 @@ export function App() {
 
   // Track ViewContent when dish modal is opened
   useEffect(() => {
-    if (selectedDishModal) {
-      trackViewContent(selectedDishModal);
+    if (openDish) trackViewContent(openDish);
+    // Once per dish opened, not again when the menu data refreshes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openDish?.id]);
+
+  const handleOpenDish = (dish: Dish) => {
+    window.history.pushState(null, '', urlWithDish(dish.id));
+    openedHereRef.current = true;
+    setOpenDishId(dish.id);
+  };
+
+  const handleCloseDish = useCallback(() => {
+    if (openedHereRef.current) {
+      window.history.back();
+      return;
     }
-  }, [selectedDishModal]);
+    window.history.replaceState(null, '', urlWithDish(null));
+    setOpenDishId(null);
+  }, []);
 
   const handleNavigateToLambShank = () => {
     window.history.pushState(null, '', '/lamb-shank');
@@ -250,7 +282,7 @@ export function App() {
             dishes={dishes}
             loading={!menuLoaded}
             todayStock={todayStock}
-            onSelectDish={(dish) => setSelectedDishModal(dish)}
+            onSelectDish={handleOpenDish}
             onNavigateToLambShank={handleNavigateToLambShank}
           />
 
@@ -266,14 +298,14 @@ export function App() {
       {/* Footer */}
       <Footer onNavigateSection={handleNavigateSection} />
 
-      {/* Dish Customization Modal */}
-      {selectedDishModal && (
+      {/* Dish page */}
+      {openDish && currentView === 'home' && (
         <DishModal
-          key={selectedDishModal.id}
-          dish={selectedDishModal}
-          remainingStock={getDishRemainingStock(selectedDishModal)}
-          onClose={() => setSelectedDishModal(null)}
-          onAddToCart={handleAddToCart}
+          key={openDish.id}
+          dish={openDish}
+          dishes={dishes}
+          remainingStock={getDishRemainingStock(openDish)}
+          onClose={handleCloseDish}
         />
       )}
 
@@ -288,7 +320,7 @@ export function App() {
       />
 
       {/* Daily Lamb Shank Special Popup Announcement */}
-      {currentView === 'home' && (
+      {currentView === 'home' && !openDishId && (
         <LambShankDailyPopup
           onViewFeast={handleNavigateToLambShank}
           onQuickAdd={() => {

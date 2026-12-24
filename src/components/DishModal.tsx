@@ -1,271 +1,135 @@
-import { isShankOffer } from '../lib/dishMap';
-import { optimizedImage } from '../lib/img';
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import type { Dish } from '../types';
+import { SUPABASE_DISH_MAP, isShankOffer } from '../lib/dishMap';
+import { deliveryFeeFor } from '../lib/deliveryFee';
+import { dishPackage, separatePrice, shortPrice } from '../lib/dishPackage';
+import { optimizedImage } from '../lib/img';
 import { getAppDishUrl } from '../lib/constants';
+import { trackInitiateCheckout } from '../lib/metaPixel';
+import { DishBox } from './DishBox';
 
 type DishModalProps = {
-  dish: Dish | null;
+  dish: Dish;
+  /** The live menu, used to price the same food bought separately. */
+  dishes: Dish[];
   remainingStock?: number | null;
   onClose: () => void;
-  onAddToCart: (
-    dish: Dish,
-    quantity: number,
-    selectedOptions: { groupId: string; groupName: string; optionId: string; optionName: string; priceDelta: number }[],
-    unitPrice: number
-  ) => void;
 };
 
-export const DishModal: React.FC<DishModalProps> = ({ dish, remainingStock, onClose, onAddToCart: _onAddToCart }) => {
-  if (!dish) return null;
-
-  const isSoldOut = remainingStock !== undefined && remainingStock !== null && remainingStock === 0;
-  const showScarcity = remainingStock !== undefined && remainingStock !== null && remainingStock > 0 && remainingStock < 5;
-  const maxAllowedQuantity = showScarcity && remainingStock ? remainingStock : 99;
-
-  const [quantity, setQuantity] = useState(1);
-  const [selectedSelections, setSelectedSelections] = useState<Record<string, { optionId: string; optionName: string; priceDelta: number }>>(() => {
-    const initial: Record<string, { optionId: string; optionName: string; priceDelta: number }> = {};
-    if (dish.variationGroups) {
-      for (const group of dish.variationGroups) {
-        if (group.options.length > 0) {
-          initial[group.id] = {
-            optionId: group.options[0].id,
-            optionName: group.options[0].name,
-            priceDelta: group.options[0].priceDelta,
-          };
-        }
-      }
-    }
-    return initial;
-  });
-
+/**
+ * The dish page: photo, price, everything in the box, delivery, and one Order
+ * button. Sides and quantity are picked in the app, where the order is paid.
+ */
+export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingStock, onClose }) => {
   useEffect(() => {
-    setQuantity(1);
-    const initial: Record<string, { optionId: string; optionName: string; priceDelta: number }> = {};
-    if (dish.variationGroups) {
-      for (const group of dish.variationGroups) {
-        if (group.options.length > 0) {
-          initial[group.id] = {
-            optionId: group.options[0].id,
-            optionName: group.options[0].name,
-            priceDelta: group.options[0].priceDelta,
-          };
-        }
-      }
-    }
-    setSelectedSelections(initial);
-  }, [dish.id]);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
 
-  const calculateUnitPrice = () => {
-    let price = dish.price;
-    for (const sel of Object.values(selectedSelections)) {
-      price += sel.priceDelta;
-    }
-    return price;
-  };
+  const isSoldOut = remainingStock === 0;
+  const fewLeft = remainingStock != null && remainingStock > 0 && remainingStock < 5;
+  const isSide = dish.category === 'sides';
+  const dayAhead = (dish.leadTimeDays ?? 0) > 0;
+  const pkg = dishPackage(dish.id);
+  const separately = separatePrice(dish.id, dish.price, (id) => dishes.find((d) => d.id === id)?.price);
 
-  const unitPrice = calculateUnitPrice();
-  const totalPrice = unitPrice * quantity;
-
-  const handleSelectOption = (groupId: string, optionId: string, optionName: string, priceDelta: number) => {
-    setSelectedSelections((prev) => ({
-      ...prev,
-      [groupId]: { optionId, optionName, priceDelta },
-    }));
-  };
+  const fee = deliveryFeeFor([{ dishId: SUPABASE_DISH_MAP[dish.id] || dish.id, quantity: 1 }]);
+  const deliveryText = isSide
+    ? 'Sides ride along with your main dish. Delivery is $7 with one single main, free with two or more.'
+    : fee === 0
+      ? 'Free delivery anywhere in Edmonton.'
+      : `$${fee} delivery in Edmonton, free when you order two or more mains.`;
+  const timingText = dayAhead
+    ? 'Order at least a day ahead. Delivered 10 AM to 2 PM or 5 to 8:50 PM.'
+    : 'Order by 3 PM for delivery today, 5 to 8:50 PM, or pick a later date.';
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay dish-page-overlay" onClick={onClose}>
       <div
-        className="paper-card"
+        className="paper-card dish-page"
+        role="dialog"
+        aria-modal="true"
+        aria-label={dish.name}
         onClick={(e) => e.stopPropagation()}
-        style={{
-          width: '100%',
-          maxWidth: '560px',
-          maxHeight: '90vh',
-          overflowY: 'auto',
-          padding: '28px',
-          animation: 'slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-          background: '#FFFFFF',
-          border: '2px solid var(--border-dark)',
-        }}
       >
-        {/* Header Image */}
-        <div style={{ position: 'relative', height: isShankOffer(dish) ? 280 : 200, borderRadius: 'var(--radius-sm)', overflow: 'hidden', marginBottom: 20 }}>
-          <img src={optimizedImage(dish.image, 1080)} alt={dish.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-          <button
-            onClick={onClose}
-            style={{
-              position: 'absolute',
-              top: 12,
-              right: 12,
-              background: 'rgba(26, 25, 24, 0.85)',
-              color: '#FFF',
-              border: 'none',
-              borderRadius: '50%',
-              width: 32,
-              height: 32,
-              fontSize: '1.1rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            ✕
-          </button>
-        </div>
-
-        {/* Dish Title & Description */}
-        <div style={{ marginBottom: 20 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-            <h3 style={{ fontSize: '1.7rem', fontFamily: 'var(--font-woodcut)', color: 'var(--text-dark)' }}>{dish.name}</h3>
-            <span style={{ fontSize: '1.4rem', fontFamily: 'var(--font-heading)', fontWeight: 700, color: 'var(--color-rust)' }}>
-              ${unitPrice.toFixed(2)}
-            </span>
-          </div>
-          <p style={{ fontSize: '0.95rem', fontFamily: 'var(--font-serif)', color: 'var(--text-charcoal)', lineHeight: 1.6 }}>
-            {dish.description}
-          </p>
-          <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-            <span className="badge badge-rust">Portion: {dish.portionSize}</span>
-            {isSoldOut ? (
-              <span style={{ background: '#FFEBEE', color: '#C62828', border: '1px solid #EF9A9A', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 700 }}>
-                Sold out today
-              </span>
-            ) : showScarcity ? (
-              <span style={{ background: '#FBE9E7', color: '#C0392B', border: '1px solid #FFAB91', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 800 }}>
-                🔥 Only {remainingStock} left today!
-              </span>
-            ) : null}
-            {dish.category === 'sides' ? (
-              <span style={{ background: '#F1F5F9', color: '#334155', border: '1px solid #CBD5E1', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 700 }}>
-                🫓 Side • Pair With Mains
-              </span>
-            ) : (dish.leadTimeDays ?? 0) > 0 ? (
-              <span style={{ background: '#FFF3E0', color: '#C2410C', border: '1px solid #FFCC80', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 700 }}>
-                📅 Order a day ahead
-              </span>
-            ) : (
-              <span style={{ background: '#FEF3C7', color: '#92400E', border: '1px solid #FCD34D', padding: '4px 8px', borderRadius: 4, fontSize: '0.75rem', fontWeight: 800 }}>
-                🔥 Same-Day Delivery Available
-              </span>
-            )}
+        <div className="dish-page-scroll">
+          <div className="dish-page-photo" style={{ height: isShankOffer(dish) ? 320 : 250 }}>
+            <img src={optimizedImage(dish.image, 1080)} alt={dish.name} />
+            <button type="button" className="dish-page-back" onClick={onClose}>
+              ← Back to menu
+            </button>
           </div>
 
-          <div style={{ background: 'rgba(217, 101, 43, 0.07)', borderLeft: '3px solid var(--color-rust)', padding: '10px 12px', borderRadius: '0 6px 6px 0', marginTop: 14, fontSize: '0.82rem', color: 'var(--text-charcoal)', lineHeight: 1.45 }}>
-            <strong style={{ color: 'var(--color-rust)' }}>🔥 Delivered Hot:</strong> Order in the RTOM app, pay by card, and we bring it hot to your door anywhere in Edmonton. Delivery is $7 on one single main and free on two or more.
-          </div>
-        </div>
+          <div className="dish-page-body">
+            <h3>{dish.name}</h3>
+            <div className="dish-page-price">
+              <strong>{shortPrice(dish.price)}</strong>
+              {separately && (
+                <span>
+                  {shortPrice(separately)} if ordered separately.{' '}
+                  <b>You save {shortPrice(Math.round((separately - dish.price) * 100) / 100)}.</b>
+                </span>
+              )}
+            </div>
+            <div className="dish-page-tags">
+              {pkg?.serves && <span>👥 Serves {pkg.serves}</span>}
+              <span>100% halal</span>
+              {isSoldOut && <span className="alert">Sold out today</span>}
+              {fewLeft && <span className="alert">Only {remainingStock} left today</span>}
+            </div>
 
-        {/* Variation Groups */}
-        {dish.variationGroups && dish.variationGroups.length > 0 && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginBottom: 24 }}>
-            {dish.variationGroups.map((group) => (
-              <div key={group.id} style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 16 }}>
-                <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.95rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-dark)', marginBottom: 10 }}>
-                  {group.name} {group.required && <span style={{ color: 'var(--color-rust)' }}>*</span>}
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  {group.options.map((opt) => {
-                    const isSelected = selectedSelections[group.id]?.optionId === opt.id;
-                    return (
-                      <label
-                        key={opt.id}
-                        onClick={() => handleSelectOption(group.id, opt.id, opt.name, opt.priceDelta)}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          padding: '12px 14px',
-                          borderRadius: 'var(--radius-sm)',
-                          background: isSelected ? 'var(--bg-paper)' : '#FFFFFF',
-                          border: isSelected ? '2px solid var(--color-rust)' : '1px solid var(--border-subtle)',
-                          cursor: 'pointer',
-                          transition: 'all 0.15s ease',
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <input
-                            type="radio"
-                            name={`group-${group.id}`}
-                            checked={isSelected}
-                            onChange={() => {}}
-                            style={{ accentColor: 'var(--color-rust)' }}
-                          />
-                          <span style={{ fontSize: '0.92rem', fontFamily: 'var(--font-heading)', fontWeight: isSelected ? 700 : 500, color: 'var(--text-dark)' }}>
-                            {opt.name}
-                          </span>
-                        </div>
-                        {opt.priceDelta !== 0 && (
-                          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-rust)' }}>
-                            {opt.priceDelta > 0 ? `+ $${opt.priceDelta.toFixed(2)}` : `- $${Math.abs(opt.priceDelta).toFixed(2)}`}
-                          </span>
-                        )}
-                      </label>
-                    );
-                  })}
-                </div>
-              </div>
+            <p>{dish.description}</p>
+
+            <DishBox dishId={dish.id} />
+
+            {dish.variationGroups?.map((group) => (
+              <section key={group.id} className="dish-page-options">
+                <h4>Pick your side in the app</h4>
+                {group.options.map((opt) => (
+                  <div key={opt.id}>
+                    <span>{opt.name}</span>
+                    <strong>{opt.priceDelta > 0 ? `+${shortPrice(opt.priceDelta)}` : 'Included'}</strong>
+                  </div>
+                ))}
+              </section>
             ))}
-          </div>
-        )}
 
-        {/* Quantity Controls & Add Button */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, borderTop: '1px solid var(--border-subtle)', paddingTop: 20 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'var(--bg-paper)', padding: '8px 14px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)' }}>
-            <button
-              onClick={() => setQuantity(Math.max(1, quantity - 1))}
-              style={{ background: 'none', border: 'none', color: 'var(--text-dark)', fontSize: '1.2rem', fontWeight: 700, cursor: 'pointer', width: 28, height: 28 }}
-            >
-              −
-            </button>
-            <span style={{ fontSize: '1.1rem', fontFamily: 'var(--font-heading)', fontWeight: 700, minWidth: 20, textAlign: 'center' }}>
-              {quantity}
-            </span>
-            <button
-              onClick={() => setQuantity(Math.min(maxAllowedQuantity, quantity + 1))}
-              disabled={isSoldOut || quantity >= maxAllowedQuantity}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: isSoldOut || quantity >= maxAllowedQuantity ? '#CBD5E1' : 'var(--text-dark)',
-                fontSize: '1.2rem',
-                fontWeight: 700,
-                cursor: isSoldOut || quantity >= maxAllowedQuantity ? 'not-allowed' : 'pointer',
-                width: 28,
-                height: 28,
-              }}
-            >
-              +
-            </button>
+            <ul className="dish-page-delivery">
+              <li>🚚 {deliveryText}</li>
+              <li>🕔 {timingText}</li>
+            </ul>
           </div>
+        </div>
 
-          <a
-            href={getAppDishUrl(dish.id)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-rust"
-            style={{
-              flex: 1,
-              padding: '14px',
-              fontSize: '1rem',
-              textDecoration: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 8,
-              fontWeight: 800,
-              ...(isSoldOut ? { background: '#E2E8F0', color: '#64748B', pointerEvents: 'none', border: 'none' } : {}),
-            }}
-          >
-            {isSoldOut ? (
-              <span>Sold Out Today</span>
-            ) : (
-              <span>📱 Order on RTOM App • ${totalPrice.toFixed(2)} ➔</span>
-            )}
-          </a>
+        <div className="dish-page-order">
+          {isSoldOut ? (
+            <button type="button" className="btn" disabled>
+              Sold out today
+            </button>
+          ) : (
+            <a
+              href={getAppDishUrl(dish.id)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-rust"
+              onClick={() =>
+                trackInitiateCheckout(
+                  [{ dishId: dish.id, name: dish.name, unitPrice: dish.price, quantity: 1 }],
+                  dish.price,
+                )
+              }
+            >
+              Order now · {shortPrice(dish.price)}
+            </a>
+          )}
         </div>
       </div>
     </div>

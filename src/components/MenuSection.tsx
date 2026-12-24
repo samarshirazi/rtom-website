@@ -5,6 +5,7 @@ import { DISHES } from '../data/dishes';
 import { fetchLiveSameDayStock } from '../lib/supabaseDishes';
 import { SUPABASE_DISH_MAP, isShankOffer, isSingleShankPlate } from '../lib/dishMap';
 import { getAppDishUrl } from '../lib/constants';
+import { dishPackage, separatePrice, shortPrice } from '../lib/dishPackage';
 
 type MenuSectionProps = {
   dishes?: Dish[];
@@ -91,6 +92,10 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
     const remaining = getDishRemainingStock(dish);
     const isSoldOut = remaining !== null && remaining === 0;
     const showScarcity = remaining !== null && remaining > 0 && remaining < 5;
+    const openDetails =
+      isSingleShankPlate(dish) && onNavigateToLambShank ? onNavigateToLambShank : () => onSelectDish(dish);
+    const pkg = dishPackage(dish.id);
+    const separately = separatePrice(dish.id, dish.price, (id) => dishes.find((d) => d.id === id)?.price);
 
     return (
       <div
@@ -105,15 +110,15 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
               >
                 {/* Dish Photo & Portion Overlay */}
                 <div
-                  onClick={isSingleShankPlate(dish) && onNavigateToLambShank ? onNavigateToLambShank : undefined}
+                  onClick={openDetails}
                   style={{
                     position: 'relative',
                     height: isShankOffer(dish) ? 250 : 210,
                     width: '100%',
                     overflow: 'hidden',
-                    cursor: isSingleShankPlate(dish) && onNavigateToLambShank ? 'pointer' : 'default',
+                    cursor: 'pointer',
                   }}
-                  title={isSingleShankPlate(dish) ? 'Click to view 5-Hour Lamb Shank Feast Story' : undefined}
+                  title="See what's in the box"
                 >
                   <img
                     src={optimizedImage(dish.image, 640)}
@@ -180,33 +185,6 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     )}
                   </div>
 
-                  {/* Special Funnel Banner on Lamb Shank Image */}
-                  {isSingleShankPlate(dish) && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: 48,
-                        left: 12,
-                        background: 'linear-gradient(135deg, #D9652B 0%, #BA4E18 100%)',
-                        color: '#FFFFFF',
-                        padding: '4px 10px',
-                        borderRadius: 'var(--radius-sm)',
-                        fontFamily: 'var(--font-heading)',
-                        fontSize: '0.72rem',
-                        fontWeight: 800,
-                        letterSpacing: '0.04em',
-                        textTransform: 'uppercase',
-                        boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                      }}
-                    >
-                      <span>🔥</span>
-                      <span>CLICK IMAGE FOR FEAST STORY</span>
-                    </div>
-                  )}
-
                   {/* Portion Tag */}
                   <div
                     style={{
@@ -231,7 +209,10 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     }}
                   >
                     <span style={{ fontSize: '0.82rem' }}>👥</span>
-                    <span>Portion: <strong style={{ color: '#FCD34D' }}>{dish.portionSize}</strong></span>
+                    <span>
+                      {pkg?.serves ? 'Serves' : 'Portion:'}{' '}
+                      <strong style={{ color: '#FCD34D' }}>{pkg?.serves || dish.portionSize}</strong>
+                    </span>
                   </div>
                 </div>
 
@@ -247,14 +228,14 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                 >
                   <div>
                     <h3
-                      onClick={isSingleShankPlate(dish) && onNavigateToLambShank ? onNavigateToLambShank : undefined}
+                      onClick={openDetails}
                       style={{
                         fontSize: '1.45rem',
                         fontFamily: 'var(--font-woodcut)',
                         letterSpacing: '0.04em',
                         color: 'var(--text-dark)',
                         marginBottom: 6,
-                        cursor: isSingleShankPlate(dish) && onNavigateToLambShank ? 'pointer' : 'default',
+                        cursor: 'pointer',
                       }}
                     >
                       {dish.name}
@@ -369,49 +350,13 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                         lineHeight: 1.6,
                       }}
                     >
-                      {dish.description}
+                      {pkg?.hook || dish.description}
                     </p>
 
-                    {/* Add-on / Pairing callouts */}
-                    {dish.name.toLowerCase().includes('half chicken') && (
-                      <div
-                        style={{
-                          background: 'rgba(5, 150, 105, 0.08)',
-                          border: '1px dashed #059669',
-                          borderRadius: 6,
-                          padding: '6px 10px',
-                          fontSize: '0.78rem',
-                          color: '#065F46',
-                          fontWeight: 700,
-                          marginBottom: 14,
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 6,
-                        }}
-                      >
-                        <span>✨</span>
-                        <span>Celebration Plate: Includes Spiced Rice or Cheddar Mac</span>
-                      </div>
-                    )}
-                    {dish.name.toLowerCase().includes('full chicken') && (
-                      <div
-                        style={{
-                          background: 'rgba(5, 150, 105, 0.08)',
-                          border: '1px dashed #059669',
-                          borderRadius: 6,
-                          padding: '6px 10px',
-                          fontSize: '0.78rem',
-                          color: '#065F46',
-                          fontWeight: 700,
-                          marginBottom: 14,
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 6,
-                        }}
-                      >
-                        <span>👑</span>
-                        <span>Family & Event Feast: Whole Chicken with Choice of Base</span>
-                      </div>
+                    {separately && (
+                      <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.86rem', fontWeight: 700, color: '#065F46', marginBottom: 14 }}>
+                        Worth {shortPrice(separately)}, you pay {shortPrice(dish.price)}
+                      </p>
                     )}
                   </div>
 
@@ -464,7 +409,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                             fontWeight: 700,
                           }}
                         >
-                          <span>Details</span>
+                          <span>What's in it</span>
                         </button>
                         <a
                           href={getAppDishUrl('rtom-lamb-shank')}
@@ -493,7 +438,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                           style={{ fontSize: '0.8rem', padding: '8px 10px', color: 'var(--text-dark)' }}
                           title="View dish details"
                         >
-                          <span>Details</span>
+                          <span>What's in it</span>
                         </button>
                         <a
                           href={getAppDishUrl(dish.id)}
