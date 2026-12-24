@@ -1,5 +1,6 @@
 import type { Dish, VariationGroup } from '../types';
 import { DISHES } from '../data/dishes';
+import { withEverydayPack } from './newYearsPack';
 
 // If the live menu can't load, show only the lamb shank (the one dish with a
 // fixed $34 price) rather than the old static list, whose dishes and prices
@@ -44,7 +45,8 @@ function resolveFallbackImage(name: string): string {
 }
 
 // Map Supabase dish row to website Dish model
-function mapSupabaseDish(row: any): Dish {
+function mapSupabaseDish(storedRow: any): Dish {
+  const row = withEverydayPack(storedRow);
   const name = String(row.name || '').trim();
   const lowerName = name.toLowerCase();
 
