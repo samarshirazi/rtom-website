@@ -19,3 +19,19 @@ export const SUPABASE_DISH_MAP: Record<string, string> = {
 export function isSingleShankPlate(dish: { id: string }): boolean {
   return dish.id === 'rtom-lamb-shank' || dish.id === SUPABASE_DISH_MAP['rtom-lamb-shank'];
 }
+
+/** Photo of the $34 plate, the same one the live menu uses. */
+export const SHANK_PHOTO =
+  'https://files.leadconnectorhq.com/file/6b2c97e12af8f74da2db7f26/rtom-ed-marketplace-shank.jpg';
+
+const SHANK_OFFER_IDS = new Set([
+  'rtom-lamb-shank',
+  SUPABASE_DISH_MAP['rtom-lamb-shank'],
+  '2b59c7a4-6e13-4d8f-9a20-20261224f002', // two shanks
+  '7d0c5b1e-4a52-4f0e-9c31-20261231f004', // 4-shank pack
+]);
+
+/** The shank photos are portrait, so they get taller boxes to keep every shank in view. */
+export function isShankOffer(dish: { id: string }): boolean {
+  return SHANK_OFFER_IDS.has(dish.id);
+}

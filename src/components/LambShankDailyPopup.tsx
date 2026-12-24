@@ -1,3 +1,4 @@
+import { SHANK_PHOTO } from '../lib/dishMap';
 import { optimizedImage } from '../lib/img';
 import React, { useState, useEffect } from 'react';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, getAppDishUrl } from '../lib/constants';
@@ -104,7 +105,7 @@ export const LambShankDailyPopup: React.FC<LambShankDailyPopupProps> = ({
         {/* Hero Photo with Badge */}
         <div style={{ position: 'relative', height: '220px', width: '100%', overflow: 'hidden' }}>
           <img
-            src={optimizedImage('/images/dishes/lamb-shank.jpg', 640)}
+            src={optimizedImage(SHANK_PHOTO, 640)}
             alt="Braised Lamb Shank over Biryani Rice"
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />

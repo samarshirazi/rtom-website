@@ -1,6 +1,6 @@
 import type { Dish, VariationGroup } from '../types';
 import { DISHES } from '../data/dishes';
-import { withEverydayPack } from './newYearsPack';
+import { SHANK_PHOTO } from './dishMap';
 
 // If the live menu can't load, show only the lamb shank (the one dish with a
 // fixed $34 price) rather than the old static list, whose dishes and prices
@@ -18,7 +18,7 @@ export const SUPABASE_ANON_KEY =
 
 // Fallback image map
 const LOCAL_IMAGE_MAP: Record<string, string> = {
-  'lamb-shank': '/images/dishes/lamb-shank.jpg',
+  'lamb-shank': SHANK_PHOTO,
   'chicken': '/images/dishes/whole-leg-chicken.jpg',
   'leg-of-lamb': '/images/dishes/leg-of-lamb.jpg',
   'short-ribs': '/images/dishes/beef-short-ribs-mac.jpg',
@@ -45,8 +45,7 @@ function resolveFallbackImage(name: string): string {
 }
 
 // Map Supabase dish row to website Dish model
-function mapSupabaseDish(storedRow: any): Dish {
-  const row = withEverydayPack(storedRow);
+function mapSupabaseDish(row: any): Dish {
   const name = String(row.name || '').trim();
   const lowerName = name.toLowerCase();
 

@@ -1,3 +1,4 @@
+import { SHANK_PHOTO } from '../lib/dishMap';
 import React, { useState } from 'react';
 import type { Dish } from '../types';
 import { DISHES } from '../data/dishes';
@@ -265,7 +266,7 @@ export const LambShankFunnelPage: React.FC<LambShankFunnelPageProps> = ({
           }}
         >
           <img
-            src="/images/dishes/lamb-shank.jpg"
+            src={SHANK_PHOTO}
             alt="Slow-braised roasted lamb shank served over spiced basmati rice"
             style={{
               width: '100%',
@@ -1268,7 +1269,7 @@ export const LambShankFunnelPage: React.FC<LambShankFunnelPageProps> = ({
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <img
-            src="/images/dishes/lamb-shank.jpg"
+            src={SHANK_PHOTO}
             alt="Lamb Shank Thumbnail"
             style={{ width: '48px', height: '48px', borderRadius: '8px', objectFit: 'cover' }}
           />

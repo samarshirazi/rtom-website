@@ -3,7 +3,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import type { Dish } from '../types';
 import { DISHES } from '../data/dishes';
 import { fetchLiveSameDayStock } from '../lib/supabaseDishes';
-import { SUPABASE_DISH_MAP, isSingleShankPlate } from '../lib/dishMap';
+import { SUPABASE_DISH_MAP, isShankOffer, isSingleShankPlate } from '../lib/dishMap';
 import { getAppDishUrl } from '../lib/constants';
 
 type MenuSectionProps = {
@@ -108,7 +108,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                   onClick={isSingleShankPlate(dish) && onNavigateToLambShank ? onNavigateToLambShank : undefined}
                   style={{
                     position: 'relative',
-                    height: 210,
+                    height: isShankOffer(dish) ? 250 : 210,
                     width: '100%',
                     overflow: 'hidden',
                     cursor: isSingleShankPlate(dish) && onNavigateToLambShank ? 'pointer' : 'default',
