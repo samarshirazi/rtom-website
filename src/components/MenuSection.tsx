@@ -682,7 +682,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     ARTISAN SIDES & SAUCES
                   </h3>
                   <p style={{ margin: 0, fontSize: "0.92rem", color: "var(--text-muted)", lineHeight: 1.45 }}>
-                    Fragrant spiced basmati rice, slow-baked sharp cheddar mac & cheese, and signature meat jus.
+                    Fragrant spiced basmati rice, slow-baked sharp cheddar mac & cheese, butter baked potatoes, baked drumsticks and signature meat jus.
                   </p>
                 </div>
                 <div
