@@ -179,7 +179,7 @@ export function OneDishPage() {
           </h1>
           <p style={{ fontSize: '1.08rem', color: 'var(--text-charcoal)', margin: '0 auto 20px', maxWidth: 520, lineHeight: 1.55 }}>
             A whole bone-in lamb shank, slow-braised until fall-off-the-bone tender, served over fragrant spiced
-            biryani rice. Comes with sauce, salad and 2 free baked drumsticks. Delivered fresh to your door in Edmonton.
+            biryani rice. Comes with jus, salad and 2 free baked drumsticks. Delivered fresh to your door in Edmonton.
           </p>
           <OrderButton />
           <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: 12 }}>

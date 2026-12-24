@@ -32,7 +32,7 @@ export function DishBox({ dishId, price, priceOf }: DishBoxProps) {
       {value && (
         <dl className="dish-box-value">
           {value.lines.map((line) => (
-            <div key={line.label}>
+            <div key={line.label} className={line.free ? 'free' : undefined}>
               <dt>{line.label}</dt>
               <dd>
                 {line.free ? (

@@ -35,28 +35,28 @@ const RICE_OR_MAC = 'Your choice of spiced basmati rice or mac & cheese';
 
 const PACKAGES: Record<string, DishPackage> = {
   [SHANK]: {
-    hook: 'A full plate: whole shank, rice, sauce and salad',
+    hook: 'A full plate: whole shank, rice, jus and salad',
     serves: '1',
-    box: ['1 whole bone-in lamb shank, slow-braised', 'Spiced biryani rice', 'Sauce', 'Salad'],
+    box: ['1 whole bone-in lamb shank, slow-braised', 'Spiced biryani rice', 'Jus', 'Salad'],
     freeDrumsticks: 2,
     parts: [{ dishId: SHANK, quantity: 1, label: 'Lamb shank plate' }],
   },
   [TWO_SHANKS]: {
-    hook: 'Two full plates with rice, sauce and salad',
+    hook: 'Two full plates with rice, jus and salad',
     serves: '2',
     box: [
       '2 whole bone-in lamb shanks, slow-braised',
       '2 portions of biryani rice',
-      'Sauce with each shank',
+      'Jus with each shank',
       'Salad with each shank',
     ],
     freeDrumsticks: 4,
     parts: [{ dishId: SHANK, quantity: 2, label: '2 lamb shank plates' }],
   },
   [SHANK_PACK]: {
-    hook: 'Four shanks with rice, sauce and salad',
+    hook: 'Four shanks with rice, jus and salad',
     serves: '4',
-    box: ['4 braised lamb shanks', 'Biryani rice', 'Sauce', 'Salad'],
+    box: ['4 braised lamb shanks', 'Biryani rice', 'Jus', 'Salad'],
     freeDrumsticks: 8,
     parts: [{ dishId: SHANK, quantity: 4, label: '4 lamb shank plates' }],
   },
