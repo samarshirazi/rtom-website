@@ -106,7 +106,12 @@ function mapSupabaseDish(row: any): Dish {
     image: row.image_url || resolveFallbackImage(name),
     category,
     dietary: (category === 'sides' ? 'veg' : category) as 'mutton' | 'chicken' | 'beef' | 'veg' | 'halal',
-    isBestSeller: !isLegOfLamb && !lowerName.includes('beef shank'),
+    isBestSeller:
+      !isLegOfLamb &&
+      !lowerName.includes('beef shank') &&
+      // Brand new (Dec 24 2026), so not a customer favourite yet.
+      !lowerName.includes('baked drumstick') &&
+      !lowerName.includes('baked potato'),
     portionSize: (() => {
       const raw = typeof row.portion_size === 'string' ? row.portion_size.trim() : '';
       if (!raw) return isLegOfLamb || lowerName.includes('platter') ? 'Group / Catering' : 'Per Person';
