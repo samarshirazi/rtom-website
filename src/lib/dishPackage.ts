@@ -193,6 +193,27 @@ export function dishValue(
   return total > price ? { lines, total } : null;
 }
 
+export type ShankDeal = { each: number; regular: number; saveEach: number; saveTotal: number };
+
+/**
+ * What one shank costs in a multi-shank deal, next to the price of a single
+ * plate. Null for other dishes, and when the deal is no cheaper per shank.
+ */
+export function shankDeal(
+  dishId: string | null | undefined,
+  price: number,
+  priceOf: (dishId: string) => number | null | undefined,
+): ShankDeal | null {
+  const parts = dishPackage(dishId)?.parts;
+  if (parts?.length !== 1 || parts[0].dishId !== SHANK || parts[0].quantity < 2) return null;
+  const count = parts[0].quantity;
+  const regular = Number(priceOf(SHANK) || 0);
+  const cents = (amount: number) => Math.round(amount * 100) / 100;
+  const each = cents(price / count);
+  if (price <= 0 || each >= regular) return null;
+  return { each, regular, saveEach: cents(regular - each), saveTotal: cents(regular * count - price) };
+}
+
 /** "$199" or "$29.99": no cents when there are none. */
 export function shortPrice(amount: number): string {
   return `$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import type { Dish } from '../types';
 import { SUPABASE_DISH_MAP, isShankOffer } from '../lib/dishMap';
 import { deliveryFeeFor } from '../lib/deliveryFee';
-import { dishPackage, dishValue, shortPrice } from '../lib/dishPackage';
+import { dishPackage, dishValue, shankDeal, shortPrice } from '../lib/dishPackage';
 import { optimizedImage } from '../lib/img';
 import { getAppDishUrl } from '../lib/constants';
 import { trackInitiateCheckout } from '../lib/metaPixel';
@@ -41,6 +41,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
   const pkg = dishPackage(dish.id);
   const priceOf = (id: string) => dishes.find((d) => d.id === id)?.price;
   const value = dishValue(dish.id, dish.price, priceOf);
+  const deal = shankDeal(dish.id, dish.price, priceOf);
 
   const fee = deliveryFeeFor([{ dishId: SUPABASE_DISH_MAP[dish.id] || dish.id, quantity: 1 }]);
   const deliveryText = isSide
@@ -74,6 +75,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
             <div className="dish-page-price">
               <strong>{shortPrice(dish.price)}</strong>
               {value && <b>{shortPrice(value.total)} value</b>}
+              {deal && <span>{shortPrice(deal.each)} per shank</span>}
             </div>
             <div className="dish-page-tags">
               {pkg?.serves && <span>👥 Serves {pkg.serves}</span>}
