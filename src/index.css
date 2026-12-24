@@ -406,14 +406,13 @@ body:has(.dish-page) chat-widget { display: none !important; }
 .dish-box li:nth-child(6n + 5) { --row: #EADACB; --edge: #7A5236; }
 .dish-box li:nth-child(6n) { --row: #F3DCE0; --edge: #8E3B4F; }
 .dish-box li span { color: var(--edge); font-weight: 800; }
-.dish-box-free { margin-top: 6px; padding: 13px 14px; border-radius: 8px; background: #065F46; color: #FFFFFF; font-family: var(--font-sans); font-size: 1.02rem; font-weight: 800; line-height: 1.35; }
-.dish-box-free + .dish-box-free { background: #3F6212; }
-.dish-box-free span { font-weight: 600; white-space: nowrap; }
-.dish-box-value { margin: 16px 0 0; display: grid; gap: 4px; font-family: var(--font-sans); font-size: 0.95rem; color: #2A211C; }
+.dish-box li div { flex: 1; }
+.dish-box li b { white-space: nowrap; font-weight: 700; }
+.dish-box li.free { --row: #065F46; --edge: #A7F3D0; color: #FFFFFF; font-weight: 700; }
+.dish-box li.free s { font-weight: 500; opacity: 0.85; }
+.dish-box-value { margin: 10px 0 0; display: grid; gap: 4px; font-family: var(--font-sans); font-size: 0.95rem; color: #2A211C; }
 .dish-box-value div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; background: #F6EFE2; }
 .dish-box-value dd { margin: 0; white-space: nowrap; }
-.dish-box-value b { color: #065F46; }
-.dish-box-value .free { background: #D5EBDD; }
 .dish-box-value .total { background: #2A2321; color: #FBEBD0; font-weight: 700; }
 .dish-box-value .pay { align-items: center; padding: 11px 12px; background: #A8431A; color: #FFFFFF; font-size: 1.25rem; font-weight: 800; }
 .dish-box-value .each { align-items: center; padding: 11px 12px; background: #FFD978; font-weight: 700; }

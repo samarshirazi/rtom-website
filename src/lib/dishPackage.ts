@@ -8,6 +8,7 @@
 export type DishPackage = {
   hook: string;
   serves?: string;
+  /** Everything in the box that has no price of its own (the priced food is in `parts`). */
   box: string[];
   /** How many of each free extra come with the dish. */
   free?: Partial<Record<keyof typeof FREE_EXTRAS, number>>;
@@ -45,53 +46,51 @@ const PACKAGES: Record<string, DishPackage> = {
   [SHANK]: {
     hook: 'A full plate: whole shank, rice, jus and salad',
     serves: '1',
-    box: ['1 whole bone-in lamb shank, slow-braised', 'Spiced biryani rice', 'Jus', 'Salad'],
+    box: ['Spiced biryani rice', 'Jus', 'Salad'],
     free: { drumsticks: 2, potatoes: 1 },
-    parts: [{ dishId: SHANK, quantity: 1, label: 'Lamb shank plate' }],
+    parts: [{ dishId: SHANK, quantity: 1, label: '1 whole bone-in lamb shank, slow-braised' }],
   },
   [TWO_SHANKS]: {
     hook: 'Two full plates with rice, jus and salad',
     serves: '2',
     box: [
-      '2 whole bone-in lamb shanks, slow-braised',
       '2 portions of biryani rice',
       'Jus with each shank',
       'Salad with each shank',
     ],
     free: { drumsticks: 4, potatoes: 2 },
-    parts: [{ dishId: SHANK, quantity: 2, label: '2 lamb shank plates' }],
+    parts: [{ dishId: SHANK, quantity: 2, label: '2 whole bone-in lamb shanks, slow-braised' }],
   },
   [SHANK_PACK]: {
     hook: 'Four shanks with rice, jus and salad',
     serves: '4',
-    box: ['4 braised lamb shanks', 'Biryani rice', 'Jus', 'Salad'],
+    box: ['Biryani rice', 'Jus', 'Salad'],
     free: { drumsticks: 8, potatoes: 4 },
-    parts: [{ dishId: SHANK, quantity: 4, label: '4 lamb shank plates' }],
+    parts: [{ dishId: SHANK, quantity: 4, label: '4 whole bone-in lamb shanks, slow-braised' }],
   },
   [TWO_QUARTERS]: {
     hook: 'Two leg-and-thigh quarters with a side',
     box: [
-      '2 roasted quarter chickens (leg and thigh), marinated 24 hours',
       RICE_OR_MAC,
       'Garlic sauce',
       'Salad',
     ],
     free: { potatoes: 1 },
-    parts: [{ dishId: TWO_QUARTERS, quantity: 1, label: '2 quarter chickens' }],
+    parts: [{ dishId: TWO_QUARTERS, quantity: 1, label: '2 roasted quarter chickens (leg and thigh), marinated 24 hours' }],
   },
   [HALF_CHICKEN]: {
     hook: 'Half a roasted chicken with a side',
     serves: '1 to 2',
-    box: ['Half a roasted chicken in our spice rub', RICE_OR_MAC, 'Garlic sauce', 'Salad'],
+    box: [RICE_OR_MAC, 'Garlic sauce', 'Salad'],
     free: { potatoes: 1 },
-    parts: [{ dishId: HALF_CHICKEN, quantity: 1, label: 'Half chicken' }],
+    parts: [{ dishId: HALF_CHICKEN, quantity: 1, label: 'Half a roasted chicken in our spice rub' }],
   },
   [FULL_CHICKEN]: {
     hook: 'A whole roasted chicken with a side',
     serves: '2 to 4',
-    box: ['1 whole roasted chicken', RICE_OR_MAC, 'Garlic sauce', 'Family-size salad'],
+    box: [RICE_OR_MAC, 'Garlic sauce', 'Family-size salad'],
     free: { potatoes: 2 },
-    parts: [{ dishId: FULL_CHICKEN, quantity: 1, label: 'Whole roasted chicken' }],
+    parts: [{ dishId: FULL_CHICKEN, quantity: 1, label: '1 whole roasted chicken' }],
   },
   [SHORT_RIBS]: {
     hook: 'Fall-off-the-bone ribs with a side',
@@ -106,12 +105,12 @@ const PACKAGES: Record<string, DishPackage> = {
   [PLATTER]: {
     hook: 'A whole leg, two shanks and a whole chicken',
     serves: 'a big group',
-    box: ['1 whole leg of lamb', '2 lamb shanks', '1 whole roasted chicken', 'Rice', 'Salad', 'Mutton jus'],
+    box: ['Rice', 'Salad', 'Mutton jus'],
     free: { drumsticks: 4, potatoes: 2 },
     parts: [
-      { dishId: LEG_OF_LAMB, quantity: 1, label: 'Whole leg of lamb' },
+      { dishId: LEG_OF_LAMB, quantity: 1, label: '1 whole leg of lamb' },
       { dishId: TWO_SHANKS, quantity: 1, label: '2 lamb shanks' },
-      { dishId: FULL_CHICKEN, quantity: 1, label: 'Whole roasted chicken' },
+      { dishId: FULL_CHICKEN, quantity: 1, label: '1 whole roasted chicken' },
     ],
   },
   [RICE]: {
@@ -191,6 +190,24 @@ export function dishValue(
   }
   const total = Math.round(lines.reduce((sum, line) => sum + line.amount, 0) * 100) / 100;
   return total > price ? { lines, total } : null;
+}
+
+export type BoxRow = { label: string; amount?: number; free?: boolean };
+
+/**
+ * The box as one list: priced food first, then the free extras, then what is
+ * included without a price. Amounts are left out when there is no value to show.
+ */
+export function boxRows(dishId: string | null | undefined, value: DishValue | null): BoxRow[] {
+  const pkg = dishPackage(dishId);
+  if (!pkg) return [];
+  const priced: BoxRow[] = value
+    ? value.lines
+    : [
+        ...(pkg.parts || []).map((part) => ({ label: part.label })),
+        ...dishFreebies(dishId).map(({ count, name, amount }) => ({ label: `${count} ${name}`, amount, free: true })),
+      ];
+  return [...priced, ...pkg.box.map((label) => ({ label }))];
 }
 
 export type ShankDeal = { each: number; regular: number; saveEach: number; saveTotal: number };

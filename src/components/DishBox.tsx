@@ -1,4 +1,4 @@
-import { dishFreebies, dishPackage, dishValue, shankDeal, shortPrice } from '../lib/dishPackage';
+import { boxRows, dishPackage, dishValue, shankDeal, shortPrice } from '../lib/dishPackage';
 
 type DishBoxProps = {
   dishId: string;
@@ -17,34 +17,26 @@ export function DishBox({ dishId, price, priceOf }: DishBoxProps) {
     <section className="dish-box">
       <h4>What's in the box</h4>
       <ul>
-        {pkg.box.map((line) => (
-          <li key={line}>
+        {boxRows(dishId, value).map((row) => (
+          <li key={row.label} className={row.free ? 'free' : undefined}>
             <span aria-hidden="true">✓</span>
-            {line}
+            <div>{row.label}</div>
+            {row.amount !== undefined && (
+              <b>
+                {row.free ? (
+                  <>
+                    <s>{shortPrice(row.amount)}</s> FREE
+                  </>
+                ) : (
+                  shortPrice(row.amount)
+                )}
+              </b>
+            )}
           </li>
         ))}
       </ul>
-      {dishFreebies(dishId).map((freebie) => (
-        <div key={freebie.name} className="dish-box-free">
-          {freebie.icon} + {freebie.count} FREE {freebie.name} <span>({shortPrice(freebie.amount)} value)</span>
-        </div>
-      ))}
       {value && (
         <dl className="dish-box-value">
-          {value.lines.map((line) => (
-            <div key={line.label} className={line.free ? 'free' : undefined}>
-              <dt>{line.label}</dt>
-              <dd>
-                {line.free ? (
-                  <>
-                    <s>{shortPrice(line.amount)}</s> <b>FREE</b>
-                  </>
-                ) : (
-                  shortPrice(line.amount)
-                )}
-              </dd>
-            </div>
-          ))}
           <div className="total">
             <dt>Total value</dt>
             <dd>{shortPrice(value.total)}</dd>
