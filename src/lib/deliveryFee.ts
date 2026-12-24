@@ -10,7 +10,6 @@ export const SINGLE_MAIN_DELIVERY_FEE = 7;
 const SINGLE_MAIN_IDS = new Set([
   'rtom-lamb-shank',
   SUPABASE_DISH_MAP['rtom-lamb-shank'],
-  '0c614cf5-5352-4dad-aa0d-a603c185e634', // Quarter Chicken
   'a9b8cb72-574f-4855-9c65-85f12e1048d5', // Half Chicken
   SUPABASE_DISH_MAP['rtom-beef-short-ribs-mac'],
 ]);
@@ -22,15 +21,13 @@ const SIDE_IDS = new Set([
 ]);
 
 export function deliveryFeeFor(
-  items: Array<{ dishId: string; quantity: number; selectedOptions?: unknown }>,
+  items: Array<{ dishId: string; quantity: number }>,
 ): number {
   let singleMains = 0;
   for (const item of items) {
     if (SIDE_IDS.has(item.dishId)) continue;
     if (!SINGLE_MAIN_IDS.has(item.dishId)) return 0;
-    // "Add Extra Quarter Chicken" makes the plate two mains.
-    const hasExtra = /extra quarter/i.test(JSON.stringify(item.selectedOptions ?? ''));
-    singleMains += hasExtra ? item.quantity * 2 : item.quantity;
+    singleMains += item.quantity;
   }
   return singleMains >= 2 ? 0 : SINGLE_MAIN_DELIVERY_FEE;
 }
