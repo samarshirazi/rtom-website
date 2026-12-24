@@ -356,6 +356,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Dish page: opens over the menu, full screen on phones. */
 .dish-page-overlay { z-index: 1100; }
+/* The chat bubble would sit on top of the Order button. */
+body:has(.dish-page) chat-widget { display: none !important; }
 .dish-page {
   width: 100%;
   max-width: 600px;
