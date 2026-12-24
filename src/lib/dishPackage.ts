@@ -9,9 +9,14 @@ export type DishPackage = {
   hook: string;
   serves?: string;
   box: string[];
-  /** The same food bought as separate menu items, used for the "ordered separately" price. */
-  separately?: Array<{ dishId: string; quantity: number }>;
+  /** Baked drumsticks that come free with the dish (2 per lamb shank). */
+  freeDrumsticks?: number;
+  /** The paid food in the box, priced from the live menu, for the value breakdown. */
+  parts?: Array<{ dishId: string; quantity: number; label: string }>;
 };
+
+/** What one baked drumstick is worth (Samar, Dec 24 2026). */
+export const DRUMSTICK_VALUE = 3;
 
 const SHANK = '8626cb5f-58d5-4317-ab52-4b1726b10fd0';
 const TWO_SHANKS = '2b59c7a4-6e13-4d8f-9a20-20261224f002';
@@ -33,6 +38,8 @@ const PACKAGES: Record<string, DishPackage> = {
     hook: 'A full plate: whole shank, rice, sauce and salad',
     serves: '1',
     box: ['1 whole bone-in lamb shank, slow-braised', 'Spiced biryani rice', 'Sauce', 'Salad'],
+    freeDrumsticks: 2,
+    parts: [{ dishId: SHANK, quantity: 1, label: 'Lamb shank plate' }],
   },
   [TWO_SHANKS]: {
     hook: 'Two full plates with rice, sauce and salad',
@@ -43,13 +50,15 @@ const PACKAGES: Record<string, DishPackage> = {
       'Sauce with each shank',
       'Salad with each shank',
     ],
-    separately: [{ dishId: SHANK, quantity: 2 }],
+    freeDrumsticks: 4,
+    parts: [{ dishId: SHANK, quantity: 2, label: '2 lamb shank plates' }],
   },
   [SHANK_PACK]: {
     hook: 'Four shanks with rice, sauce and salad',
     serves: '4',
     box: ['4 braised lamb shanks', 'Biryani rice', 'Sauce', 'Salad'],
-    separately: [{ dishId: SHANK, quantity: 4 }],
+    freeDrumsticks: 8,
+    parts: [{ dishId: SHANK, quantity: 4, label: '4 lamb shank plates' }],
   },
   [TWO_QUARTERS]: {
     hook: 'Two leg-and-thigh quarters with a side',
@@ -79,10 +88,11 @@ const PACKAGES: Record<string, DishPackage> = {
     hook: 'A whole leg, two shanks and a whole chicken',
     serves: 'a big group',
     box: ['1 whole leg of lamb', '2 lamb shanks', '1 whole roasted chicken', 'Rice', 'Salad', 'Mutton jus'],
-    separately: [
-      { dishId: LEG_OF_LAMB, quantity: 1 },
-      { dishId: TWO_SHANKS, quantity: 1 },
-      { dishId: FULL_CHICKEN, quantity: 1 },
+    freeDrumsticks: 4,
+    parts: [
+      { dishId: LEG_OF_LAMB, quantity: 1, label: 'Whole leg of lamb' },
+      { dishId: TWO_SHANKS, quantity: 1, label: '2 lamb shanks' },
+      { dishId: FULL_CHICKEN, quantity: 1, label: 'Whole roasted chicken' },
     ],
   },
   [RICE]: {
@@ -106,24 +116,43 @@ export function dishPackage(dishId: string | null | undefined): DishPackage | nu
   return PACKAGES[id === 'rtom-lamb-shank' ? SHANK : id] || null;
 }
 
+/** "+ 2 FREE baked drumsticks", or null when the dish has none. */
+export function freebieText(dishId: string | null | undefined): string | null {
+  const count = dishPackage(dishId)?.freeDrumsticks;
+  return count ? `+ ${count} FREE baked drumsticks` : null;
+}
+
+export type DishValue = {
+  lines: Array<{ label: string; amount: number; free: boolean }>;
+  total: number;
+};
+
 /**
- * What the same food costs today as separate menu items. Null when any part is
- * not on the live menu, or when the package is not actually cheaper.
+ * What everything in the box is worth, line by line, from today's menu prices.
+ * Null when a part is not on the live menu, or the total is not above the price.
  */
-export function separatePrice(
+export function dishValue(
   dishId: string | null | undefined,
   price: number,
   priceOf: (dishId: string) => number | null | undefined,
-): number | null {
-  const parts = dishPackage(dishId)?.separately;
-  if (!parts) return null;
-  let total = 0;
-  for (const part of parts) {
+): DishValue | null {
+  const pkg = dishPackage(dishId);
+  if (!pkg?.parts) return null;
+  const lines: DishValue['lines'] = [];
+  for (const part of pkg.parts) {
     const partPrice = Number(priceOf(part.dishId) || 0);
     if (partPrice <= 0) return null;
-    total += partPrice * part.quantity;
+    lines.push({ label: part.label, amount: partPrice * part.quantity, free: false });
   }
-  return total > price ? total : null;
+  if (pkg.freeDrumsticks) {
+    lines.push({
+      label: `${pkg.freeDrumsticks} baked drumsticks`,
+      amount: pkg.freeDrumsticks * DRUMSTICK_VALUE,
+      free: true,
+    });
+  }
+  const total = Math.round(lines.reduce((sum, line) => sum + line.amount, 0) * 100) / 100;
+  return total > price ? { lines, total } : null;
 }
 
 /** "$199" or "$29.99": no cents when there are none. */

@@ -399,6 +399,14 @@ body:has(.dish-page) chat-widget { display: none !important; }
 .dish-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .dish-box li { display: flex; gap: 10px; font-family: var(--font-sans); font-size: 0.97rem; line-height: 1.4; color: var(--text-charcoal); }
 .dish-box li span { color: var(--color-rust-dark); font-weight: 800; }
+.dish-box-free { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); background: #065F46; color: #FFFFFF; font-family: var(--font-sans); font-size: 1.02rem; font-weight: 800; line-height: 1.35; }
+.dish-box-free span { font-weight: 600; white-space: nowrap; }
+.dish-box-value { margin: 14px 0 0; font-family: var(--font-sans); font-size: 0.95rem; color: var(--text-charcoal); }
+.dish-box-value div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.dish-box-value dd { margin: 0; white-space: nowrap; }
+.dish-box-value b { color: #065F46; }
+.dish-box-value .total { margin-top: 4px; padding-top: 9px; border-top: 1px solid var(--border-subtle); font-weight: 700; }
+.dish-box-value .pay { font-size: 1.25rem; font-weight: 800; color: var(--color-rust-dark); }
 .dish-page-options h4 { margin-bottom: 6px; font-family: var(--font-heading); font-size: 1rem; color: var(--text-dark); }
 .dish-page-options div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border-subtle); font-family: var(--font-sans); font-size: 0.93rem; color: var(--text-charcoal); }
 .dish-page-delivery { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-family: var(--font-sans); font-size: 0.92rem; line-height: 1.45; color: var(--text-charcoal); }

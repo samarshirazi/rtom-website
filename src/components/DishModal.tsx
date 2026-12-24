@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import type { Dish } from '../types';
 import { SUPABASE_DISH_MAP, isShankOffer } from '../lib/dishMap';
 import { deliveryFeeFor } from '../lib/deliveryFee';
-import { dishPackage, separatePrice, shortPrice } from '../lib/dishPackage';
+import { dishPackage, dishValue, shortPrice } from '../lib/dishPackage';
 import { optimizedImage } from '../lib/img';
 import { getAppDishUrl } from '../lib/constants';
 import { trackInitiateCheckout } from '../lib/metaPixel';
@@ -39,7 +39,8 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
   const isSide = dish.category === 'sides';
   const dayAhead = (dish.leadTimeDays ?? 0) > 0;
   const pkg = dishPackage(dish.id);
-  const separately = separatePrice(dish.id, dish.price, (id) => dishes.find((d) => d.id === id)?.price);
+  const priceOf = (id: string) => dishes.find((d) => d.id === id)?.price;
+  const value = dishValue(dish.id, dish.price, priceOf);
 
   const fee = deliveryFeeFor([{ dishId: SUPABASE_DISH_MAP[dish.id] || dish.id, quantity: 1 }]);
   const deliveryText = isSide
@@ -72,12 +73,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
             <h3>{dish.name}</h3>
             <div className="dish-page-price">
               <strong>{shortPrice(dish.price)}</strong>
-              {separately && (
-                <span>
-                  {shortPrice(separately)} if ordered separately.{' '}
-                  <b>You save {shortPrice(Math.round((separately - dish.price) * 100) / 100)}.</b>
-                </span>
-              )}
+              {value && <b>{shortPrice(value.total)} value</b>}
             </div>
             <div className="dish-page-tags">
               {pkg?.serves && <span>👥 Serves {pkg.serves}</span>}
@@ -88,7 +84,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
 
             <p>{dish.description}</p>
 
-            <DishBox dishId={dish.id} />
+            <DishBox dishId={dish.id} price={dish.price} priceOf={priceOf} />
 
             {dish.variationGroups?.map((group) => (
               <section key={group.id} className="dish-page-options">

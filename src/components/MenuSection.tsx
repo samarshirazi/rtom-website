@@ -4,7 +4,7 @@ import type { Dish } from '../types';
 import { DISHES } from '../data/dishes';
 import { fetchLiveSameDayStock } from '../lib/supabaseDishes';
 import { SUPABASE_DISH_MAP, isShankOffer, isSingleShankPlate } from '../lib/dishMap';
-import { dishPackage } from '../lib/dishPackage';
+import { dishPackage, freebieText } from '../lib/dishPackage';
 
 type MenuSectionProps = {
   dishes?: Dish[];
@@ -94,6 +94,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
     const openDetails =
       isSingleShankPlate(dish) && onNavigateToLambShank ? onNavigateToLambShank : () => onSelectDish(dish);
     const pkg = dishPackage(dish.id);
+    const freebie = freebieText(dish.id);
 
     return (
       <div
@@ -350,6 +351,11 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                     >
                       {pkg?.hook || dish.description}
                     </p>
+                    {freebie && (
+                      <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.92rem', fontWeight: 800, color: '#065F46', marginBottom: 14 }}>
+                        🍗 {freebie}
+                      </p>
+                    )}
 
                   </div>
 

@@ -5,7 +5,7 @@ import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP, getAppDishUrl 
 import { fetchLiveDishes } from '../lib/supabaseDishes';
 import type { Dish } from '../types';
 import { DishBox } from './DishBox';
-import { dishPackage } from '../lib/dishPackage';
+import { dishPackage, freebieText } from '../lib/dishPackage';
 import { trackInitiateCheckout } from '../lib/metaPixel';
 
 // The one dish RTOM sells right now. The app (app.rtombbq.ca) is the only
@@ -78,6 +78,9 @@ function MoreDishes() {
         <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: 3, lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
           {dishPackage(d.id)?.hook || d.description}
         </div>
+        {freebieText(d.id) && (
+          <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#065F46', marginTop: 3 }}>{freebieText(d.id)}</div>
+        )}
         <div style={{ fontSize: '0.8rem', color: 'var(--text-dim)', marginTop: 4 }}>
           {d.portionSize}{d.leadTimeDays && d.leadTimeDays > 0 ? ' · order a day ahead' : ''} · <span style={{ color: 'var(--color-rust)', fontWeight: 700 }}>See what's in it &amp; price →</span>
         </div>
@@ -176,7 +179,7 @@ export function OneDishPage() {
           </h1>
           <p style={{ fontSize: '1.08rem', color: 'var(--text-charcoal)', margin: '0 auto 20px', maxWidth: 520, lineHeight: 1.55 }}>
             A whole bone-in lamb shank, slow-braised until fall-off-the-bone tender, served over fragrant spiced
-            biryani rice. Comes with sauce and salad. Delivered fresh to your door in Edmonton.
+            biryani rice. Comes with sauce, salad and 2 free baked drumsticks. Delivered fresh to your door in Edmonton.
           </p>
           <OrderButton />
           <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: 12 }}>
@@ -184,7 +187,7 @@ export function OneDishPage() {
           </p>
         </section>
 
-        <DishBox dishId={DISH_ID} />
+        <DishBox dishId={DISH_ID} price={DISH_PRICE} priceOf={(id) => (id === DISH_ID ? DISH_PRICE : null)} />
 
         <ul style={{ listStyle: 'none', padding: 0, margin: '22px 0', display: 'grid', gap: 10 }}>
           {FACTS.map((f) => (
