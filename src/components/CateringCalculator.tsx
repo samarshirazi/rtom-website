@@ -21,7 +21,6 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
     'Braised Lamb Shank': 14.50,
     'Whole Leg Chicken': 8.50,
     'Beef Short Ribs': 14.00,
-    'Braised Beef Shank': 13.50,
     'Whole Leg of Lamb': 16.00,
   };
 
