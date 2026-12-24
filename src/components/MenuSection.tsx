@@ -4,8 +4,7 @@ import type { Dish } from '../types';
 import { DISHES } from '../data/dishes';
 import { fetchLiveSameDayStock } from '../lib/supabaseDishes';
 import { SUPABASE_DISH_MAP, isShankOffer, isSingleShankPlate } from '../lib/dishMap';
-import { getAppDishUrl } from '../lib/constants';
-import { dishPackage, separatePrice, shortPrice } from '../lib/dishPackage';
+import { dishPackage } from '../lib/dishPackage';
 
 type MenuSectionProps = {
   dishes?: Dish[];
@@ -95,7 +94,6 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
     const openDetails =
       isSingleShankPlate(dish) && onNavigateToLambShank ? onNavigateToLambShank : () => onSelectDish(dish);
     const pkg = dishPackage(dish.id);
-    const separately = separatePrice(dish.id, dish.price, (id) => dishes.find((d) => d.id === id)?.price);
 
     return (
       <div
@@ -353,112 +351,18 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                       {pkg?.hook || dish.description}
                     </p>
 
-                    {separately && (
-                      <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.86rem', fontWeight: 700, color: '#065F46', marginBottom: 14 }}>
-                        Worth {shortPrice(separately)}, you pay {shortPrice(dish.price)}
-                      </p>
-                    )}
                   </div>
 
-                  {/* Price & Action Button */}
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      borderTop: '1px solid var(--border-subtle)',
-                      paddingTop: 16,
-                      gap: 8,
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-heading)',
-                        fontSize: '1.4rem',
-                        fontWeight: 700,
-                        color: 'var(--color-rust)',
-                      }}
+                  {/* The price is on the dish page, next to everything it includes. */}
+                  <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 16 }}>
+                    <button
+                      type="button"
+                      onClick={openDetails}
+                      className="btn btn-rust btn-sm"
+                      style={{ width: '100%', justifyContent: 'center', fontSize: '0.95rem', padding: '12px 14px', fontWeight: 700 }}
                     >
-                      ${dish.price.toFixed(2)}
-                    </span>
-                    {isSoldOut ? (
-                      <button
-                        disabled
-                        className="btn btn-sm"
-                        style={{
-                          fontSize: '0.8rem',
-                          padding: '8px 14px',
-                          background: '#E2E8F0',
-                          color: '#64748B',
-                          cursor: 'not-allowed',
-                          border: 'none',
-                          fontWeight: 700,
-                        }}
-                      >
-                        <span>Sold Out Today</span>
-                      </button>
-                    ) : isSingleShankPlate(dish) && onNavigateToLambShank ? (
-                      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                        <button
-                          type="button"
-                          onClick={onNavigateToLambShank}
-                          className="btn btn-outline btn-sm"
-                          style={{
-                            fontSize: '0.8rem',
-                            padding: '8px 12px',
-                            fontWeight: 700,
-                          }}
-                        >
-                          <span>What's in it</span>
-                        </button>
-                        <a
-                          href={getAppDishUrl('rtom-lamb-shank')}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn-rust btn-sm"
-                          style={{
-                            fontSize: '0.82rem',
-                            padding: '8px 14px',
-                            fontWeight: 700,
-                            textDecoration: 'none',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 4,
-                          }}
-                        >
-                          <span>Order ➔</span>
-                        </a>
-                      </div>
-                    ) : (
-                      <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-                        <button
-                          type="button"
-                          onClick={() => onSelectDish(dish)}
-                          className="btn btn-outline btn-sm"
-                          style={{ fontSize: '0.8rem', padding: '8px 10px', color: 'var(--text-dark)' }}
-                          title="View dish details"
-                        >
-                          <span>What's in it</span>
-                        </button>
-                        <a
-                          href={getAppDishUrl(dish.id)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn-rust btn-sm"
-                          style={{
-                            fontSize: '0.82rem',
-                            padding: '8px 14px',
-                            fontWeight: 700,
-                            textDecoration: 'none',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 4,
-                          }}
-                        >
-                          <span>Order ➔</span>
-                        </a>
-                      </div>
-                    )}
+                      See what's in it &amp; price
+                    </button>
                   </div>
                 </div>
               </div>

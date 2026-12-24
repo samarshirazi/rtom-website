@@ -74,13 +74,12 @@ function MoreDishes() {
       <div style={{ flex: 1, minWidth: 0, fontFamily: 'var(--font-sans)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
           <strong style={{ color: 'var(--text-dark)' }}>{d.name}</strong>
-          <strong style={{ color: 'var(--color-rust)', whiteSpace: 'nowrap' }}>${d.price.toFixed(2)}</strong>
         </div>
         <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: 3, lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
           {dishPackage(d.id)?.hook || d.description}
         </div>
         <div style={{ fontSize: '0.8rem', color: 'var(--text-dim)', marginTop: 4 }}>
-          {d.portionSize}{d.leadTimeDays && d.leadTimeDays > 0 ? ' · order a day ahead' : ''} · <span style={{ color: 'var(--color-rust)', fontWeight: 700 }}>See what's in it →</span>
+          {d.portionSize}{d.leadTimeDays && d.leadTimeDays > 0 ? ' · order a day ahead' : ''} · <span style={{ color: 'var(--color-rust)', fontWeight: 700 }}>See what's in it &amp; price →</span>
         </div>
       </div>
     </a>
