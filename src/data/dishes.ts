@@ -5,7 +5,7 @@ export const DISHES: Dish[] = [
   {
     id: 'rtom-lamb-shank',
     name: 'Braised Lamb Shank over Biryani',
-    description: 'Whole bone-in lamb shank, braised until fall-off-the-bone tender and served over fragrant biryani rice. Comes with jus, salad and 2 free baked drumsticks. 100% halal.',
+    description: 'Whole bone-in lamb shank, braised until fall-off-the-bone tender and served over fragrant biryani rice. Comes with jus, salad, 2 free baked drumsticks and a free baked potato. 100% halal.',
     price: 34.00,
     image: SHANK_PHOTO,
     category: 'mutton',

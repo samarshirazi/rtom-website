@@ -1,4 +1,4 @@
-import { DRUMSTICK_VALUE, dishPackage, dishValue, freebieText, shortPrice } from '../lib/dishPackage';
+import { dishFreebies, dishPackage, dishValue, shortPrice } from '../lib/dishPackage';
 
 type DishBoxProps = {
   dishId: string;
@@ -11,7 +11,6 @@ type DishBoxProps = {
 export function DishBox({ dishId, price, priceOf }: DishBoxProps) {
   const pkg = dishPackage(dishId);
   if (!pkg) return null;
-  const freebie = freebieText(dishId);
   const value = dishValue(dishId, price, priceOf);
   return (
     <section className="dish-box">
@@ -24,11 +23,11 @@ export function DishBox({ dishId, price, priceOf }: DishBoxProps) {
           </li>
         ))}
       </ul>
-      {freebie && (
-        <div className="dish-box-free">
-          🍗 {freebie} <span>({shortPrice((pkg.freeDrumsticks || 0) * DRUMSTICK_VALUE)} value)</span>
+      {dishFreebies(dishId).map((freebie) => (
+        <div key={freebie.label} className="dish-box-free">
+          {freebie.icon} + FREE {freebie.label} <span>({shortPrice(freebie.amount)} value)</span>
         </div>
-      )}
+      ))}
       {value && (
         <dl className="dish-box-value">
           {value.lines.map((line) => (

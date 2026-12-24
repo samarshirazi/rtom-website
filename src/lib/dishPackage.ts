@@ -9,14 +9,17 @@ export type DishPackage = {
   hook: string;
   serves?: string;
   box: string[];
-  /** Baked drumsticks that come free with the dish (2 per lamb shank). */
-  freeDrumsticks?: number;
+  /** Lamb shanks in the dish. Each one brings the free extras in FREE_PER_SHANK. */
+  shanks?: number;
   /** The paid food in the box, priced from the live menu, for the value breakdown. */
   parts?: Array<{ dishId: string; quantity: number; label: string }>;
 };
 
-/** What one baked drumstick is worth (Samar, Dec 24 2026). */
-export const DRUMSTICK_VALUE = 3;
+/** Free with every lamb shank (Samar, Dec 24 2026). `value` is what one is worth, in dollars. */
+const FREE_PER_SHANK = [
+  { icon: '🍗', one: 'baked drumstick', many: 'baked drumsticks', count: 2, value: 3 },
+  { icon: '🥔', one: 'baked potato', many: 'baked potatoes', count: 1, value: 3 },
+];
 
 const SHANK = '8626cb5f-58d5-4317-ab52-4b1726b10fd0';
 const TWO_SHANKS = '2b59c7a4-6e13-4d8f-9a20-20261224f002';
@@ -38,7 +41,7 @@ const PACKAGES: Record<string, DishPackage> = {
     hook: 'A full plate: whole shank, rice, jus and salad',
     serves: '1',
     box: ['1 whole bone-in lamb shank, slow-braised', 'Spiced biryani rice', 'Jus', 'Salad'],
-    freeDrumsticks: 2,
+    shanks: 1,
     parts: [{ dishId: SHANK, quantity: 1, label: 'Lamb shank plate' }],
   },
   [TWO_SHANKS]: {
@@ -50,14 +53,14 @@ const PACKAGES: Record<string, DishPackage> = {
       'Jus with each shank',
       'Salad with each shank',
     ],
-    freeDrumsticks: 4,
+    shanks: 2,
     parts: [{ dishId: SHANK, quantity: 2, label: '2 lamb shank plates' }],
   },
   [SHANK_PACK]: {
     hook: 'Four shanks with rice, jus and salad',
     serves: '4',
     box: ['4 braised lamb shanks', 'Biryani rice', 'Jus', 'Salad'],
-    freeDrumsticks: 8,
+    shanks: 4,
     parts: [{ dishId: SHANK, quantity: 4, label: '4 lamb shank plates' }],
   },
   [TWO_QUARTERS]: {
@@ -88,7 +91,7 @@ const PACKAGES: Record<string, DishPackage> = {
     hook: 'A whole leg, two shanks and a whole chicken',
     serves: 'a big group',
     box: ['1 whole leg of lamb', '2 lamb shanks', '1 whole roasted chicken', 'Rice', 'Salad', 'Mutton jus'],
-    freeDrumsticks: 4,
+    shanks: 2,
     parts: [
       { dishId: LEG_OF_LAMB, quantity: 1, label: 'Whole leg of lamb' },
       { dishId: TWO_SHANKS, quantity: 1, label: '2 lamb shanks' },
@@ -116,10 +119,22 @@ export function dishPackage(dishId: string | null | undefined): DishPackage | nu
   return PACKAGES[id === 'rtom-lamb-shank' ? SHANK : id] || null;
 }
 
-/** "+ 2 FREE baked drumsticks", or null when the dish has none. */
+export type Freebie = { icon: string; label: string; amount: number };
+
+/** The free extras in the box, such as "2 baked drumsticks" worth $6. Empty when there are none. */
+export function dishFreebies(dishId: string | null | undefined): Freebie[] {
+  const shanks = dishPackage(dishId)?.shanks || 0;
+  if (!shanks) return [];
+  return FREE_PER_SHANK.map((extra) => {
+    const count = extra.count * shanks;
+    return { icon: extra.icon, label: `${count} ${count === 1 ? extra.one : extra.many}`, amount: count * extra.value };
+  });
+}
+
+/** "+ FREE 2 baked drumsticks & 1 baked potato" for the menu cards, or null when the dish has none. */
 export function freebieText(dishId: string | null | undefined): string | null {
-  const count = dishPackage(dishId)?.freeDrumsticks;
-  return count ? `+ ${count} FREE baked drumsticks` : null;
+  const freebies = dishFreebies(dishId);
+  return freebies.length ? `+ FREE ${freebies.map((freebie) => freebie.label).join(' & ')}` : null;
 }
 
 export type DishValue = {
@@ -144,12 +159,8 @@ export function dishValue(
     if (partPrice <= 0) return null;
     lines.push({ label: part.label, amount: partPrice * part.quantity, free: false });
   }
-  if (pkg.freeDrumsticks) {
-    lines.push({
-      label: `${pkg.freeDrumsticks} baked drumsticks`,
-      amount: pkg.freeDrumsticks * DRUMSTICK_VALUE,
-      free: true,
-    });
+  for (const freebie of dishFreebies(dishId)) {
+    lines.push({ label: freebie.label, amount: freebie.amount, free: true });
   }
   const total = Math.round(lines.reduce((sum, line) => sum + line.amount, 0) * 100) / 100;
   return total > price ? { lines, total } : null;
