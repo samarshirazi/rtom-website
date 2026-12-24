@@ -157,8 +157,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     });
   }, []);
 
-  const isWeekend = selectedDayOfWeek >= 5;
-
   const isSameDayDelivery = deliveryDate === toLocalIso(new Date());
 
   const availableSlots: { id: string; label: string }[] = useMemo(() => {
@@ -188,16 +186,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       }
     }
     // Fallback if network/offline
-    if (isWeekend) {
-      return [
-        { id: '10:00-14:00 (Lunch)', label: 'Lunch (10:00 - 14:00)' },
-        { id: '17:00-20:50 (Dinner)', label: 'Dinner (17:00 - 20:50)' },
-      ];
-    }
     return [
+      { id: '10:00-14:00 (Lunch)', label: 'Lunch (10:00 - 14:00)' },
       { id: '17:00-20:50 (Dinner)', label: 'Dinner (17:00 - 20:50)' },
     ];
-  }, [liveSlots, selectedDayOfWeek, isWeekend, isSameDayDelivery]);
+  }, [liveSlots, selectedDayOfWeek, isSameDayDelivery]);
 
   useEffect(() => {
     if (!availableSlots.some((s) => s.id === timeSlot)) {
