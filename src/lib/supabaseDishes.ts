@@ -30,8 +30,16 @@ const LOCAL_IMAGE_MAP: Record<string, string> = {
   'meat-jus': '/images/dishes/meat-jus.jpg',
 };
 
+// Plain picture for a side that has no photo yet.
+const emojiPicture = (emoji: string): string =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420"><rect width="640" height="420" fill="#FBE0C8"/><text x="320" y="220" font-size="150" text-anchor="middle" dominant-baseline="central">${emoji}</text></svg>`,
+  )}`;
+
 function resolveFallbackImage(name: string): string {
   const n = name.toLowerCase();
+  if (n.includes('drumstick')) return emojiPicture('🍗');
+  if (n.includes('potato')) return emojiPicture('🥔');
   if (n.includes('jus')) return LOCAL_IMAGE_MAP['meat-jus'];
   if (n.includes('rice')) return LOCAL_IMAGE_MAP['spiced-rice'];
   if (n.includes('mac')) return LOCAL_IMAGE_MAP['mac-cheese'];

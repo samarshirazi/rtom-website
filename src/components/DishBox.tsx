@@ -24,8 +24,8 @@ export function DishBox({ dishId, price, priceOf }: DishBoxProps) {
         ))}
       </ul>
       {dishFreebies(dishId).map((freebie) => (
-        <div key={freebie.label} className="dish-box-free">
-          {freebie.icon} + FREE {freebie.label} <span>({shortPrice(freebie.amount)} value)</span>
+        <div key={freebie.name} className="dish-box-free">
+          {freebie.icon} + {freebie.count} FREE {freebie.name} <span>({shortPrice(freebie.amount)} value)</span>
         </div>
       ))}
       {value && (

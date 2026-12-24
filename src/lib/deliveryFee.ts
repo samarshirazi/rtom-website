@@ -18,6 +18,8 @@ const SIDE_IDS = new Set([
   SUPABASE_DISH_MAP['rtom-extra-rice'],
   SUPABASE_DISH_MAP['rtom-extra-mac'],
   SUPABASE_DISH_MAP['rtom-meat-jus'],
+  SUPABASE_DISH_MAP['rtom-baked-drumstick'],
+  SUPABASE_DISH_MAP['rtom-butter-baked-potato'],
 ]);
 
 export function deliveryFeeFor(

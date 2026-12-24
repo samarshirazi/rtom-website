@@ -9,17 +9,20 @@ export type DishPackage = {
   hook: string;
   serves?: string;
   box: string[];
-  /** Lamb shanks in the dish. Each one brings the free extras in FREE_PER_SHANK. */
-  shanks?: number;
+  /** How many of each free extra come with the dish. */
+  free?: Partial<Record<keyof typeof FREE_EXTRAS, number>>;
   /** The paid food in the box, priced from the live menu, for the value breakdown. */
   parts?: Array<{ dishId: string; quantity: number; label: string }>;
 };
 
-/** Free with every lamb shank (Samar, Dec 24 2026). `value` is what one is worth, in dollars. */
-const FREE_PER_SHANK = [
-  { icon: '🍗', one: 'baked drumstick', many: 'baked drumsticks', count: 2, value: 3 },
-  { icon: '🥔', one: 'baked potato', many: 'baked potatoes', count: 1, value: 3 },
-];
+/**
+ * Free extras (Samar, Dec 24 2026): each lamb shank brings 2 drumsticks and 1
+ * potato. `value` is the price of one as a side on the menu; keep them equal.
+ */
+const FREE_EXTRAS = {
+  drumsticks: { icon: '🍗', one: 'baked drumstick', many: 'baked drumsticks', value: 3 },
+  potatoes: { icon: '🥔', one: 'butter baked potato', many: 'butter baked potatoes', value: 2 },
+};
 
 const SHANK = '8626cb5f-58d5-4317-ab52-4b1726b10fd0';
 const TWO_SHANKS = '2b59c7a4-6e13-4d8f-9a20-20261224f002';
@@ -33,6 +36,8 @@ const PLATTER = '4e9a9f93-b065-4621-8378-059d39a4cb47';
 const RICE = '5a112f1a-1c85-49be-b296-94c385f03cd8';
 const MAC = '58b36edf-8cc6-46b4-bff9-566ea8da95dc';
 const JUS = '16e71154-5834-4db4-9e41-93aebd888cfe';
+const DRUMSTICK = '3f6a1c52-8d0e-4b7a-9c41-20261224d001';
+const POTATO = '3f6a1c52-8d0e-4b7a-9c41-20261224b001';
 
 const RICE_OR_MAC = 'Your choice of spiced basmati rice or mac & cheese';
 
@@ -41,7 +46,7 @@ const PACKAGES: Record<string, DishPackage> = {
     hook: 'A full plate: whole shank, rice, jus and salad',
     serves: '1',
     box: ['1 whole bone-in lamb shank, slow-braised', 'Spiced biryani rice', 'Jus', 'Salad'],
-    shanks: 1,
+    free: { drumsticks: 2, potatoes: 1 },
     parts: [{ dishId: SHANK, quantity: 1, label: 'Lamb shank plate' }],
   },
   [TWO_SHANKS]: {
@@ -53,29 +58,40 @@ const PACKAGES: Record<string, DishPackage> = {
       'Jus with each shank',
       'Salad with each shank',
     ],
-    shanks: 2,
+    free: { drumsticks: 4, potatoes: 2 },
     parts: [{ dishId: SHANK, quantity: 2, label: '2 lamb shank plates' }],
   },
   [SHANK_PACK]: {
     hook: 'Four shanks with rice, jus and salad',
     serves: '4',
     box: ['4 braised lamb shanks', 'Biryani rice', 'Jus', 'Salad'],
-    shanks: 4,
+    free: { drumsticks: 8, potatoes: 4 },
     parts: [{ dishId: SHANK, quantity: 4, label: '4 lamb shank plates' }],
   },
   [TWO_QUARTERS]: {
     hook: 'Two leg-and-thigh quarters with a side',
-    box: ['2 roasted quarter chickens (leg and thigh), marinated 24 hours', RICE_OR_MAC],
+    box: [
+      '2 roasted quarter chickens (leg and thigh), marinated 24 hours',
+      RICE_OR_MAC,
+      'Garlic sauce',
+      'Salad',
+    ],
+    free: { potatoes: 1 },
+    parts: [{ dishId: TWO_QUARTERS, quantity: 1, label: '2 quarter chickens' }],
   },
   [HALF_CHICKEN]: {
     hook: 'Half a roasted chicken with a side',
     serves: '1 to 2',
-    box: ['Half a roasted chicken in our spice rub', RICE_OR_MAC],
+    box: ['Half a roasted chicken in our spice rub', RICE_OR_MAC, 'Garlic sauce', 'Salad'],
+    free: { potatoes: 1 },
+    parts: [{ dishId: HALF_CHICKEN, quantity: 1, label: 'Half chicken' }],
   },
   [FULL_CHICKEN]: {
     hook: 'A whole roasted chicken with a side',
     serves: '2 to 4',
-    box: ['1 whole roasted chicken', RICE_OR_MAC],
+    box: ['1 whole roasted chicken', RICE_OR_MAC, 'Garlic sauce', 'Family-size salad'],
+    free: { potatoes: 2 },
+    parts: [{ dishId: FULL_CHICKEN, quantity: 1, label: 'Whole roasted chicken' }],
   },
   [SHORT_RIBS]: {
     hook: 'Fall-off-the-bone ribs with a side',
@@ -91,7 +107,7 @@ const PACKAGES: Record<string, DishPackage> = {
     hook: 'A whole leg, two shanks and a whole chicken',
     serves: 'a big group',
     box: ['1 whole leg of lamb', '2 lamb shanks', '1 whole roasted chicken', 'Rice', 'Salad', 'Mutton jus'],
-    shanks: 2,
+    free: { drumsticks: 4, potatoes: 2 },
     parts: [
       { dishId: LEG_OF_LAMB, quantity: 1, label: 'Whole leg of lamb' },
       { dishId: TWO_SHANKS, quantity: 1, label: '2 lamb shanks' },
@@ -112,6 +128,14 @@ const PACKAGES: Record<string, DishPackage> = {
     hook: 'Rich meat jus to pour over your meal',
     box: ['1 portion of meat jus'],
   },
+  [DRUMSTICK]: {
+    hook: 'One baked chicken drumstick',
+    box: ['1 baked chicken drumstick'],
+  },
+  [POTATO]: {
+    hook: 'One potato baked with butter',
+    box: ['1 butter baked potato'],
+  },
 };
 
 export function dishPackage(dishId: string | null | undefined): DishPackage | null {
@@ -119,22 +143,25 @@ export function dishPackage(dishId: string | null | undefined): DishPackage | nu
   return PACKAGES[id === 'rtom-lamb-shank' ? SHANK : id] || null;
 }
 
-export type Freebie = { icon: string; label: string; amount: number };
+export type Freebie = { icon: string; count: number; name: string; amount: number };
 
-/** The free extras in the box, such as "2 baked drumsticks" worth $6. Empty when there are none. */
+/** The free extras in the box, such as 2 "baked drumsticks" worth $6. Empty when there are none. */
 export function dishFreebies(dishId: string | null | undefined): Freebie[] {
-  const shanks = dishPackage(dishId)?.shanks || 0;
-  if (!shanks) return [];
-  return FREE_PER_SHANK.map((extra) => {
-    const count = extra.count * shanks;
-    return { icon: extra.icon, label: `${count} ${count === 1 ? extra.one : extra.many}`, amount: count * extra.value };
+  const free = dishPackage(dishId)?.free;
+  if (!free) return [];
+  return (Object.keys(FREE_EXTRAS) as Array<keyof typeof FREE_EXTRAS>).flatMap((key) => {
+    const extra = FREE_EXTRAS[key];
+    const count = free[key] || 0;
+    return count
+      ? [{ icon: extra.icon, count, name: count === 1 ? extra.one : extra.many, amount: count * extra.value }]
+      : [];
   });
 }
 
-/** "+ FREE 2 baked drumsticks & 1 baked potato" for the menu cards, or null when the dish has none. */
+/** "+ FREE 2 baked drumsticks & 1 butter baked potato" for the menu cards, or null when the dish has none. */
 export function freebieText(dishId: string | null | undefined): string | null {
   const freebies = dishFreebies(dishId);
-  return freebies.length ? `+ FREE ${freebies.map((freebie) => freebie.label).join(' & ')}` : null;
+  return freebies.length ? `+ FREE ${freebies.map((freebie) => `${freebie.count} ${freebie.name}`).join(' & ')}` : null;
 }
 
 export type DishValue = {
@@ -160,7 +187,7 @@ export function dishValue(
     lines.push({ label: part.label, amount: partPrice * part.quantity, free: false });
   }
   for (const freebie of dishFreebies(dishId)) {
-    lines.push({ label: freebie.label, amount: freebie.amount, free: true });
+    lines.push({ label: `${freebie.count} ${freebie.name}`, amount: freebie.amount, free: true });
   }
   const total = Math.round(lines.reduce((sum, line) => sum + line.amount, 0) * 100) / 100;
   return total > price ? { lines, total } : null;

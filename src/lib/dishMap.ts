@@ -10,6 +10,8 @@ export const SUPABASE_DISH_MAP: Record<string, string> = {
   'rtom-extra-mac': '58b36edf-8cc6-46b4-bff9-566ea8da95dc',
   'rtom-garlic-toum': '1b90444e-d30a-4741-8b82-e19352e625ae',
   'rtom-meat-jus': '16e71154-5834-4db4-9e41-93aebd888cfe',
+  'rtom-baked-drumstick': '3f6a1c52-8d0e-4b7a-9c41-20261224d001',
+  'rtom-butter-baked-potato': '3f6a1c52-8d0e-4b7a-9c41-20261224b001',
 };
 
 /**
