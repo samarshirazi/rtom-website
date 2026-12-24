@@ -37,7 +37,7 @@ function OrderButton({ label = 'Order now' }: { label?: string }) {
         boxShadow: 'var(--shadow-rust)',
       }}
     >
-      {label} · ${DISH_PRICE}
+      {label}
     </a>
   );
 }
@@ -182,12 +182,12 @@ export function OneDishPage() {
             biryani rice. Comes with jus, salad, 2 free baked drumsticks and a free butter baked potato. Delivered fresh to your door in Edmonton.
           </p>
           <OrderButton />
-          <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: 12 }}>
-            ${DISH_PRICE} per plate + 5% GST. No extra card fee.
-          </p>
         </section>
 
         <DishBox dishId={DISH_ID} price={DISH_PRICE} priceOf={(id) => (id === DISH_ID ? DISH_PRICE : null)} />
+        <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: 12 }}>
+          ${DISH_PRICE} per plate + 5% GST. No extra card fee.
+        </p>
 
         <ul style={{ listStyle: 'none', padding: 0, margin: '22px 0', display: 'grid', gap: 10 }}>
           {FACTS.map((f) => (
@@ -291,7 +291,7 @@ export function OneDishPage() {
         }}
       >
         <span style={{ color: '#fff', fontFamily: 'var(--font-sans)', fontSize: '0.95rem' }}>
-          Lamb shank over biryani · <strong>${DISH_PRICE}</strong>
+          Lamb shank over biryani
         </span>
         <a
           href={ORDER_URL}
