@@ -6,6 +6,7 @@ import { dishPackage, shortPrice } from '../lib/dishPackage';
 import { optimizedImage } from '../lib/img';
 import { getAppDishUrl } from '../lib/constants';
 import { trackInitiateCheckout } from '../lib/metaPixel';
+import { DeliveryNote } from './DeliveryNote';
 import { DishBox } from './DishBox';
 
 type DishModalProps = {
@@ -42,11 +43,6 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
   const priceOf = (id: string) => dishes.find((d) => d.id === id)?.price;
 
   const fee = deliveryFeeFor([{ dishId: SUPABASE_DISH_MAP[dish.id] || dish.id, quantity: 1 }]);
-  const deliveryText = isSide
-    ? 'Sides ride along with your main dish. Delivery is $7 with one single main, free with two or more.'
-    : fee === 0
-      ? 'Free delivery anywhere in Edmonton.'
-      : `$${fee} delivery in Edmonton, free when you order two or more mains.`;
   const timingText = dayAhead
     ? 'Order at least a day ahead. Delivered 10 AM to 2 PM or 5 to 8:50 PM.'
     : 'Order by 3 PM for delivery today, 5 to 8:50 PM, or pick a later date.';
@@ -80,6 +76,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
             <p>{dish.description}</p>
 
             <DishBox dishId={dish.id} price={dish.price} priceOf={priceOf} />
+            <DeliveryNote fee={fee} isSide={isSide} />
 
             {dish.variationGroups?.map((group) => (
               <section key={group.id} className="dish-page-options">
@@ -94,7 +91,6 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
             ))}
 
             <ul className="dish-page-delivery">
-              <li>🚚 {deliveryText}</li>
               <li>🕔 {timingText}</li>
             </ul>
           </div>

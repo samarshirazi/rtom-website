@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP, getAppDishUrl } from '../lib/constants';
 import { fetchLiveDishes } from '../lib/supabaseDishes';
 import type { Dish } from '../types';
+import { DeliveryNote } from './DeliveryNote';
 import { DishBox } from './DishBox';
+import { deliveryFeeFor } from '../lib/deliveryFee';
 import { dishPackage, freebieText } from '../lib/dishPackage';
 import { trackInitiateCheckout } from '../lib/metaPixel';
 
@@ -111,7 +113,6 @@ const STEPS = [
 
 const FACTS = [
   { icon: '🚚', text: 'Same-day delivery across Edmonton, or pick any later date' },
-  { icon: '📍', text: '$7 delivery on one shank, free on two or more' },
   { icon: '✅', text: '100% halal' },
   { icon: '💳', text: 'Secure card payment in the app' },
 ];
@@ -188,6 +189,9 @@ export function OneDishPage() {
         <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', textAlign: 'center', marginTop: 12 }}>
           ${DISH_PRICE} per plate + 5% GST. No extra card fee.
         </p>
+        <div style={{ marginTop: 14 }}>
+          <DeliveryNote fee={deliveryFeeFor([{ dishId: DISH_ID, quantity: 1 }])} />
+        </div>
 
         <ul style={{ listStyle: 'none', padding: 0, margin: '22px 0', display: 'grid', gap: 10 }}>
           {FACTS.map((f) => (

@@ -414,6 +414,13 @@ body:has(.dish-page) chat-widget { display: none !important; }
 .dish-box-value .each { align-items: center; padding: 11px 12px; background: #FFD978; font-weight: 700; }
 .dish-box-value .each small { display: block; margin-top: 2px; font-size: 0.85rem; font-weight: 600; color: #065F46; }
 .dish-box-value .each strong { font-size: 1.25rem; }
+.delivery-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 13px 16px; border: 2px solid; border-radius: 10px; font-family: var(--font-sans); }
+.delivery-note strong { font-size: 1.25rem; font-weight: 800; line-height: 1.25; }
+.delivery-note span { font-size: 0.95rem; font-weight: 600; line-height: 1.35; color: #2A211C; }
+.delivery-note.free { border-color: #065F46; background: #D5EBDD; }
+.delivery-note.free strong { color: #065F46; }
+.delivery-note.charged { border-color: #B4501F; background: #FFEFD6; }
+.delivery-note.charged strong { color: #8A3410; }
 .dish-page-options h4 { margin-bottom: 6px; font-family: var(--font-heading); font-size: 1rem; color: var(--text-dark); }
 .dish-page-options div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border-subtle); font-family: var(--font-sans); font-size: 0.93rem; color: var(--text-charcoal); }
 .dish-page-delivery { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-family: var(--font-sans); font-size: 0.92rem; line-height: 1.45; color: var(--text-charcoal); }
