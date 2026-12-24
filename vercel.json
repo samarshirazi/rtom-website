@@ -4,7 +4,8 @@
     "formats": ["image/webp"],
     "minimumCacheTTL": 86400,
     "remotePatterns": [
-      { "protocol": "https", "hostname": "wiszrmkaddpvxghizymi.supabase.co", "pathname": "/storage/v1/object/public/**" }
+      { "protocol": "https", "hostname": "wiszrmkaddpvxghizymi.supabase.co", "pathname": "/storage/v1/object/public/**" },
+      { "protocol": "https", "hostname": "files.leadconnectorhq.com", "pathname": "/file/**" }
     ],
     "localPatterns": [{ "pathname": "^/images/.*$" }]
   },
