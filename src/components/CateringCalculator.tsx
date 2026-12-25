@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL } from '../lib/constants';
 
 type CateringCalculatorProps = {
-  onOpenInquiry: (summary: string) => void;
+  /** Resolves true when the inquiry was saved. */
+  onSubmitInquiry: (summary: string, customer: { name: string; phone: string }) => Promise<boolean>;
 };
 
 type CateringItem = { name: string; price: number; feeds?: number };
@@ -27,6 +28,23 @@ const MAX_QTY = 999;
 
 const money = (n: number) =>
   `$${n.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+/** "780 555 0123" -> "+17805550123", or null when it is not a Canadian or US number. */
+const normalizePhone = (value: string) => {
+  const digits = value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  return /^[2-9]\d{9}$/.test(digits) ? `+1${digits}` : null;
+};
+
+const inputStyle: React.CSSProperties = {
+  width: '100%',
+  padding: '13px 14px',
+  borderRadius: 'var(--radius-sm)',
+  border: '1px solid var(--border-subtle)',
+  background: 'var(--bg-paper)',
+  color: 'var(--text-dark)',
+  fontFamily: 'var(--font-body)',
+  fontSize: '1rem',
+};
 
 /** Quantities that follow the guest count until the customer sets their own. */
 const suggestedQty = (name: string, guests: number) => {
@@ -105,10 +123,15 @@ const QtyRow: React.FC<QtyRowProps> = ({ item, qty, accent, onChange }) => {
   );
 };
 
-export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenInquiry }) => {
+export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onSubmitInquiry }) => {
   const [guestCount, setGuestCount] = useState(30);
   const [chosenQty, setChosenQty] = useState<Record<string, number>>({});
   const [serviceStyle, setServiceStyle] = useState<'buffet' | 'individual' | 'live-pit'>('buffet');
+
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [error, setError] = useState('');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'saved' | 'failed'>('idle');
 
   const qtyOf = (item: CateringItem) => chosenQty[item.name] ?? suggestedQty(item.name, guestCount);
   const setQty = (item: CateringItem, qty: number) => setChosenQty((prev) => ({ ...prev, [item.name]: qty }));
@@ -120,10 +143,20 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
   const totalPrice = lines.reduce((sum, { item, qty }) => sum + item.price * qty, serviceTotal);
   const guestsFed = MEATS.reduce((sum, item) => sum + qtyOf(item) * (item.feeds ?? 0), 0);
 
-  const handleInquirySubmit = () => {
+  const handleInquirySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanName = name.trim();
+    const cleanPhone = normalizePhone(phone);
+    if (!cleanName || !cleanPhone) {
+      setError(!cleanName ? 'Please enter your name.' : 'Please enter a 10-digit phone number.');
+      return;
+    }
+    setError('');
     const items = lines.map(({ item, qty }) => `• ${qty} × ${item.name} at ${money(item.price)} each`).join('\n') || 'None yet';
-    const summary = `Hi RTOM BBQ team! I'd like a catering quote for:\n\n👥 Guests: ${guestCount}\n🥩 Items:\n${items}\n🔥 Service Style: ${serviceStyle.toUpperCase()}\n💰 Estimated Price: ${money(totalPrice)}`;
-    onOpenInquiry(summary);
+    const summary = `Hi RTOM BBQ team! I'd like a catering quote for:\n\n🙂 Name: ${cleanName}\n📞 Phone: ${phone.trim()}\n👥 Guests: ${guestCount}\n🥩 Items:\n${items}\n🔥 Service Style: ${serviceStyle.toUpperCase()}\n💰 Estimated Price: ${money(totalPrice)}`;
+    setStatus('sending');
+    const saved = await onSubmitInquiry(summary, { name: cleanName, phone: cleanPhone });
+    setStatus(saved ? 'saved' : 'failed');
   };
 
   return (
@@ -427,13 +460,58 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
               </div>
             </div>
 
-            <button
-              onClick={handleInquirySubmit}
-              className="btn btn-rust"
-              style={{ width: '100%', padding: '16px', fontSize: '1.05rem', justifyContent: 'center' }}
-            >
-              <span>📩 Submit Catering Inquiry</span>
-            </button>
+            <form onSubmit={handleInquirySubmit} noValidate style={{ display: 'grid', gap: 10 }}>
+              <input
+                type="text"
+                aria-label="Your name"
+                placeholder="Your name"
+                autoComplete="name"
+                maxLength={100}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                style={inputStyle}
+              />
+              <input
+                type="tel"
+                aria-label="Phone number"
+                placeholder="Phone number"
+                autoComplete="tel"
+                maxLength={20}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                style={inputStyle}
+              />
+              {error && (
+                <div role="alert" style={{ color: '#B3261E', fontWeight: 700, fontSize: '0.9rem' }}>
+                  {error}
+                </div>
+              )}
+              <button
+                type="submit"
+                disabled={status === 'sending'}
+                className="btn btn-rust"
+                style={{ width: '100%', padding: '16px', fontSize: '1.05rem', justifyContent: 'center' }}
+              >
+                <span>{status === 'sending' ? 'Sending…' : '📩 Submit Catering Inquiry'}</span>
+              </button>
+              {(status === 'saved' || status === 'failed') && (
+                <div
+                  role="status"
+                  style={{
+                    padding: '12px 14px',
+                    borderRadius: 'var(--radius-sm)',
+                    background: status === 'saved' ? '#E3F3E8' : '#FDECEA',
+                    color: status === 'saved' ? '#14532D' : '#8C1D18',
+                    fontWeight: 700,
+                    fontSize: '0.95rem',
+                  }}
+                >
+                  {status === 'saved'
+                    ? `Thank you, ${name.trim()}! We have your request and will contact you to confirm.`
+                    : 'We could not save your request. Please send it on WhatsApp or call us.'}
+                </div>
+              )}
+            </form>
             <p
               style={{
                 fontSize: '0.8rem',

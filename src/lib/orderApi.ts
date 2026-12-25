@@ -26,26 +26,11 @@ export type WebsiteOrderPayload = {
 };
 
 export type CateringInquiryPayload = {
-  guestCount?: number;
-  selectedMeats?: string[];
-  selectedSides?: string[];
-  serviceStyle?: string;
-  totalPrice?: number;
-  perPersonPrice?: number;
-  customerName?: string;
-  customerPhone?: string;
-  notes?: string;
+  customerName: string;
+  /** +1 followed by 10 digits. */
+  customerPhone: string;
+  notes: string;
 };
-
-// keepalive lets the request finish even though WhatsApp opens right after.
-function postJson(path: string, body: unknown): void {
-  fetch(path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-    keepalive: true,
-  }).catch((err) => console.warn(`[${path}] Non-blocking push skipped:`, err));
-}
 
 /**
  * Saves the order to Supabase (orders board). Resolves true only when the server
@@ -71,7 +56,19 @@ export async function submitWebsiteOrder(payload: WebsiteOrderPayload): Promise<
   }
 }
 
-/** Saves a catering inquiry to GHL (fire-and-forget). */
-export function submitCateringInquiry(payload: CateringInquiryPayload): void {
-  postJson('/api/catering', payload);
+/** Saves a catering inquiry to GHL. Resolves true only when the server confirms it was stored. */
+export async function submitCateringInquiry(payload: CateringInquiryPayload): Promise<boolean> {
+  try {
+    const res = await fetch('/api/catering', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      // Lets the request finish even though WhatsApp opens at the same time.
+      keepalive: true,
+    });
+    return res.ok;
+  } catch (err) {
+    console.warn('[/api/catering] Inquiry not saved:', err);
+    return false;
+  }
 }

@@ -235,18 +235,13 @@ export function App() {
     setCartItems([]);
   };
 
-  const handleOpenCateringInquiry = (summary: string) => {
+  const handleCateringInquiry = (summary: string, customer: { name: string; phone: string }) => {
     // Track Lead in Meta Pixel
     trackLead('Catering Inquiry', { summary });
 
-    submitCateringInquiry({
-      customerName: 'Catering Lead',
-      customerPhone: '',
-      guestCount: 0,
-      notes: summary,
-    });
-    const encoded = encodeURIComponent(summary);
-    window.open(`${BUSINESS_WHATSAPP}?text=${encoded}`, '_blank');
+    // Opened before waiting for the save, or the browser would block it as a popup.
+    window.open(`${BUSINESS_WHATSAPP}?text=${encodeURIComponent(summary)}`, '_blank');
+    return submitCateringInquiry({ customerName: customer.name, customerPhone: customer.phone, notes: summary });
   };
 
   const cartItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
@@ -286,7 +281,7 @@ export function App() {
             onNavigateToLambShank={handleNavigateToLambShank}
           />
 
-          <CateringCalculator onOpenInquiry={handleOpenCateringInquiry} />
+          <CateringCalculator onSubmitInquiry={handleCateringInquiry} />
 
           <StorySection />
         </main>
