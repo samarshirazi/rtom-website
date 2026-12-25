@@ -5,61 +5,124 @@ type CateringCalculatorProps = {
   onOpenInquiry: (summary: string) => void;
 };
 
+type CateringItem = { name: string; price: number; feeds?: number };
+
+// Catering prices are per item, not per person. `feeds` is how many guests one item covers.
+const MEATS: CateringItem[] = [
+  { name: 'Braised Lamb Shank', price: 22, feeds: 1 },
+  { name: 'Whole Leg Chicken', price: 13, feeds: 1 },
+  { name: 'Beef Short Ribs', price: 35, feeds: 1 },
+  { name: 'Whole Leg of Lamb', price: 139, feeds: 7 },
+];
+
+const SIDES: CateringItem[] = [
+  { name: 'Fragrant Saffron Basmati Rice', price: 3.5 },
+  { name: 'Rosemary Pan Jus', price: 1.5 },
+  { name: 'Sumac Pickled Onions & Chilis', price: 1.5 },
+];
+
+const SERVICE_ADDON_PER_GUEST = { buffet: 0, individual: 2, 'live-pit': 5 };
+
+const MAX_QTY = 999;
+
+const money = (n: number) =>
+  `$${n.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+/** Quantities that follow the guest count until the customer sets their own. */
+const suggestedQty = (name: string, guests: number) => {
+  if (name === 'Braised Lamb Shank') return Math.ceil(guests / 2);
+  if (name === 'Whole Leg Chicken') return Math.floor(guests / 2);
+  if (name === 'Fragrant Saffron Basmati Rice') return guests;
+  return 0;
+};
+
+type QtyRowProps = { item: CateringItem; qty: number; accent: string; onChange: (qty: number) => void };
+
+const QtyRow: React.FC<QtyRowProps> = ({ item, qty, accent, onChange }) => {
+  const set = (n: number) => onChange(Math.max(0, Math.min(MAX_QTY, Math.floor(n) || 0)));
+  const active = qty > 0;
+  const stepStyle: React.CSSProperties = {
+    width: 36,
+    height: 36,
+    borderRadius: 'var(--radius-sm)',
+    border: 'none',
+    background: active ? 'rgba(255,255,255,0.22)' : '#FFFFFF',
+    color: 'inherit',
+    fontSize: '1.2rem',
+    fontWeight: 700,
+    cursor: 'pointer',
+  };
+  return (
+    <div
+      style={{
+        padding: '10px 12px 10px 14px',
+        borderRadius: 'var(--radius-sm)',
+        background: active ? accent : 'var(--bg-paper)',
+        border: `1px solid ${active ? accent : 'var(--border-subtle)'}`,
+        color: active ? '#FFFFFF' : 'var(--text-dark)',
+        fontFamily: 'var(--font-heading)',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        gap: 10,
+        transition: 'var(--transition)',
+      }}
+    >
+      <div style={{ minWidth: 0 }}>
+        <div style={{ fontSize: '0.92rem', fontWeight: active ? 700 : 500 }}>{item.name}</div>
+        <div style={{ fontSize: '0.82rem', opacity: 0.9 }}>
+          {money(item.price)} each{item.feeds && item.feeds > 1 ? ' • serves 6 to 8' : ''}
+        </div>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+        <button type="button" aria-label={`Remove one ${item.name}`} style={stepStyle} onClick={() => set(qty - 1)}>
+          −
+        </button>
+        <input
+          type="text"
+          inputMode="numeric"
+          aria-label={`${item.name} quantity`}
+          value={qty}
+          onFocus={(e) => e.target.select()}
+          onChange={(e) => set(Number(e.target.value.replace(/\D/g, '')))}
+          style={{
+            width: 44,
+            height: 36,
+            border: 'none',
+            background: 'transparent',
+            color: 'inherit',
+            textAlign: 'center',
+            fontFamily: 'inherit',
+            fontSize: '1rem',
+            fontWeight: 700,
+          }}
+        />
+        <button type="button" aria-label={`Add one ${item.name}`} style={stepStyle} onClick={() => set(qty + 1)}>
+          +
+        </button>
+      </div>
+    </div>
+  );
+};
+
 export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenInquiry }) => {
   const [guestCount, setGuestCount] = useState(30);
-  const [selectedMeats, setSelectedMeats] = useState<string[]>([
-    'Braised Lamb Shank',
-    'Whole Leg Chicken',
-  ]);
-  const [selectedSides, setSelectedSides] = useState<string[]>([
-    'Fragrant Saffron Basmati Rice',
-  ]);
+  const [chosenQty, setChosenQty] = useState<Record<string, number>>({});
   const [serviceStyle, setServiceStyle] = useState<'buffet' | 'individual' | 'live-pit'>('buffet');
 
-  const meatPrices: Record<string, number> = {
-    'Braised Lamb Shank': 22.00,
-    'Whole Leg Chicken': 8.50,
-    'Beef Short Ribs': 35.00,
-    'Whole Leg of Lamb': 24.00,
-  };
+  const qtyOf = (item: CateringItem) => chosenQty[item.name] ?? suggestedQty(item.name, guestCount);
+  const setQty = (item: CateringItem, qty: number) => setChosenQty((prev) => ({ ...prev, [item.name]: qty }));
 
-  const sidePrices: Record<string, number> = {
-    'Fragrant Saffron Basmati Rice': 3.50,
-    'Rosemary Pan Jus': 1.50,
-    'Sumac Pickled Onions & Chilis': 1.50,
-  };
-
-  const serviceStyleAddon: Record<string, number> = {
-    'buffet': 0,
-    'individual': 2.00,
-    'live-pit': 5.00,
-  };
-
-  const calculatePerPerson = () => {
-    let price = 0;
-    for (const m of selectedMeats) price += meatPrices[m] || 0;
-    for (const s of selectedSides) price += sidePrices[s] || 0;
-    price += serviceStyleAddon[serviceStyle] || 0;
-    return price;
-  };
-
-  const perPersonPrice = calculatePerPerson();
-  const totalPrice = perPersonPrice * guestCount;
-
-  const toggleMeat = (meat: string) => {
-    setSelectedMeats((prev) =>
-      prev.includes(meat) ? prev.filter((m) => m !== meat) : [...prev, meat]
-    );
-  };
-
-  const toggleSide = (side: string) => {
-    setSelectedSides((prev) =>
-      prev.includes(side) ? prev.filter((s) => s !== side) : [...prev, side]
-    );
-  };
+  const lines = [...MEATS, ...SIDES]
+    .map((item) => ({ item, qty: qtyOf(item) }))
+    .filter((line) => line.qty > 0);
+  const serviceTotal = SERVICE_ADDON_PER_GUEST[serviceStyle] * guestCount;
+  const totalPrice = lines.reduce((sum, { item, qty }) => sum + item.price * qty, serviceTotal);
+  const guestsFed = MEATS.reduce((sum, item) => sum + qtyOf(item) * (item.feeds ?? 0), 0);
 
   const handleInquirySubmit = () => {
-    const summary = `Hi RTOM BBQ team! I'd like a catering quote for:\n\n👥 Guests: ${guestCount}\n🥩 Meats: ${selectedMeats.join(', ') || 'None'}\n🫓 Sides: ${selectedSides.join(', ') || 'None'}\n🔥 Service Style: ${serviceStyle.toUpperCase()}\n💰 Estimated Price: $${totalPrice.toFixed(2)} ($${perPersonPrice.toFixed(2)}/person)`;
+    const items = lines.map(({ item, qty }) => `• ${qty} × ${item.name} at ${money(item.price)} each`).join('\n') || 'None yet';
+    const summary = `Hi RTOM BBQ team! I'd like a catering quote for:\n\n👥 Guests: ${guestCount}\n🥩 Items:\n${items}\n🔥 Service Style: ${serviceStyle.toUpperCase()}\n💰 Estimated Price: ${money(totalPrice)}`;
     onOpenInquiry(summary);
   };
 
@@ -191,38 +254,18 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
                   marginBottom: 12,
                 }}
               >
-                Select BBQ Meats
+                Select BBQ Meats (price per item)
               </label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                {Object.entries(meatPrices).map(([meat, price]) => {
-                  const checked = selectedMeats.includes(meat);
-                  return (
-                    <button
-                      key={meat}
-                      type="button"
-                      onClick={() => toggleMeat(meat)}
-                      style={{
-                        padding: '12px 14px',
-                        borderRadius: 'var(--radius-sm)',
-                        background: checked ? 'var(--color-rust)' : 'var(--bg-paper)',
-                        border: checked ? '1px solid var(--color-rust-dark)' : '1px solid var(--border-subtle)',
-                        color: checked ? '#FFFFFF' : 'var(--text-dark)',
-                        fontSize: '0.88rem',
-                        fontFamily: 'var(--font-heading)',
-                        fontWeight: checked ? 700 : 500,
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        transition: 'var(--transition)',
-                      }}
-                    >
-                      <span>{meat}</span>
-                      <span style={{ fontSize: '0.78rem', opacity: 0.85 }}>+${price.toFixed(2)}</span>
-                    </button>
-                  );
-                })}
+              <div style={{ display: 'grid', gap: 8 }}>
+                {MEATS.map((item) => (
+                  <QtyRow
+                    key={item.name}
+                    item={item}
+                    qty={qtyOf(item)}
+                    accent="var(--color-rust)"
+                    onChange={(qty) => setQty(item, qty)}
+                  />
+                ))}
               </div>
             </div>
 
@@ -239,38 +282,18 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
                   marginBottom: 12,
                 }}
               >
-                Select Sides & Accompaniments
+                Select Sides (price per portion)
               </label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                {Object.entries(sidePrices).map(([side, price]) => {
-                  const checked = selectedSides.includes(side);
-                  return (
-                    <button
-                      key={side}
-                      type="button"
-                      onClick={() => toggleSide(side)}
-                      style={{
-                        padding: '12px 14px',
-                        borderRadius: 'var(--radius-sm)',
-                        background: checked ? 'var(--text-dark)' : 'var(--bg-paper)',
-                        border: checked ? '1px solid var(--text-dark)' : '1px solid var(--border-subtle)',
-                        color: checked ? '#FFFFFF' : 'var(--text-dark)',
-                        fontSize: '0.88rem',
-                        fontFamily: 'var(--font-heading)',
-                        fontWeight: checked ? 700 : 500,
-                        cursor: 'pointer',
-                        textAlign: 'left',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        transition: 'var(--transition)',
-                      }}
-                    >
-                      <span>{side}</span>
-                      <span style={{ fontSize: '0.78rem', opacity: 0.85 }}>+${price.toFixed(2)}</span>
-                    </button>
-                  );
-                })}
+              <div style={{ display: 'grid', gap: 8 }}>
+                {SIDES.map((item) => (
+                  <QtyRow
+                    key={item.name}
+                    item={item}
+                    qty={qtyOf(item)}
+                    accent="var(--text-dark)"
+                    onChange={(qty) => setQty(item, qty)}
+                  />
+                ))}
               </div>
             </div>
 
@@ -314,7 +337,7 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
                     border: '1px solid var(--border-subtle)',
                   }}
                 >
-                  Individual Meal Boxes
+                  Individual Meal Boxes (+ $2/p)
                 </button>
                 <button
                   type="button"
@@ -367,10 +390,10 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
                   margin: '8px 0',
                 }}
               >
-                ${totalPrice.toFixed(2)}
+                {money(totalPrice)}
               </div>
               <div style={{ fontSize: '0.95rem', color: 'var(--text-charcoal)', fontFamily: 'var(--font-body)' }}>
-                Approximately <strong>${perPersonPrice.toFixed(2)}</strong> per person for {guestCount} guests
+                Your meats serve about <strong>{guestsFed}</strong> of {guestCount} guests
               </div>
             </div>
 
@@ -384,18 +407,22 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
                 fontFamily: 'var(--font-body)',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, color: 'var(--text-muted)' }}>
-                <span style={{ whiteSpace: 'nowrap' }}>Selected Meats ({selectedMeats.length}):</span>
-                <span style={{ color: 'var(--text-dark)', fontWeight: 600, textAlign: 'right' }}>{selectedMeats.join(', ') || 'None'}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, color: 'var(--text-muted)' }}>
-                <span style={{ whiteSpace: 'nowrap' }}>Selected Sides ({selectedSides.length}):</span>
-                <span style={{ color: 'var(--text-dark)', fontWeight: 600, textAlign: 'right' }}>{selectedSides.join(', ') || 'None'}</span>
-              </div>
+              {lines.map(({ item, qty }) => (
+                <div
+                  key={item.name}
+                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, color: 'var(--text-dark)' }}
+                >
+                  <span>
+                    {qty} × {item.name}
+                  </span>
+                  <span style={{ fontWeight: 600 }}>{money(item.price * qty)}</span>
+                </div>
+              ))}
               <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-muted)' }}>
                 <span>Setup Style:</span>
                 <span style={{ color: 'var(--color-rust)', fontWeight: 700, textTransform: 'capitalize' }}>
-                  {serviceStyle.replace('-', ' ')}
+                  {serviceStyle === 'live-pit' ? 'Serving staff' : serviceStyle}
+                  {serviceTotal > 0 && ` +${money(serviceTotal)}`}
                 </span>
               </div>
             </div>
