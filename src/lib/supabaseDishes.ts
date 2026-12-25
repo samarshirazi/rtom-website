@@ -1,6 +1,6 @@
 import type { Dish, VariationGroup } from '../types';
 import { DISHES } from '../data/dishes';
-import { SHANK_PHOTO } from './dishMap';
+import { SHANK_PHOTO, isShankOffer } from './dishMap';
 
 // If the live menu can't load, show only the lamb shank (the one dish with a
 // fixed $34 price) rather than the old static list, whose dishes and prices
@@ -168,6 +168,10 @@ export async function fetchLiveDishes(): Promise<Dish[]> {
       const aSameDay = a.deliveryType === 'same-day' ? 1 : 0;
       const bSameDay = b.deliveryType === 'same-day' ? 1 : 0;
       if (bSameDay !== aSameDay) return bSameDay - aSameDay;
+
+      // Lamb shank leads the menu, ahead of the other same-day dishes.
+      const shankDiff = Number(isShankOffer(b)) - Number(isShankOffer(a));
+      if (shankDiff !== 0) return shankDiff;
 
       return a.name.localeCompare(b.name);
     });

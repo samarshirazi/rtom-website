@@ -28,8 +28,8 @@ export const DISHES: Dish[] = [
     isBestSeller: true,
     portionSize: 'Per Person',
     prepTimeMinutes: 20,
-    deliveryType: 'pre-order',
-    leadTimeDays: 1,
+    deliveryType: 'same-day',
+    leadTimeDays: 0,
     variationGroups: [
       {
         id: 'base-pairing',
@@ -62,8 +62,8 @@ export const DISHES: Dish[] = [
     isBestSeller: true,
     portionSize: 'Per Person / 1–2 Guests',
     prepTimeMinutes: 20,
-    deliveryType: 'pre-order',
-    leadTimeDays: 1,
+    deliveryType: 'same-day',
+    leadTimeDays: 0,
     variationGroups: [
       {
         id: 'base-pairing',
@@ -87,8 +87,8 @@ export const DISHES: Dish[] = [
     isBestSeller: true,
     portionSize: 'Feast / 2–4 Guests',
     prepTimeMinutes: 25,
-    deliveryType: 'pre-order',
-    leadTimeDays: 1,
+    deliveryType: 'same-day',
+    leadTimeDays: 0,
     variationGroups: [
       {
         id: 'base-pairing',

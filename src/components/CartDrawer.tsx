@@ -63,7 +63,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     const dates: Array<{ iso: string; label: string }> = [];
     const now = new Date();
 
-    // Same-day dishes (lamb shank, sides) can be delivered today; any dish
+    // Same-day dishes (lamb shank, chicken, sides) can be delivered today; any dish
     // with lead time pushes the earliest date out by that many days.
     // Same-day orders close at 3 PM Edmonton time and go out in the evening
     // window only (Samar, Dec 22 2026).
@@ -564,7 +564,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       : 'Delivery Date & Time:'}
                   </strong>
                   {hasPreOrderItems
-                    ? `Lamb shank and sides can come the same day, but other dishes need a day's notice. Earliest delivery date is ${earliestAllowedDate}. Please select your date and time below!`
+                    ? `Lamb shank, chicken and sides can come the same day, but other dishes need a day's notice. Earliest delivery date is ${earliestAllowedDate}. Please select your date and time below!`
                     : `Earliest delivery date is ${earliestAllowedDate}. Please select your date and time below!`}
                 </div>
               </div>
