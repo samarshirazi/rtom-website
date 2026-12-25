@@ -106,7 +106,7 @@ export const DISHES: Dish[] = [
     name: 'Beef Short Ribs',
     description: 'Tender, fall-off-the-bone beef short ribs, slow-cooked until tender. Served with your choice of Fragrant Spiced Basmati Rice or Mac & Cheese.',
     price: 49.99,
-    image: '/images/dishes/beef-short-ribs-mac.jpg',
+    image: '/images/dishes/beef-short-ribs-rice.jpg',
     category: 'beef',
     dietary: 'beef',
     isBestSeller: true,

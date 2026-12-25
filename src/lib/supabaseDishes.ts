@@ -21,7 +21,7 @@ const LOCAL_IMAGE_MAP: Record<string, string> = {
   'lamb-shank': SHANK_PHOTO,
   'chicken': '/images/dishes/whole-leg-chicken.jpg',
   'leg-of-lamb': '/images/dishes/leg-of-lamb.jpg',
-  'short-ribs': '/images/dishes/beef-short-ribs-mac.jpg',
+  'short-ribs': '/images/dishes/beef-short-ribs-rice.jpg',
   'brisket': '/images/dishes/brisket-mac.jpg',
   'beef-shank': '/images/dishes/beef-shank-mac.jpg',
   'mac-cheese': '/images/dishes/extra-mac-bowl.jpg',
