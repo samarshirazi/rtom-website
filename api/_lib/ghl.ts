@@ -1,5 +1,5 @@
 // GoHighLevel (GHL) Lead & Order Capture Service
-// Runs inside Vercel serverless functions (api/order.ts, api/catering.ts) only.
+// Runs inside Vercel serverless functions (api/order.ts) only.
 
 const GHL_API_BASE = 'https://services.leadconnectorhq.com';
 const GHL_API_VERSION = '2021-07-28';
@@ -34,12 +34,6 @@ export type GhlOrderPayload = {
   deliveryFee: number;
   grandTotal: number;
   deliveryType?: 'same-day' | 'pre-order';
-};
-
-export type GhlCateringPayload = {
-  customerName: string;
-  customerPhone: string;
-  notes?: string;
 };
 
 /**
@@ -130,61 +124,4 @@ export async function pushOrderToGhl(payload: GhlOrderPayload): Promise<void> {
       console.warn('[GHL] Non-blocking push skipped:', err);
     }
   }
-}
-
-/**
- * Capture Catering Inquiry in GoHighLevel
- */
-export async function pushCateringToGhl(payload: GhlCateringPayload): Promise<boolean> {
-  const { firstName, lastName } = splitName(payload.customerName || 'Catering Guest');
-  const tags = ['rtom-catering-lead', 'source:website-estimator', 'edmonton'];
-
-  if (WEBHOOK_URL) {
-    await fetch(WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ event: 'catering_inquiry', ...payload, tags }),
-    }).catch(() => {});
-  }
-
-  if (!LOCATION_ID || !API_TOKEN) {
-    console.warn('[GHL Catering] GHL_API_TOKEN is not set, inquiry not saved');
-    return false;
-  }
-
-  const post = (path: string, body: unknown) =>
-    fetch(`${GHL_API_BASE}${path}`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${API_TOKEN}`,
-        'Version': GHL_API_VERSION,
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-      body: JSON.stringify(body),
-    });
-
-  const res = await post('/contacts/upsert', {
-    locationId: LOCATION_ID,
-    firstName,
-    lastName,
-    phone: payload.customerPhone,
-    source: 'Website catering estimator',
-  });
-  const contactId = res.ok ? (await res.json().catch(() => null))?.contact?.id : undefined;
-  if (!contactId) {
-    console.warn(`[GHL Catering] contact not saved (${res.status})`);
-    return false;
-  }
-
-  // Tags are added on their own: sending them with the upsert would replace a returning customer's tags.
-  const extras = await Promise.all([
-    post(`/contacts/${contactId}/tags`, { tags }),
-    post(`/contacts/${contactId}/notes`, { body: payload.notes || 'Catering inquiry from the website estimator' }),
-  ]);
-  extras.forEach((r, n) => {
-    if (!r.ok) console.warn(`[GHL Catering] ${n === 0 ? 'tags' : 'note'} not saved (${r.status})`);
-  });
-  // The note holds what the customer asked for, so without it the inquiry is not really saved.
-  return extras[1].ok;
 }
