@@ -3,7 +3,7 @@ import type { Dish } from '../types';
 import { SUPABASE_DISH_MAP, isShankOffer } from '../lib/dishMap';
 import { SINGLE_MAIN_DELIVERY_FEE, deliveryFeeFor } from '../lib/deliveryFee';
 import { dishPackage, shortPrice, dishValue } from '../lib/dishPackage';
-import { PLATTER_ID, PLATTER_MIN_MEATS, platterPrice, standardPlatter } from '../lib/platter';
+import { PLATTER_ID, standardPlatter } from '../lib/platter';
 import { optimizedImage } from '../lib/img';
 import { getAppDishUrl } from '../lib/constants';
 import { trackInitiateCheckout } from '../lib/metaPixel';
@@ -39,7 +39,6 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
 
   const isPlatter = dish.id === PLATTER_ID;
   const [platter, setPlatter] = useState(standardPlatter);
-  const needsMeat = isPlatter && !platterPrice(platter, dish.price).canOrder;
 
   const isSoldOut = remainingStock === 0;
   const fewLeft = remainingStock != null && remainingStock > 0 && remainingStock < 5;
@@ -110,9 +109,9 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
         </div>
 
         <div className="dish-page-order">
-          {isSoldOut || needsMeat ? (
+          {isSoldOut ? (
             <button type="button" className="btn" disabled>
-              {isSoldOut ? 'Sold out today' : `Pick at least ${PLATTER_MIN_MEATS} different meats`}
+              Sold out today
             </button>
           ) : (
             <a

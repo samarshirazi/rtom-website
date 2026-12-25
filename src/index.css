@@ -421,8 +421,6 @@ body:has(.dish-page) chat-widget { display: none !important; }
 .platter-stepper button { width: 44px; height: 44px; border: none; border-radius: 8px; background: rgba(255, 255, 255, 0.8); color: #2A211C; font-size: 1.3rem; font-weight: 700; cursor: pointer; }
 .platter-stepper button:disabled { opacity: 0.4; cursor: default; }
 .platter-stepper output { min-width: 30px; text-align: center; font-size: 1.05rem; font-weight: 800; }
-.platter-note { margin-top: 10px; padding: 11px 12px; border: 1px solid #B4501F; border-radius: 8px; background: #FFEFD6; font-family: var(--font-sans); font-size: 0.93rem; font-weight: 600; line-height: 1.4; color: #2A211C; }
-.platter-note button { display: block; min-height: 40px; padding: 0; border: none; background: none; color: #8A3410; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
 .delivery-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 13px 16px; border: 2px solid; border-radius: 10px; font-family: var(--font-sans); }
 .delivery-note strong { font-size: 1.25rem; font-weight: 800; line-height: 1.25; }
 .delivery-note span { font-size: 0.95rem; font-weight: 600; line-height: 1.35; color: #2A211C; }
