@@ -112,7 +112,7 @@ const STEPS = [
 ];
 
 const FACTS = [
-  { icon: '🚚', text: 'Same-day delivery across Edmonton, or pick any later date' },
+  { icon: '🚚', text: 'Order by 3 PM for same-day delivery across Edmonton, or pick any later date' },
   { icon: '✅', text: '100% halal' },
   { icon: '💳', text: 'Secure card payment in the app' },
 ];

@@ -5,6 +5,7 @@ import { DISHES } from '../data/dishes';
 import { fetchLiveSameDayStock } from '../lib/supabaseDishes';
 import { SUPABASE_DISH_MAP, isShankOffer, isSingleShankPlate } from '../lib/dishMap';
 import { dishPackage, freebieText } from '../lib/dishPackage';
+import { useSameDayClosed } from '../lib/sameDay';
 
 type MenuSectionProps = {
   dishes?: Dish[];
@@ -22,6 +23,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
   todayStock: propTodayStock,
   loading = false,
 }) => {
+  const sameDayClosed = useSameDayClosed();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [internalStock, setInternalStock] = useState<Record<string, number>>({});
@@ -336,7 +338,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                             textTransform: 'uppercase',
                           }}
                         >
-                          <span>🔥 SAME-DAY DELIVERY</span>
+                          <span>{sameDayClosed ? '📅 ORDER FOR TOMORROW' : '🔥 SAME-DAY DELIVERY'}</span>
                         </div>
                       )}
                     </div>
@@ -416,7 +418,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
             FEASTS FOR CELEBRATIONS <span style={{ color: 'var(--color-rust)' }}>& PARTIES</span>
           </h2>
           <p className="script-accent" style={{ fontSize: '1.35rem', color: 'var(--text-muted)' }}>
-            Lamb shank and chicken same-day • Other dishes: order a day ahead • $7 delivery on one single main, free on two or more
+            {sameDayClosed ? 'Same-day closed at 3 PM, order for tomorrow or later' : 'Lamb shank and chicken same-day until 3 PM • Other dishes: order a day ahead'} • $7 delivery on one single main, free on two or more
           </p>
         </div>
 
@@ -609,7 +611,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                         textTransform: "uppercase",
                       }}
                     >
-                      🔥 LAMB SHANK & CHICKEN SAME-DAY • OTHERS A DAY AHEAD
+                      {sameDayClosed ? '📅 SAME-DAY CLOSED AT 3 PM • ORDER FOR TOMORROW' : '🔥 LAMB SHANK & CHICKEN SAME-DAY • OTHERS A DAY AHEAD'}
                     </span>
                     <span style={{ fontSize: "0.88rem", color: "#B45309", fontWeight: 700 }}>
                       Crafted for Celebrations, Parties & Events

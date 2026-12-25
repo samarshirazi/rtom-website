@@ -6,6 +6,7 @@ import { DISHES } from '../data/dishes';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_TEL, BUSINESS_WHATSAPP, getAppDishUrl } from '../lib/constants';
 import { useGoogleAddressAutocomplete } from '../lib/addressAutocomplete';
 import { submitWebsiteOrder } from '../lib/orderApi';
+import { useSameDayClosed } from '../lib/sameDay';
 import { fetchLiveDeliverySlots, type DeliverySlotRow } from '../lib/supabaseDishes';
 import { trackInitiateCheckout, trackPurchase } from '../lib/metaPixel';
 
@@ -26,6 +27,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onClearCart,
   dishes = DISHES,
 }) => {
+  const sameDayClosed = useSameDayClosed();
   const findDish = (dishId: string) =>
     dishes.find((d) => d.id === dishId) || DISHES.find((d) => d.id === dishId);
 
@@ -67,10 +69,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     // with lead time pushes the earliest date out by that many days.
     // Same-day orders close at 3 PM Edmonton time and go out in the evening
     // window only (Samar, Dec 22 2026).
-    const edmontonHHMM = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'America/Edmonton', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-    }).format(now);
-    const sameDayClosed = edmontonHHMM >= '15:00';
 
     for (let offset = 0; offset <= 35; offset++) {
       if (offset === 0 && sameDayClosed) continue;
@@ -109,7 +107,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       }
     }
     return dates;
-  }, [cartDishes]);
+  }, [cartDishes, sameDayClosed]);
 
   const earliestAllowedDate = selectableDeliveryDates[0]?.label || tomorrowStr;
 
@@ -417,7 +415,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                               </span>
                             ) : (
                               <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#8D6E00', background: '#FFF8E1', border: '1px solid #FFE082', padding: '1px 6px', borderRadius: 3, display: 'inline-block', marginTop: 3 }}>
-                                🔥 Same-Day Delivery
+                                {sameDayClosed ? '📅 Order for Tomorrow' : '🔥 Same-Day Delivery'}
                               </span>
                             )}
                           </div>

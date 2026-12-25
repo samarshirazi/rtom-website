@@ -174,7 +174,7 @@ export const LambShankDailyPopup: React.FC<LambShankDailyPopupProps> = ({
               margin: '0 0 16px',
             }}
           >
-            Fall-off-the-bone braised lamb shank served over fragrant biryani rice. 100% halal, same-day delivery across Edmonton. Delivery is $7 on one shank and free on two or more.
+            Fall-off-the-bone braised lamb shank served over fragrant biryani rice. 100% halal. Order by 3 PM for same-day delivery across Edmonton. Delivery is $7 on one shank and free on two or more.
           </p>
 
           {/* Tenderness Callout */}

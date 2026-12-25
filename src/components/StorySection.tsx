@@ -85,7 +85,7 @@ export const StorySection: React.FC = () => {
                   marginBottom: 20,
                 }}
               >
-                Our star is the braised lamb shank over biryani rice: fall-off-the-bone tender, generously portioned, and only $34. Order in the RTOM app, pay by card, and we deliver it hot across Edmonton, same day.
+                Our star is the braised lamb shank over biryani rice: fall-off-the-bone tender, generously portioned, and only $34. Order in the RTOM app, pay by card, and we deliver it hot across Edmonton, the same day if you order by 3 PM.
               </p>
 
               <p
@@ -133,7 +133,7 @@ export const StorySection: React.FC = () => {
                   <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.1rem', textTransform: 'uppercase' }}>
                     Same-Day Delivery
                   </div>
-                  <div style={{ fontSize: '0.8rem', opacity: 0.9 }}>Delivered hot across Edmonton</div>
+                  <div style={{ fontSize: '0.8rem', opacity: 0.9 }}>Order by 3 PM, delivered hot across Edmonton</div>
                 </div>
               </div>
             </div>

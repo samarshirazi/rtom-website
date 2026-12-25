@@ -1,6 +1,7 @@
 import React from 'react';
 import { BUSINESS_TEL, getAppDishUrl } from '../lib/constants';
 import { OPENING_HOURS } from '../lib/siteInfo';
+import { useSameDayClosed } from '../lib/sameDay';
 
 type HeroSectionProps = {
   onExploreMenu: () => void;
@@ -11,6 +12,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreMenu,
   onOpenCatering,
 }) => {
+  const sameDayClosed = useSameDayClosed();
   return (
     <section id="hero" style={{ background: 'var(--bg-cream)' }}>
       {/* 1. Edge-to-Edge Top-Down Smokehouse Platter Hero */}
@@ -96,7 +98,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 marginBottom: 36,
               }}
             >
-              Our star dish is the <strong>Braised Lamb Shank over Biryani Rice for $34</strong>: fall-off-the-bone tender, 100% halal, and delivered hot. <strong>Same-day orders welcome.</strong> Order in the RTOM app and pay by card in a few taps.
+              Our star dish is the <strong>Braised Lamb Shank over Biryani Rice for $34</strong>: fall-off-the-bone tender, 100% halal, and delivered hot. <strong>{sameDayClosed ? 'Same-day orders closed at 3 PM, order for tomorrow.' : 'Same-day orders welcome until 3 PM.'}</strong> Order in the RTOM app and pay by card in a few taps.
             </p>
 
             {/* Opening hours */}
@@ -116,7 +118,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 rel="noopener noreferrer"
                 className="btn btn-rust cta-full cta-primary"
               >
-                🔥 Order Now • $34
+                {sameDayClosed ? '📅 Order for Tomorrow • $34' : '🔥 Order Now • $34'}
               </a>
               <button onClick={onExploreMenu} className="btn btn-dark cta-full">
                 View Full Menu
@@ -190,10 +192,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span style={{ fontSize: '1.8rem' }}>📅</span>
                 <div>
                   <div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.92rem', fontWeight: 700, textTransform: 'uppercase' }}>
-                    Same-Day Delivery
+                    {sameDayClosed ? 'Next-Day Delivery' : 'Same-Day Delivery'}
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                    Order today, eat today
+                    {sameDayClosed ? 'Order tonight, eat tomorrow' : 'Order by 3 PM, eat today'}
                   </div>
                 </div>
               </div>
