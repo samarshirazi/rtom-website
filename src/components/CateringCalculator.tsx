@@ -52,7 +52,6 @@ type CateringChoices = Record<string, number | 'recommended'>;
 /** Picked before the customer changes anything. */
 const STARTING_CHOICES: CateringChoices = {
   'Braised Lamb Shank': 'recommended',
-  'Whole Leg Chicken': 'recommended',
   'Fragrant Saffron Basmati Rice': 'recommended',
 };
 
