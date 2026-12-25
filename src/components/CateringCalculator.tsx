@@ -19,8 +19,8 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
   const meatPrices: Record<string, number> = {
     'Braised Lamb Shank': 22.00,
     'Whole Leg Chicken': 8.50,
-    'Beef Short Ribs': 14.00,
-    'Whole Leg of Lamb': 16.00,
+    'Beef Short Ribs': 35.00,
+    'Whole Leg of Lamb': 24.00,
   };
 
   const sidePrices: Record<string, number> = {
