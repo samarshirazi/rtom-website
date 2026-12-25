@@ -17,6 +17,7 @@ import { fetchLiveDishes, fetchLiveSameDayStock } from './lib/supabaseDishes';
 import { SUPABASE_DISH_MAP, isSingleShankPlate } from './lib/dishMap';
 import { BUSINESS_WHATSAPP } from './lib/constants';
 import { submitCateringInquiry } from './lib/orderApi';
+import { OLD_PLATTER_ID, PLATTER_ID } from './lib/platter';
 import { loadChatWidget } from './lib/chatWidget';
 import { trackPageView, trackViewContent, trackAddToCart, trackLead } from './lib/metaPixel';
 
@@ -46,7 +47,12 @@ export function App() {
   // and the phone's back button closes it.
   const [openDishId, setOpenDishId] = useState<string | null>(dishIdFromUrl);
   const openedHereRef = useRef(false);
-  const openDish = menuLoaded && openDishId ? dishes.find((d) => d.id === openDishId) || null : null;
+  const openDish = menuLoaded && openDishId
+    ? dishes.find((d) => d.id === openDishId)
+      // Old links to the BBQ Platter open the platter that replaced it.
+      || (openDishId === OLD_PLATTER_ID && dishes.find((d) => d.id === PLATTER_ID))
+      || null
+    : null;
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   // Chat bubble (GoHighLevel), loaded after the page so it never slows it down.

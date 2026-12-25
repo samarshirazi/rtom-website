@@ -7,7 +7,9 @@ export const GOOGLE_MAPS_DEFAULT_KEY = 'AIzaSyDEGz9diqH7nTTkWWpuIhlQGrkqyCYGSb8'
 
 export const RTOM_APP_URL = 'https://app.rtombbq.ca';
 
-export function getAppDishUrl(dishId?: string): string {
+/** `extras` is the platter the customer built (see platter.ts); the app puts it straight in the cart. */
+export function getAppDishUrl(dishId?: string, extras?: string): string {
   if (!dishId) return RTOM_APP_URL;
-  return `${RTOM_APP_URL}/?dish=${encodeURIComponent(dishId)}`;
+  const url = `${RTOM_APP_URL}/?dish=${encodeURIComponent(dishId)}`;
+  return extras === undefined ? url : `${url}&extras=${encodeURIComponent(extras)}`;
 }

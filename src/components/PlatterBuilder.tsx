@@ -3,22 +3,21 @@ import { dishFreebies, dishPackage, shortPrice } from '../lib/dishPackage';
 import {
   PLATTER_ID,
   PLATTER_MAX_QTY,
-  PLATTER_MEATS,
-  PLATTER_SIDES,
   platterPrice,
 } from '../lib/platter';
-import type { PlatterChoice, PlatterItem } from '../lib/platter';
+import type { PlatterChoice, PlatterItem, PlatterMenu } from '../lib/platter';
 
 type PlatterBuilderProps = {
   /** Live menu price of the full set. */
   fullSetPrice: number;
+  menu: PlatterMenu;
   choice: PlatterChoice;
   onChange: (choice: PlatterChoice) => void;
 };
 
-/** The BBQ Platter's box as a list of steppers, with the price of what was picked at the end. */
-export function PlatterBuilder({ fullSetPrice, choice, onChange }: PlatterBuilderProps) {
-  const price = platterPrice(choice, fullSetPrice);
+/** The Taste of RTOM box as a list of steppers, with the price of what was picked at the end. */
+export function PlatterBuilder({ fullSetPrice, menu, choice, onChange }: PlatterBuilderProps) {
+  const price = platterPrice(choice, fullSetPrice, menu);
   const freebies = [
     ...dishFreebies(PLATTER_ID).map(({ count, name, amount }) => ({
       label: `${count} ${name}`,
@@ -44,7 +43,7 @@ export function PlatterBuilder({ fullSetPrice, choice, onChange }: PlatterBuilde
           <button
             type="button"
             aria-label={`Add one: ${item.name}`}
-            disabled={qty >= PLATTER_MAX_QTY}
+            disabled={!item.canAdd || qty >= PLATTER_MAX_QTY}
             onClick={() => set(qty + 1)}
           >
             +
@@ -58,10 +57,10 @@ export function PlatterBuilder({ fullSetPrice, choice, onChange }: PlatterBuilde
     <section className="dish-box">
       <h4>Build your platter</h4>
       <p className="platter-intro">Every platter comes with the full set. Add as much as you like on top.</p>
-      <ul>{PLATTER_MEATS.map(row)}</ul>
+      <ul>{menu.meats.map(row)}</ul>
 
       <h4 className="platter-heading">Add more sides</h4>
-      <ul>{PLATTER_SIDES.map(row)}</ul>
+      <ul>{menu.sides.map(row)}</ul>
 
       <h4 className="platter-heading">Also in the box</h4>
       <ul>

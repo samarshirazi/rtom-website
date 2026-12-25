@@ -34,6 +34,7 @@ const FULL_CHICKEN = '36441fdf-ff2a-44b3-81f9-c0dc15d0e6aa';
 const SHORT_RIBS = '7b6b96b3-9b0a-4000-85b7-856a5b6198ff';
 const LEG_OF_LAMB = '64726a02-6fbd-4096-957e-cc0a0282707d';
 const PLATTER = '4e9a9f93-b065-4621-8378-059d39a4cb47';
+const TASTE_OF_RTOM = '4e9a9f93-b065-4621-8378-20261225f229';
 const RICE = '5a112f1a-1c85-49be-b296-94c385f03cd8';
 const MAC = '58b36edf-8cc6-46b4-bff9-566ea8da95dc';
 const JUS = '16e71154-5834-4db4-9e41-93aebd888cfe';
@@ -108,7 +109,7 @@ const PACKAGES: Record<string, DishPackage> = {
     parts: [{ dishId: LEG_OF_LAMB, quantity: 1, label: '1 whole bone-in leg of lamb (raan), slow-roasted' }],
   },
   [PLATTER]: {
-    hook: 'Leg of lamb, shanks, whole chicken and short ribs',
+    hook: 'A whole leg, two shanks and a whole chicken',
     serves: '6 to 8',
     box: ['Rice', 'Salad', 'Mutton jus'],
     free: { drumsticks: 4, potatoes: 2 },
@@ -116,8 +117,14 @@ const PACKAGES: Record<string, DishPackage> = {
       { dishId: LEG_OF_LAMB, quantity: 1, label: '1 whole leg of lamb' },
       { dishId: TWO_SHANKS, quantity: 1, label: '2 lamb shanks' },
       { dishId: FULL_CHICKEN, quantity: 1, label: '1 whole roasted chicken' },
-      { dishId: SHORT_RIBS, quantity: 1, label: 'Beef short ribs' },
     ],
+  },
+  // Its meats and prices are in platter.ts.
+  [TASTE_OF_RTOM]: {
+    hook: 'Leg of lamb, two shanks, a whole chicken and beef short ribs',
+    serves: '6 to 8',
+    box: ['Rice', 'Salad', 'Mutton jus', 'Pickled onions'],
+    free: { drumsticks: 4, potatoes: 2 },
   },
   [RICE]: {
     hook: 'A personal bowl of golden basmati',

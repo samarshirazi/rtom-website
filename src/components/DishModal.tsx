@@ -3,7 +3,7 @@ import type { Dish } from '../types';
 import { SUPABASE_DISH_MAP, isShankOffer } from '../lib/dishMap';
 import { SINGLE_MAIN_DELIVERY_FEE, deliveryFeeFor } from '../lib/deliveryFee';
 import { dishPackage, shortPrice, dishValue } from '../lib/dishPackage';
-import { PLATTER_ID, standardPlatter } from '../lib/platter';
+import { PLATTER_ID, platterFromParam, platterMenu, platterPrice, platterToParam } from '../lib/platter';
 import { optimizedImage } from '../lib/img';
 import { getAppDishUrl } from '../lib/constants';
 import { trackInitiateCheckout } from '../lib/metaPixel';
@@ -38,7 +38,11 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
   }, [onClose]);
 
   const isPlatter = dish.id === PLATTER_ID;
-  const [platter, setPlatter] = useState(standardPlatter);
+  const [platter, setPlatter] = useState(() => platterFromParam(''));
+  const extrasMenu = platterMenu(
+    new Map((dish.variationGroups || []).flatMap((group) => group.options.map((opt) => [opt.id, opt.priceDelta]))),
+  );
+  const orderPrice = isPlatter ? platterPrice(platter, dish.price, extrasMenu).total : dish.price;
 
   const isSoldOut = remainingStock === 0;
   const fewLeft = remainingStock != null && remainingStock > 0 && remainingStock < 5;
@@ -81,7 +85,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
             <p>{dish.description}</p>
 
             {isPlatter ? (
-              <PlatterBuilder fullSetPrice={dish.price} choice={platter} onChange={setPlatter} />
+              <PlatterBuilder fullSetPrice={dish.price} menu={extrasMenu} choice={platter} onChange={setPlatter} />
             ) : (
               <DishBox dishId={dish.id} price={dish.price} priceOf={priceOf} />
             )}
@@ -90,7 +94,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
               <DeliveryNote fee={fee} isSide={isSide} />
             )}
 
-            {dish.variationGroups?.filter((group) => group.options.length > 1).map((group) => (
+            {!isPlatter && dish.variationGroups?.filter((group) => group.options.length > 1).map((group) => (
               <section key={group.id} className="dish-page-options">
                 <h4>Pick your side in the app</h4>
                 {group.options.map((opt) => (
@@ -115,14 +119,14 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
             </button>
           ) : (
             <a
-              href={getAppDishUrl(dish.id)}
+              href={getAppDishUrl(dish.id, isPlatter ? platterToParam(platter) : undefined)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-rust"
               onClick={() =>
                 trackInitiateCheckout(
-                  [{ dishId: dish.id, name: dish.name, unitPrice: dish.price, quantity: 1 }],
-                  dish.price,
+                  [{ dishId: dish.id, name: dish.name, unitPrice: orderPrice, quantity: 1 }],
+                  orderPrice,
                 )
               }
             >
