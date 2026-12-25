@@ -6,14 +6,14 @@ type CateringCalculatorProps = {
   onSubmitInquiry: (summary: string, customer: { name: string; phone: string }) => Promise<boolean>;
 };
 
-type CateringItem = { name: string; price: number; feeds?: number };
+type CateringItem = { name: string; price: number; feeds?: number; note?: string };
 
 // Catering prices are per item, not per person. `feeds` is how many guests one item covers.
 const MEATS: CateringItem[] = [
-  { name: 'Braised Lamb Shank', price: 22, feeds: 1 },
-  { name: 'Whole Leg Chicken', price: 13, feeds: 1 },
-  { name: 'Beef Short Ribs', price: 35, feeds: 1 },
-  { name: 'Whole Leg of Lamb', price: 139, feeds: 7 },
+  { name: 'Braised Lamb Shank', price: 22, feeds: 1, note: '1 per guest' },
+  { name: 'Whole Leg Chicken', price: 13, feeds: 1, note: '1 per guest' },
+  { name: 'Beef Short Ribs', price: 35, feeds: 1, note: '1 per guest' },
+  { name: 'Whole Leg of Lamb', price: 139, feeds: 5, note: '1 for every 5 guests' },
 ];
 
 const SIDES: CateringItem[] = [
@@ -46,17 +46,29 @@ const inputStyle: React.CSSProperties = {
   fontSize: '1rem',
 };
 
-/** Quantities that follow the guest count until the customer sets their own. */
-const suggestedQty = (name: string, guests: number) => {
-  if (name === 'Braised Lamb Shank') return Math.ceil(guests / 2);
-  if (name === 'Whole Leg Chicken') return Math.floor(guests / 2);
-  if (name === 'Fragrant Saffron Basmati Rice') return guests;
-  return 0;
+/** 'recommended' follows the guest count; a number is what the customer set. */
+type CateringChoices = Record<string, number | 'recommended'>;
+
+/** Picked before the customer changes anything. */
+const STARTING_CHOICES: CateringChoices = {
+  'Braised Lamb Shank': 'recommended',
+  'Whole Leg Chicken': 'recommended',
+  'Fragrant Saffron Basmati Rice': 'recommended',
 };
 
-type QtyRowProps = { item: CateringItem; qty: number; accent: string; onChange: (qty: number) => void };
+/** Samar, Dec 25 2026: one shank, short rib or chicken leg per guest, one leg of lamb per 5. */
+const recommendedQty = (item: CateringItem, guests: number) => Math.ceil(guests / (item.feeds ?? 1));
 
-const QtyRow: React.FC<QtyRowProps> = ({ item, qty, accent, onChange }) => {
+type QtyRowProps = {
+  item: CateringItem;
+  qty: number;
+  /** Set for meats only: the suggested amount for this many guests. */
+  recommended?: number;
+  accent: string;
+  onChange: (qty: number | 'recommended') => void;
+};
+
+const QtyRow: React.FC<QtyRowProps> = ({ item, qty, recommended, accent, onChange }) => {
   const set = (n: number) => onChange(Math.max(0, Math.min(MAX_QTY, Math.floor(n) || 0)));
   const active = qty > 0;
   const stepStyle: React.CSSProperties = {
@@ -89,8 +101,32 @@ const QtyRow: React.FC<QtyRowProps> = ({ item, qty, accent, onChange }) => {
       <div style={{ minWidth: 0 }}>
         <div style={{ fontSize: '0.92rem', fontWeight: active ? 700 : 500 }}>{item.name}</div>
         <div style={{ fontSize: '0.82rem', opacity: 0.9 }}>
-          {money(item.price)} each{item.feeds && item.feeds > 1 ? ' • serves 6 to 8' : ''}
+          {money(item.price)} each{item.note ? ` • ${item.note}` : ''}
         </div>
+        {recommended !== undefined && (qty === recommended ? (
+          <div style={{ marginTop: 6, fontSize: '0.82rem', fontWeight: 700 }}>✓ Recommended</div>
+        ) : (
+          <button
+            type="button"
+            aria-label={`Use the recommended ${recommended} ${item.name}`}
+            onClick={() => onChange('recommended')}
+            style={{
+              marginTop: 6,
+              padding: '7px 12px',
+              borderRadius: 'var(--radius-sm)',
+              border: `1.5px solid ${active ? '#FFFFFF' : 'var(--color-rust)'}`,
+              background: 'transparent',
+              color: active ? '#FFFFFF' : 'var(--color-rust)',
+              fontFamily: 'inherit',
+              fontSize: '0.82rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Recommended: {recommended}
+          </button>
+        ))}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
         <button type="button" aria-label={`Remove one ${item.name}`} style={stepStyle} onClick={() => set(qty - 1)}>
@@ -125,7 +161,7 @@ const QtyRow: React.FC<QtyRowProps> = ({ item, qty, accent, onChange }) => {
 
 export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onSubmitInquiry }) => {
   const [guestCount, setGuestCount] = useState(30);
-  const [chosenQty, setChosenQty] = useState<Record<string, number>>({});
+  const [chosenQty, setChosenQty] = useState<CateringChoices>({});
   const [serviceStyle, setServiceStyle] = useState<'buffet' | 'individual' | 'live-pit'>('buffet');
 
   const [name, setName] = useState('');
@@ -133,8 +169,11 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onSubmit
   const [error, setError] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'saved' | 'failed'>('idle');
 
-  const qtyOf = (item: CateringItem) => chosenQty[item.name] ?? suggestedQty(item.name, guestCount);
-  const setQty = (item: CateringItem, qty: number) => setChosenQty((prev) => ({ ...prev, [item.name]: qty }));
+  const qtyOf = (item: CateringItem) => {
+    const choice = chosenQty[item.name] ?? STARTING_CHOICES[item.name] ?? 0;
+    return choice === 'recommended' ? recommendedQty(item, guestCount) : choice;
+  };
+  const setQty = (item: CateringItem, qty: number | 'recommended') => setChosenQty((prev) => ({ ...prev, [item.name]: qty }));
 
   const lines = [...MEATS, ...SIDES]
     .map((item) => ({ item, qty: qtyOf(item) }))
@@ -295,6 +334,7 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onSubmit
                     key={item.name}
                     item={item}
                     qty={qtyOf(item)}
+                    recommended={recommendedQty(item, guestCount)}
                     accent="var(--color-rust)"
                     onChange={(qty) => setQty(item, qty)}
                   />
@@ -426,7 +466,11 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onSubmit
                 {money(totalPrice)}
               </div>
               <div style={{ fontSize: '0.95rem', color: 'var(--text-charcoal)', fontFamily: 'var(--font-body)' }}>
-                Your meats serve about <strong>{guestsFed}</strong> of {guestCount} guests
+                {guestsFed >= guestCount ? (
+                  <>Enough meat for all <strong>{guestCount}</strong> guests</>
+                ) : (
+                  <>Your meats serve about <strong>{guestsFed}</strong> of {guestCount} guests</>
+                )}
               </div>
             </div>
 
