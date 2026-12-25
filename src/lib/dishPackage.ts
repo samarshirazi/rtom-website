@@ -103,6 +103,8 @@ const PACKAGES: Record<string, DishPackage> = {
     hook: 'A whole leg of lamb with rice',
     serves: '6 to 8',
     box: ['Spiced basmati rice'],
+    // Samar, Dec 25 2026.
+    free: { drumsticks: 4, potatoes: 2 },
     parts: [{ dishId: LEG_OF_LAMB, quantity: 1, label: '1 whole bone-in leg of lamb (raan), slow-roasted' }],
   },
   [PLATTER]: {
