@@ -1,13 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Dish } from '../types';
 import { SUPABASE_DISH_MAP, isShankOffer } from '../lib/dishMap';
 import { SINGLE_MAIN_DELIVERY_FEE, deliveryFeeFor } from '../lib/deliveryFee';
 import { dishPackage, shortPrice, dishValue } from '../lib/dishPackage';
+import { PLATTER_ID, PLATTER_MIN_MEATS, platterPrice, standardPlatter } from '../lib/platter';
 import { optimizedImage } from '../lib/img';
 import { getAppDishUrl } from '../lib/constants';
 import { trackInitiateCheckout } from '../lib/metaPixel';
 import { DeliveryNote } from './DeliveryNote';
 import { DishBox } from './DishBox';
+import { PlatterBuilder } from './PlatterBuilder';
 
 type DishModalProps = {
   dish: Dish;
@@ -34,6 +36,10 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
       window.removeEventListener('keydown', onKey);
     };
   }, [onClose]);
+
+  const isPlatter = dish.id === PLATTER_ID;
+  const [platter, setPlatter] = useState(standardPlatter);
+  const needsMeat = isPlatter && !platterPrice(platter, dish.price).canOrder;
 
   const isSoldOut = remainingStock === 0;
   const fewLeft = remainingStock != null && remainingStock > 0 && remainingStock < 5;
@@ -75,9 +81,13 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
 
             <p>{dish.description}</p>
 
-            <DishBox dishId={dish.id} price={dish.price} priceOf={priceOf} />
+            {isPlatter ? (
+              <PlatterBuilder fullSetPrice={dish.price} choice={platter} onChange={setPlatter} />
+            ) : (
+              <DishBox dishId={dish.id} price={dish.price} priceOf={priceOf} />
+            )}
             {/* Free delivery is already a row in the box; the note is for a fee, or a box without values. */}
-            {(fee > 0 || !dishValue(dish.id, dish.price, priceOf, SINGLE_MAIN_DELIVERY_FEE)) && (
+            {!isPlatter && (fee > 0 || !dishValue(dish.id, dish.price, priceOf, SINGLE_MAIN_DELIVERY_FEE)) && (
               <DeliveryNote fee={fee} isSide={isSide} />
             )}
 
@@ -100,9 +110,9 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
         </div>
 
         <div className="dish-page-order">
-          {isSoldOut ? (
+          {isSoldOut || needsMeat ? (
             <button type="button" className="btn" disabled>
-              Sold out today
+              {isSoldOut ? 'Sold out today' : `Pick at least ${PLATTER_MIN_MEATS} different meats`}
             </button>
           ) : (
             <a

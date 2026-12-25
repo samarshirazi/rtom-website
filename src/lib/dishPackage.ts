@@ -108,7 +108,7 @@ const PACKAGES: Record<string, DishPackage> = {
     parts: [{ dishId: LEG_OF_LAMB, quantity: 1, label: '1 whole bone-in leg of lamb (raan), slow-roasted' }],
   },
   [PLATTER]: {
-    hook: 'A whole leg, two shanks and a whole chicken',
+    hook: 'Leg of lamb, shanks, whole chicken and short ribs',
     serves: '6 to 8',
     box: ['Rice', 'Salad', 'Mutton jus'],
     free: { drumsticks: 4, potatoes: 2 },
@@ -116,6 +116,7 @@ const PACKAGES: Record<string, DishPackage> = {
       { dishId: LEG_OF_LAMB, quantity: 1, label: '1 whole leg of lamb' },
       { dishId: TWO_SHANKS, quantity: 1, label: '2 lamb shanks' },
       { dishId: FULL_CHICKEN, quantity: 1, label: '1 whole roasted chicken' },
+      { dishId: SHORT_RIBS, quantity: 1, label: 'Beef short ribs' },
     ],
   },
   [RICE]: {
