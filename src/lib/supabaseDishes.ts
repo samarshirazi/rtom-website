@@ -169,9 +169,10 @@ export async function fetchLiveDishes(): Promise<Dish[]> {
       const bSameDay = b.deliveryType === 'same-day' ? 1 : 0;
       if (bSameDay !== aSameDay) return bSameDay - aSameDay;
 
-      // Lamb shank leads the menu, ahead of the other same-day dishes.
+      // Lamb shank leads the menu, from the single plate up to the 4-pack.
       const shankDiff = Number(isShankOffer(b)) - Number(isShankOffer(a));
       if (shankDiff !== 0) return shankDiff;
+      if (isShankOffer(a)) return a.price - b.price;
 
       return a.name.localeCompare(b.name);
     });
