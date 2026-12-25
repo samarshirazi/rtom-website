@@ -17,7 +17,7 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
   const [serviceStyle, setServiceStyle] = useState<'buffet' | 'individual' | 'live-pit'>('buffet');
 
   const meatPrices: Record<string, number> = {
-    'Braised Lamb Shank': 14.50,
+    'Braised Lamb Shank': 22.00,
     'Whole Leg Chicken': 8.50,
     'Beef Short Ribs': 14.00,
     'Whole Leg of Lamb': 16.00,
