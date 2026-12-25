@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import type { Dish } from '../types';
 import { SUPABASE_DISH_MAP, isShankOffer } from '../lib/dishMap';
-import { deliveryFeeFor } from '../lib/deliveryFee';
-import { dishPackage, shortPrice } from '../lib/dishPackage';
+import { SINGLE_MAIN_DELIVERY_FEE, deliveryFeeFor } from '../lib/deliveryFee';
+import { dishPackage, shortPrice, dishValue } from '../lib/dishPackage';
 import { optimizedImage } from '../lib/img';
 import { getAppDishUrl } from '../lib/constants';
 import { trackInitiateCheckout } from '../lib/metaPixel';
@@ -76,7 +76,10 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
             <p>{dish.description}</p>
 
             <DishBox dishId={dish.id} price={dish.price} priceOf={priceOf} />
-            <DeliveryNote fee={fee} isSide={isSide} />
+            {/* Free delivery is already a row in the box; the note is for a fee, or a box without values. */}
+            {(fee > 0 || !dishValue(dish.id, dish.price, priceOf, SINGLE_MAIN_DELIVERY_FEE)) && (
+              <DeliveryNote fee={fee} isSide={isSide} />
+            )}
 
             {dish.variationGroups?.map((group) => (
               <section key={group.id} className="dish-page-options">
