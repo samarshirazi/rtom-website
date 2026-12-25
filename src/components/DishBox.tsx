@@ -1,4 +1,5 @@
-import { boxRows, dishPackage, dishValue, shankDeal, shortPrice } from '../lib/dishPackage';
+import { SINGLE_MAIN_DELIVERY_FEE, deliveryFeeFor } from '../lib/deliveryFee';
+import { boxRows, dishPackage, dishValue, shortPrice } from '../lib/dishPackage';
 
 type DishBoxProps = {
   dishId: string;
@@ -10,8 +11,8 @@ type DishBoxProps = {
 /** "What's in the box": every item that comes with the dish, and what it is all worth. */
 export function DishBox({ dishId, price, priceOf }: DishBoxProps) {
   const pkg = dishPackage(dishId);
-  const value = dishValue(dishId, price, priceOf);
-  const deal = shankDeal(dishId, price, priceOf);
+  const freeDelivery = deliveryFeeFor([{ dishId, quantity: 1 }]) === 0 ? SINGLE_MAIN_DELIVERY_FEE : 0;
+  const value = dishValue(dishId, price, priceOf, freeDelivery);
   return (
     <section className="dish-box">
       {pkg && <h4>What's in the box</h4>}
@@ -46,19 +47,6 @@ export function DishBox({ dishId, price, priceOf }: DishBoxProps) {
           <dt>You pay</dt>
           <dd>{shortPrice(price)}</dd>
         </div>
-        {deal && (
-          <div className="each">
-            <dt>
-              Price per shank
-              <small>
-                Save {shortPrice(deal.saveEach)} on each, {shortPrice(deal.saveTotal)} in total
-              </small>
-            </dt>
-            <dd>
-              <s>{shortPrice(deal.regular)}</s> <strong>{shortPrice(deal.each)}</strong>
-            </dd>
-          </div>
-        )}
       </dl>
     </section>
   );

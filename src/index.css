@@ -411,9 +411,6 @@ body:has(.dish-page) chat-widget { display: none !important; }
 .dish-box-value dd { margin: 0; white-space: nowrap; }
 .dish-box-value .total { background: #2A2321; color: #FBEBD0; font-weight: 700; }
 .dish-box-value .pay { align-items: center; padding: 11px 12px; background: #A8431A; color: #FFFFFF; font-size: 1.25rem; font-weight: 800; }
-.dish-box-value .each { align-items: center; padding: 11px 12px; background: #FFD978; font-weight: 700; }
-.dish-box-value .each small { display: block; margin-top: 2px; font-size: 0.85rem; font-weight: 600; color: #065F46; }
-.dish-box-value .each strong { font-size: 1.25rem; }
 .delivery-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 13px 16px; border: 2px solid; border-radius: 10px; font-family: var(--font-sans); }
 .delivery-note strong { font-size: 1.25rem; font-weight: 800; line-height: 1.25; }
 .delivery-note span { font-size: 0.95rem; font-weight: 600; line-height: 1.35; color: #2A211C; }

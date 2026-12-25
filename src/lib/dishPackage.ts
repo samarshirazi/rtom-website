@@ -100,7 +100,8 @@ const PACKAGES: Record<string, DishPackage> = {
   [LEG_OF_LAMB]: {
     hook: 'A whole leg of lamb with rice',
     serves: '6 to 8',
-    box: ['1 whole bone-in leg of lamb (raan), slow-roasted', 'Spiced basmati rice'],
+    box: ['Spiced basmati rice'],
+    parts: [{ dishId: LEG_OF_LAMB, quantity: 1, label: '1 whole bone-in leg of lamb (raan), slow-roasted' }],
   },
   [PLATTER]: {
     hook: 'A whole leg, two shanks and a whole chicken',
@@ -170,12 +171,14 @@ export type DishValue = {
 
 /**
  * What everything in the box is worth, line by line, from today's menu prices.
+ * `freeDelivery` is the delivery fee the dish saves, or 0 when delivery is charged.
  * Null when a part is not on the live menu, or the total is not above the price.
  */
 export function dishValue(
   dishId: string | null | undefined,
   price: number,
   priceOf: (dishId: string) => number | null | undefined,
+  freeDelivery: number,
 ): DishValue | null {
   const pkg = dishPackage(dishId);
   if (!pkg?.parts) return null;
@@ -187,6 +190,9 @@ export function dishValue(
   }
   for (const freebie of dishFreebies(dishId)) {
     lines.push({ label: `${freebie.count} ${freebie.name}`, amount: freebie.amount, free: true });
+  }
+  if (freeDelivery > 0) {
+    lines.push({ label: 'Delivery to your door', amount: freeDelivery, free: true });
   }
   const total = Math.round(lines.reduce((sum, line) => sum + line.amount, 0) * 100) / 100;
   return total > price ? { lines, total } : null;
@@ -208,27 +214,6 @@ export function boxRows(dishId: string | null | undefined, value: DishValue | nu
         ...dishFreebies(dishId).map(({ count, name, amount }) => ({ label: `${count} ${name}`, amount, free: true })),
       ];
   return [...priced, ...pkg.box.map((label) => ({ label }))];
-}
-
-export type ShankDeal = { each: number; regular: number; saveEach: number; saveTotal: number };
-
-/**
- * What one shank costs in a multi-shank deal, next to the price of a single
- * plate. Null for other dishes, and when the deal is no cheaper per shank.
- */
-export function shankDeal(
-  dishId: string | null | undefined,
-  price: number,
-  priceOf: (dishId: string) => number | null | undefined,
-): ShankDeal | null {
-  const parts = dishPackage(dishId)?.parts;
-  if (parts?.length !== 1 || parts[0].dishId !== SHANK || parts[0].quantity < 2) return null;
-  const count = parts[0].quantity;
-  const regular = Number(priceOf(SHANK) || 0);
-  const cents = (amount: number) => Math.round(amount * 100) / 100;
-  const each = cents(price / count);
-  if (price <= 0 || each >= regular) return null;
-  return { each, regular, saveEach: cents(regular - each), saveTotal: cents(regular * count - price) };
 }
 
 /** "$199" or "$29.99": no cents when there are none. */
