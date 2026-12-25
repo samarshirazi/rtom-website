@@ -67,7 +67,7 @@ function mapSupabaseDish(row: any): Dish {
   if (Array.isArray(row.dish_variation_groups) && row.dish_variation_groups.length > 0) {
     for (const g of row.dish_variation_groups) {
       const opts = Array.isArray(g.dish_variation_options)
-        ? g.dish_variation_options.map((o: any) => ({
+        ? g.dish_variation_options.filter((o: any) => o.is_active !== false).map((o: any) => ({
             id: String(o.id),
             name: String(o.name),
             priceDelta: Number(o.price_delta || 0),
@@ -137,7 +137,7 @@ function mapSupabaseDish(row: any): Dish {
  */
 export async function fetchLiveDishes(): Promise<Dish[]> {
   try {
-    const url = `${SUPABASE_URL}/rest/v1/dishes?brand=eq.rtom&is_active=eq.true&select=id,name,description,base_price,dietary_type,category,image_url,lead_time_days,available_days,portion_size,dish_variation_groups(id,name,is_required,max_select,dish_variation_options(id,name,price_delta,is_default))&order=created_at.asc`;
+    const url = `${SUPABASE_URL}/rest/v1/dishes?brand=eq.rtom&is_active=eq.true&select=id,name,description,base_price,dietary_type,category,image_url,lead_time_days,available_days,portion_size,dish_variation_groups(id,name,is_required,max_select,dish_variation_options(id,name,price_delta,is_default,is_active))&order=created_at.asc`;
 
     const res = await fetch(url, {
       headers: {

@@ -13,7 +13,6 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
   ]);
   const [selectedSides, setSelectedSides] = useState<string[]>([
     'Fragrant Saffron Basmati Rice',
-    'Mac & Cheese',
   ]);
   const [serviceStyle, setServiceStyle] = useState<'buffet' | 'individual' | 'live-pit'>('buffet');
 
@@ -26,7 +25,6 @@ export const CateringCalculator: React.FC<CateringCalculatorProps> = ({ onOpenIn
 
   const sidePrices: Record<string, number> = {
     'Fragrant Saffron Basmati Rice': 3.50,
-    'Mac & Cheese': 4.50,
     'Rosemary Pan Jus': 1.50,
     'Sumac Pickled Onions & Chilis': 1.50,
   };

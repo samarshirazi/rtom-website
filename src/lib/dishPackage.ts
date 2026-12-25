@@ -40,7 +40,9 @@ const JUS = '16e71154-5834-4db4-9e41-93aebd888cfe';
 const DRUMSTICK = '3f6a1c52-8d0e-4b7a-9c41-20261224d001';
 const POTATO = '3f6a1c52-8d0e-4b7a-9c41-20261224b001';
 
-const RICE_OR_MAC = 'Your choice of spiced basmati rice or mac & cheese';
+// Mac & cheese is off the menu for now (Samar, Dec 24 2026). When it is back, this
+// is 'Your choice of spiced basmati rice or mac & cheese' again.
+const RICE_SIDE = 'Spiced basmati rice';
 
 const PACKAGES: Record<string, DishPackage> = {
   [SHANK]: {
@@ -69,9 +71,9 @@ const PACKAGES: Record<string, DishPackage> = {
     parts: [{ dishId: SHANK, quantity: 4, label: '4 whole bone-in lamb shanks, slow-braised' }],
   },
   [TWO_QUARTERS]: {
-    hook: 'Two leg-and-thigh quarters with a side',
+    hook: 'Two leg-and-thigh quarters with rice',
     box: [
-      RICE_OR_MAC,
+      RICE_SIDE,
       'Garlic sauce',
       'Salad',
     ],
@@ -79,23 +81,23 @@ const PACKAGES: Record<string, DishPackage> = {
     parts: [{ dishId: TWO_QUARTERS, quantity: 1, label: '2 roasted quarter chickens (leg and thigh), marinated 24 hours' }],
   },
   [HALF_CHICKEN]: {
-    hook: 'Half a roasted chicken with a side',
+    hook: 'Half a roasted chicken with rice',
     serves: '1 to 2',
-    box: [RICE_OR_MAC, 'Garlic sauce', 'Salad'],
+    box: [RICE_SIDE, 'Garlic sauce', 'Salad'],
     free: { potatoes: 1 },
     parts: [{ dishId: HALF_CHICKEN, quantity: 1, label: 'Half a roasted chicken in our spice rub' }],
   },
   [FULL_CHICKEN]: {
-    hook: 'A whole roasted chicken with a side',
+    hook: 'A whole roasted chicken with rice',
     serves: '2 to 4',
-    box: [RICE_OR_MAC, 'Garlic sauce', 'Family-size salad'],
+    box: [RICE_SIDE, 'Garlic sauce', 'Family-size salad'],
     free: { potatoes: 2 },
     parts: [{ dishId: FULL_CHICKEN, quantity: 1, label: '1 whole roasted chicken' }],
   },
   [SHORT_RIBS]: {
-    hook: 'Fall-off-the-bone ribs with a side',
+    hook: 'Fall-off-the-bone ribs with rice',
     serves: '1',
-    box: ['Slow-cooked beef short ribs in a savoury glaze', RICE_OR_MAC],
+    box: ['Slow-cooked beef short ribs in a savoury glaze', RICE_SIDE],
   },
   [LEG_OF_LAMB]: {
     hook: 'A whole leg of lamb with rice',
@@ -105,7 +107,7 @@ const PACKAGES: Record<string, DishPackage> = {
   },
   [PLATTER]: {
     hook: 'A whole leg, two shanks and a whole chicken',
-    serves: 'a big group',
+    serves: '6 to 8',
     box: ['Rice', 'Salad', 'Mutton jus'],
     free: { drumsticks: 4, potatoes: 2 },
     parts: [

@@ -81,7 +81,7 @@ export const DishModal: React.FC<DishModalProps> = ({ dish, dishes, remainingSto
               <DeliveryNote fee={fee} isSide={isSide} />
             )}
 
-            {dish.variationGroups?.map((group) => (
+            {dish.variationGroups?.filter((group) => group.options.length > 1).map((group) => (
               <section key={group.id} className="dish-page-options">
                 <h4>Pick your side in the app</h4>
                 {group.options.map((opt) => (
